@@ -5,6 +5,18 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ariseofthestrom-ops.github.io/chainsaw-archive/deaths.html</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ariseofthestrom-ops.github.io/chainsaw-archive/devil-contracts.html</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ariseofthestrom-ops.github.io/chainsaw-archive/timeline.html</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%20one%20chainsaw%20man_261211_215844.txt</loc>
     <priority>0.8</priority>
   </url>
