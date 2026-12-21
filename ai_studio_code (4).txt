@@ -1,0 +1,17 @@
+# Chainsaw Archive
+> Complete Chainsaw Man Part 1 (Volumes 1–9, Chapters 1–79) scene-by-scene summaries, dialogue quotes, canon death logs, devil contract rules, editorial commentary, and 48-character encyclopedia.
+
+## Interactive App
+- [Chainsaw Archive Home](https://ariseofthestrom-ops.github.io/chainsaw-archive/): Full mobile-first web app with search, bookmarks, spoiler shield, and FAQ.
+
+## Raw Canon & Lore Files (Volumes 1–9)
+- [Volume 1 (Ch. 1–7) — Intro & Bat Devil](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%20one%20chainsaw%20man_261211_215844.txt)
+- [Volume 2 (Ch. 8–16) — Bat, Leech & Morino Hotel](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%202%20chainsaw%20man%20.txt)
+- [Volume 3 (Ch. 17–25) — Eternity Devil & Katana Ambush](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%203%20chainsaw%20man%20.txt)
+- [Volume 4 (Ch. 26–34) — Katana Man Counterattack](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%204%20chainsaw%20man%20.txt)
+- [Volume 5 (Ch. 35–43) — Stronghold Raid & Bomb Girl](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%205%20chainsaw%20man%20.txt)
+- [Volume 6 (Ch. 44–52) — Bomb Girl Climax](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%206%20chainsaw%20man%20.txt)
+- [Volume 7 (Ch. 53–61) — International Assassins](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%207%20chainsaw%20man%20.txt)
+- [Volume 8 (Ch. 62–70) — Hell & Darkness Devil](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%208%20last%20form%20chainsawman.txt)
+- [Volume 9 (Ch. 71–79) — Gun Devil Arc](https://ariseofthestrom-ops.github.io/chainsaw-archive/Volume%209%20chainsaw%20man.txt)
+- [48 Character Encyclopedia Cards](https://ariseofthestrom-ops.github.io/chainsaw-archive/Cards%20of%20characters%20.txt)
