@@ -141,6 +141,7 @@ fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 // Copy CSS, JS & Google verification file
 fs.copyFileSync(path.join(ROOT, 'src/assets/styles.css'), path.join(DIST, 'assets/styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/app.js'), path.join(DIST, 'assets/app.js'));
+fs.copyFileSync(path.join(ROOT, 'src/assets/rpg.js'), path.join(DIST, 'assets/rpg.js'));
 const verifySrc = path.join(ROOT, SITE.googleVerifyFile);
 if (fs.existsSync(verifySrc)) {
   fs.copyFileSync(verifySrc, path.join(DIST, SITE.googleVerifyFile));
@@ -223,7 +224,7 @@ const extraAdHtml = (idx) => {
 addSitemap('/', '1.0');
 writeFile('index.html', renderLayout({
   title: 'Chainsaw Archive — Chainsaw Man Part 1 (Vols. 1–9) Recaps, Lore, Deaths & Characters',
-  description: 'Static mobile-first Chainsaw Man Part 1 (Volumes 1–9, Chapters 1–79; Vols. 10–11 coming soon) guide: scene breakdowns, dialogue quotes, death list, devil contracts, Gun Devil timeline, and 48-character encyclopedia.',
+  description: 'Static mobile-first Chainsaw Man Part 1 (Volumes 1–9, Chapters 1–79; Vols. 10–11 coming soon) guide: scene breakdowns, dialogue quotes, death list, devil contracts, Gun Devil timeline, RPG mode, and 48-character encyclopedia.',
   canonicalPath: '/',
   activeNav: 'home',
   isHome: true,
@@ -266,6 +267,9 @@ writeFile('index.html', renderLayout({
         <div class="stat-box"><strong>9 / 11</strong><span>Vols. Covered</span></div>
         <div class="stat-box"><strong>${totalScenes}</strong><span>Scenes</span></div>
         <div class="stat-box"><strong>${characters.length}</strong><span>Char Cards</span></div>
+      </div>
+      <div style="margin:12px 0 4px;">
+        <a class="support-btn" href="${esc(u('/rpg/'))}" style="padding:10px 15px;font-size:0.86rem;">🎮 Play in Chainsaw World (Free RPG)</a>
       </div>
       <div class="progress-wrap">
         <div class="progress-meta"><span>Your Reading Progress</span><strong id="home-progress-text">0 / 9 Volumes (0%)</strong></div>
@@ -311,7 +315,8 @@ for (const f of HOME_FAQS) {
     meta: 'Homepage FAQ',
     text: f.a,
     href: '/#faq-heading',
-    spoiler: f.spoiler
+    spoiler: f.spoiler,
+    vol: f.spoiler ? 9 : 1
   });
 }
 
@@ -457,7 +462,8 @@ for (let i = 0; i < volumes.length; i++) {
       meta: `Volume ${v.num} • ${v.chapters}`,
       text: `${sc.cast} ${sc.bullets.map((b) => b.text).join(' ')} ${sc.quotes.map((q) => `${q.speaker}: ${q.text}`).join(' ')}`,
       href: `/volumes/${v.slug}/#${sc.id}`,
-      spoiler: v.spoiler
+      spoiler: v.spoiler,
+      vol: v.num
     });
   }
 }
@@ -551,7 +557,8 @@ for (const c of characters) {
     meta: `${c.groupTitle} • Baseline Vol. 7`,
     text: `${Object.values(c.fields).join(' ')} ${CHAR_UPDATES[c.num] || ''}`,
     href: `/characters/${c.groupSlug}/#${c.slug}`,
-    spoiler: true
+    spoiler: true,
+    vol: c.num <= 9 ? 1 : (c.num <= 16 ? 4 : (c.num <= 28 ? 5 : (c.num <= 38 ? 7 : 1)))
   });
 }
 
@@ -654,7 +661,8 @@ loreEntries.forEach((e, idx) => {
     meta: `Vol. ${e.volNum} Rule • ${e.chapters}`,
     text: `${e.body} ${e.subs.join(' ')}`,
     href: `/lore/contracts-and-rules/#lore-rule-${idx + 1}`,
-    spoiler: e.spoiler
+    spoiler: e.spoiler,
+    vol: e.volNum
   });
 });
 
@@ -810,11 +818,34 @@ writeFile('lore/timeline/index.html', renderLayout({
 }));
 
 searchIndex.push(
-  { kind: 'Guide', title: 'Every Death in Part 1 (Vols. 1–9)', meta: 'Static Guide', text: 'Himeno Arai Sawatari Reze Hybrid Quanxi Hybrid Kurose Tendo Subaru Beam Violence Pingtsi Long Cosmo Stitched Tolka Kusakabe Tamaki Aki Hayakawa Gun Fiend Nikaho', href: '/lore/deaths/', spoiler: true },
-  { kind: 'Guide', title: 'Devil Contracts, Costs & World Rules', meta: 'Static Guide', text: 'Pochita Fox Kon Ghost Curse Future Snake Skin Stone Octopus Mold Hell Claw Knife Needle Gun Devil binding contract reincarnation', href: '/lore/contracts-and-rules/', spoiler: false },
-  { kind: 'Guide', title: 'Major Devils & Weapon Hybrids Explained', meta: 'Static Guide', text: 'Makima Control Devil Darkness Devil Primal Fear Gun Devil 20 percent Doll Devil Santa Claus Cosmos Halloween Angel Devil Reze Quanxi Katana Man', href: '/lore/major-devils/', spoiler: true },
-  { kind: 'Guide', title: 'Part 1 Timeline & Sept. 12, 1997 Gun Devil Attack', meta: 'Static Guide', text: 'November 18 1.2 million casualties 548012 USA 316932 China 155302 Soviet 57912 Japan September 12 1997 3:18:21 3:18:24 3:18:26 3:18:28 Nikaho Akita', href: '/lore/timeline/', spoiler: true }
+  { kind: 'Guide', title: 'Every Death in Part 1 (Vols. 1–9)', meta: 'Static Guide', text: 'Himeno Arai Sawatari Reze Hybrid Quanxi Hybrid Kurose Tendo Subaru Beam Violence Pingtsi Long Cosmo Stitched Tolka Kusakabe Tamaki Aki Hayakawa Gun Fiend Nikaho', href: '/lore/deaths/', spoiler: true, vol: 9 },
+  { kind: 'Guide', title: 'Devil Contracts, Costs & World Rules', meta: 'Static Guide', text: 'Pochita Fox Kon Ghost Curse Future Snake Skin Stone Octopus Mold Hell Claw Knife Needle Gun Devil binding contract reincarnation', href: '/lore/contracts-and-rules/', spoiler: false, vol: 3 },
+  { kind: 'Guide', title: 'Major Devils & Weapon Hybrids Explained', meta: 'Static Guide', text: 'Makima Control Devil Darkness Devil Primal Fear Gun Devil 20 percent Doll Devil Santa Claus Cosmos Halloween Angel Devil Reze Quanxi Katana Man', href: '/lore/major-devils/', spoiler: true, vol: 9 },
+  { kind: 'Guide', title: 'Part 1 Timeline & Sept. 12, 1997 Gun Devil Attack', meta: 'Static Guide', text: 'November 18 1.2 million casualties 548012 USA 316932 China 155302 Soviet 57912 Japan September 12 1997 3:18:21 3:18:24 3:18:26 3:18:28 Nikaho Akita', href: '/lore/timeline/', spoiler: true, vol: 9 }
 );
+
+// ---------- 5B. Chainsaw World BYOK RPG (/rpg/) ----------
+addSitemap('/rpg/', '0.9');
+writeFile('rpg/index.html', renderLayout({
+  title: 'Play Chainsaw World RPG (Hunter, Hybrid or Fiend) — Chainsaw Archive',
+  description: 'Free interactive Chainsaw Man Part 1 roleplay RPG powered by your own Gemini or OpenRouter API key (plus offline starter mode), dice rolls, devil contracts, and canon memory.',
+  canonicalPath: '/rpg/',
+  activeNav: 'rpg',
+  extraScript: u('/assets/rpg.js'),
+  schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Chainsaw World RPG', path: '/rpg/' }])],
+  bottomNav: { left: { label: '← Volumes', path: '/volumes/' }, mid: { label: 'Home', path: '/' }, right: { label: 'Characters →', path: '/characters/' } },
+  bodyHtml: `
+    ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Chainsaw World RPG', path: '/rpg/' }])}
+    <h1 class="page-title">Chainsaw World RPG</h1>
+    <p class="page-subtitle">Hunter • Weapon Hybrid • Fiend • Real Dice &amp; Canon Memory</p>
+    <div id="rpg-root">
+      <div class="prose-card">
+        <h2>Interactive Roleplay Mode</h2>
+        <p>Enable JavaScript to launch the dice-based Chainsaw Man roleplay engine (works offline in starter demo mode, or with your own free Google AI Studio / OpenRouter API key stored only in your browser).</p>
+      </div>
+    </div>
+  `
+}));
 
 // ---------- 6. Search & Saved ----------
 addSitemap('/search/', '0.6');
@@ -867,16 +898,17 @@ const legalPages = [
   },
   {
     slug: 'privacy', nav: 'privacy', title: 'Privacy Policy & Cookies',
-    desc: 'How Chainsaw Archive handles localStorage, strict opt-in consent for Adsterra ads and Google Translate, and cookie withdrawal.',
+    desc: 'How Chainsaw Archive handles localStorage, strict opt-in consent for Adsterra ads and Google Translate, BYOK RPG privacy, and cookie withdrawal.',
     html: `<section class="prose-card"><h2>Privacy Policy &amp; Cookie Disclosures</h2>
       <p><em>Last updated: ${esc(SITE.lastUpdated)}</em></p>
       <p>${esc(SITE.name)} requires no user registration and collects no personal account data on its own servers.</p>
       <ul>
-        <li><strong>Essential Local Storage Only (Default):</strong> Bookmarks, reading progress, font size, spoiler-shield preference, and your consent choice are stored strictly inside your browser’s <code>localStorage</code>.</li>
+        <li><strong>Essential Local Storage Only (Default):</strong> Bookmarks, reading progress, font size, spoiler-shield preference, RPG save state, and your consent choice are stored strictly inside your browser’s <code>localStorage</code>.</li>
         <li><strong>Blocked by Default Until You Consent:</strong> Neither <strong>Adsterra advertising scripts</strong> (<code>bauval.org</code>) nor <strong>Google Translate</strong> (<code>translate.google.com</code>) are loaded when you first open the site or when you choose <strong>Essential Only</strong>.</li>
         <li><strong>When You Choose “Accept All”:</strong> Only after you explicitly tap <em>Accept All</em> does your browser load Adsterra native/banner ads (clearly labeled <em>Advertisement</em>) and the Google Website Translator widget (which may set a functional <code>googtrans</code> cookie).</li>
         <li><strong>Withdraw Consent Anytime:</strong> Tap <strong>Cookie Settings</strong> in the footer on any page and choose <em>Essential Only</em>. Your consent choice updates, <code>googtrans</code> cookies are cleared, and the page reloads so third-party scripts stop running.</li>
         <li><strong>Hosting Logs:</strong> GitHub Pages may process standard technical server logs (such as IP address and browser headers) for security and uptime.</li>
+        <li><strong>Optional BYOK RPG:</strong> If you play the <a href="${esc(u('/rpg/'))}">Chainsaw World RPG</a> with your own API key, that key stays strictly inside your browser (session-only by default) and chat requests go directly from your browser to Google Gemini or OpenRouter—never to ${esc(SITE.name)}.</li>
         <li><strong>External Links:</strong> Voluntary tip links open <code>jami.bio</code> under its own privacy policy. Contact <a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a> with any privacy inquiry.</li>
       </ul>
     </section>`
@@ -887,7 +919,7 @@ const legalPages = [
     html: `<section class="prose-card"><h2>Terms of Service</h2>
       <p><em>Last updated: ${esc(SITE.lastUpdated)}</em></p>
       <ul>
-        <li><strong>Acceptable Use:</strong> Browse, search, bookmark, translate, and share links to ${esc(SITE.name)} for personal, non-commercial use. Automated scraping, abusive traffic, or invalid ad clicks are prohibited.</li>
+        <li><strong>Acceptable Use:</strong> Browse, search, bookmark, translate, roleplay, and share links to ${esc(SITE.name)} for personal, non-commercial use. Automated scraping, abusive traffic, or invalid ad clicks are prohibited.</li>
         <li><strong>Content Accuracy:</strong> Summaries, timelines, and character cards are provided “as is” for discussion and reference; Weapon Hybrid notes clarify canon survival where applicable.</li>
         <li><strong>External Links &amp; Support:</strong> Optional tips on JAMI are voluntary and unlock no gated features. External platforms operate under their own terms.</li>
         <li><strong>Changes:</strong> We may update these terms as Volumes 10–11 and new features are added.</li>
@@ -945,6 +977,7 @@ writeFile('404.html', renderLayout({
       <p>The page you tried to open moved or does not exist.</p>
       <div class="link-chips" style="justify-content:center;margin-top:12px;">
         <a class="action-pill" href="${esc(u('/'))}">🏠 Home</a>
+        <a class="action-pill" href="${esc(u('/rpg/'))}">🎮 Play RPG</a>
         <a class="action-pill" href="${esc(u('/volumes/'))}">📚 Volumes 1–9</a>
         <a class="action-pill" href="${esc(u('/characters/'))}">👥 Characters</a>
         <a class="action-pill" href="${esc(u('/lore/deaths/'))}">💀 Death List</a>
@@ -978,6 +1011,7 @@ writeFile('llms.txt', `# ${SITE.name}
 
 ## Core Pages
 - [Home & FAQ](${absUrl('/')})
+- [Chainsaw World BYOK RPG](${absUrl('/rpg/')})
 - [Volumes 1–9 Index](${absUrl('/volumes/')})
 ${volumes.map((v) => `- [Volume ${v.num}: ${v.arc} (${v.chapters})](${absUrl(`/volumes/${v.slug}/`)})`).join('\n')}
 
