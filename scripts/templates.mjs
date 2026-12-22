@@ -143,7 +143,8 @@ export function renderLayout({
   noindex = false,
   schemaGraph = [],
   bottomNav,
-  bodyHtml
+  bodyHtml,
+  extraScript = ''
 }) {
   const canon = absUrl(canonicalPath);
   const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
