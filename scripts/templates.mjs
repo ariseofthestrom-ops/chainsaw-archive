@@ -174,6 +174,7 @@ export function renderLayout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="robots" content="${esc(robots)}" />
+  <meta name="msvalidate.01" content="71A404A9EF2A1A665AEE34AE85DB321E" />
   <meta name="theme-color" content="#0d0d10" />
   <meta name="author" content="Chainsaw Archive Editorial" />
   <link rel="canonical" href="${esc(canon)}" />
