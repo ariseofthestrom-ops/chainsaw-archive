@@ -631,3 +631,40 @@ mark { background: rgba(225, 29, 72, 0.36); color: #fff; padding: 0 2px; border-
   background: none; border: none; color: #fb7185; font-size: 0.77rem;
   margin: 2px 5px; text-decoration: underline; padding: 0; font-family: inherit;
 }
+/* Chainsaw World RPG */
+.rpg-hud {
+  background: linear-gradient(150deg, #1d1117 0%, #16161c 100%);
+  border: 1px solid rgba(225, 29, 72, 0.5); border-radius: var(--radius);
+  padding: 13px 14px; margin-bottom: 12px;
+}
+.rpg-hud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.rpg-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+@media (min-width: 560px) { .rpg-stats { grid-template-columns: repeat(4, 1fr); } }
+.rpg-stat { background: rgba(13,13,16,0.68); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; }
+.rpg-stat span { display: block; font-size: 0.67rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.rpg-stat strong { font-family: 'Oswald', sans-serif; font-size: 1.05rem; color: #fff; }
+.rpg-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 600px) { .rpg-form-grid { grid-template-columns: repeat(2, 1fr); } }
+.rpg-lbl { display: block; font-size: 0.74rem; font-weight: 700; color: #fda4af; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.rpg-feed { display: flex; flex-direction: column; gap: 10px; max-height: 58vh; overflow-y: auto; padding-right: 2px; margin-bottom: 12px; }
+.rpg-msg { border-radius: var(--radius); padding: 12px 14px; font-size: 0.9rem; line-height: 1.56; }
+.rpg-gm { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--crimson); color: var(--text-body); }
+.rpg-player { background: #1d151b; border: 1px solid rgba(225, 29, 72, 0.35); color: #fff; align-self: flex-end; max-width: 92%; }
+.rpg-roll-badge { font-size: 0.74rem; color: #fcd34d; margin-bottom: 4px; }
+.rpg-price-tag { margin-top: 8px; padding: 6px 9px; border-radius: 8px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); font-size: 0.78rem; color: #fde68a; }
+.rpg-choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.rpg-choice-btn {
+  text-align: left; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 11px; padding: 10px 12px; color: var(--text);
+  display: flex; flex-direction: column; gap: 3px;
+}
+.rpg-choice-btn:hover:not(:disabled) { border-color: var(--crimson); background: var(--surface-2); }
+.rpg-choice-btn:disabled { opacity: 0.55; cursor: wait; }
+.rpg-choice-btn strong { font-size: 0.87rem; color: #fff; font-weight: 600; }
+.rpg-choice-btn small { font-size: 0.74rem; color: var(--muted); }
+.rpg-tier-tag { display: inline-block; width: fit-content; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px; }
+.rpg-tier-safe .rpg-tier-tag { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+.rpg-tier-risky .rpg-tier-tag { background: rgba(245,158,11,0.16); color: #fcd34d; }
+.rpg-tier-wild .rpg-tier-tag { background: rgba(225,29,72,0.2); color: #fda4af; }
+.rpg-free-form { display: flex; gap: 8px; }
+.rpg-free-form input { flex: 1; min-width: 0; }
