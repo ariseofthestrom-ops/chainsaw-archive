@@ -32,42 +32,42 @@
 
   const ARCS = {
     vol1: {
-      label: 'Vol. 1: Warehouse & Bat Trap',
+      label: 'Vol. 1: Warehouse & Early Division 4',
       maxVol: 2,
       location: 'Rainy Abandoned Warehouse, Tokyo',
       hook: 'Thunder rattles the rusted warehouse roof. Half-eaten yakuza corpses twitch in the dark, a bruised rookie next to you drops his hatchet, and a gravelly voice purrs from inside a hanging meat sack: “Give me three fingers and I’ll let you walk out alive.”',
       devilVoice: '“Three fingers, sweetie… or do you prefer bleeding on the concrete?”',
       devilWant: 'Three fresh human fingers (or a blood sacrifice) before dawn.',
       choices: [
-        { tier: 'safe', label: 'Back behind steel crates and call Division 4 backup on your cracked radio.', cost_hint: 'Lose time; threat spreads' },
-        { tier: 'risky', label: 'Slide closer through the shadows and slice the meat sack open before it finishes speaking.', cost_hint: 'Risk injury or counter-ambush' },
-        { tier: 'wild', label: 'Laugh in its face and offer a fake contract while reaching for the nearest weapon.', cost_hint: 'High reward / triggers devil rage' }
+        { tier: 'safe', label: 'Back behind steel crates and size up the room before acting.', cost_hint: 'Buys time; tension rises' },
+        { tier: 'risky', label: 'Slide closer through the shadows and slice the meat sack open.', cost_hint: 'Risk injury or ambush' },
+        { tier: 'wild', label: 'Laugh in its face and propose an absurd deal while reaching for a weapon.', cost_hint: 'Unpredictable twist' }
       ]
     },
     vol3: {
-      label: 'Vol. 3: Endless Floor 8 & Gunmen',
+      label: 'Vol. 3: Morino Hotel (Floor 8 Loop)',
       maxVol: 4,
       location: 'Morino Hotel — Corridor 8 (Clock: 8:18)',
       hook: 'The stairwell spits you straight back onto Floor 8 for the fourth time. Every room clock sits frozen at 8:18, your partner’s pistol just clicked dry, and fleshy walls groan inward demanding: “Hand over a heart, or rot inside my stomach.”',
       devilVoice: '“Fear makes me big! Feed me panic, hunters!”',
-      devilWant: 'A human heart surrendered voluntarily inside the Floor 8 loop.',
+      devilWant: 'A human heart surrendered voluntarily inside the loop.',
       choices: [
-        { tier: 'safe', label: 'Check the locked guest luggage for snacks, batteries, and spare blades.', cost_hint: 'Calm holds; devil expands' },
-        { tier: 'risky', label: 'Cut a loophole hole into the pulsing wall to search for its hidden core.', cost_hint: 'Costs HP / heavy bleeding' },
-        { tier: 'wild', label: 'Charge straight down the hallway yelling insults so the devil stops feeding on fear.', cost_hint: 'Massive Calm swing or brutal hit' }
+        { tier: 'safe', label: 'Rummage through abandoned guest luggage for food, batteries, and clues.', cost_hint: 'Keep calm; devil grows slowly' },
+        { tier: 'risky', label: 'Carve into the pulsing hallway wall to hunt its hidden core.', cost_hint: 'Bleeding / heavy fight' },
+        { tier: 'wild', label: 'Start cracking jokes and mock the devil loudly to starve it of fear.', cost_hint: 'Huge Calm play or backlash' }
       ]
     },
     vol6: {
-      label: 'Vol. 6: Typhoon Hurricane Chaos',
+      label: 'Vol. 6: Typhoon Storm Overpass',
       maxVol: 6,
       location: 'Shattered Shibuya Overpass (Storm)',
       hook: 'Gale-force rain hurls a parked sedan past your ear. Above the wrecked overpass, a hurricane swirls around a giant crying baby-headed devil while a calm stranger in shorts grips the safety pin on her black choker.',
       devilVoice: '“Should I blow you off the bridge—or teach you how bombs sing?”',
-      devilWant: 'Your silence, your blood, or your weapon heart.',
+      devilWant: 'Your silence, your blood, or an answer on whether you’d run away.',
       choices: [
-        { tier: 'safe', label: 'Drag a wounded civilian behind a concrete pillar and brace against the wind.', cost_hint: 'Safe cover; enemy closes in' },
-        { tier: 'risky', label: 'Lunge straight for her wrist before she pulls the choker pin.', cost_hint: 'Explosion risk (-HP)' },
-        { tier: 'wild', label: 'Dive off the overpass into the flooded canal to drag the fight underwater.', cost_hint: 'Disables sparks; drowning/shock risk' }
+        { tier: 'safe', label: 'Pull a trapped bystander behind concrete cover and watch her next move.', cost_hint: 'Safer footing; enemy leads' },
+        { tier: 'risky', label: 'Rush straight for her choker hand before the pin comes out.', cost_hint: 'Close-range blast risk' },
+        { tier: 'wild', label: 'Offer to ditch Public Safety right here if she calls off the storm.', cost_hint: 'Wild social gamble' }
       ]
     },
     vol7: {
@@ -76,11 +76,24 @@
       location: 'Department Store 2nd Floor (Lockdown)',
       hook: 'Live TV just leaked Division 4’s faces globally. Across the food court, three stiff shoppers snap their arms into jagged wooden blades while Captain Kishibe slides a crumpled notepad across your table: “Makima is listening.”',
       devilVoice: '“Good boys and girls… stay still so I can turn you into dolls.”',
-      devilWant: 'One physical touch on your skin or clothes to turn you into a puppet.',
+      devilWant: 'One physical touch on your skin or clothes.',
       choices: [
-        { tier: 'safe', label: 'Grab a heavy metal tray as a barrier so no doll touches your uniform.', cost_hint: 'Protects body; traps you upstairs' },
-        { tier: 'risky', label: 'Vault the counter and sever the lead doll’s head before the swarm locks the stairs.', cost_hint: 'High contact risk' },
-        { tier: 'wild', label: 'Pocket Kishibe’s note, pull the fire alarm, and sprint straight toward the rooftop.', cost_hint: 'Alerted assassin sniper/ambush' }
+        { tier: 'safe', label: 'Grab a heavy metal tray as a shield and read the room carefully.', cost_hint: 'Protects uniform; traps you' },
+        { tier: 'risky', label: 'Vault the counter and take down the closest doll before it spreads.', cost_hint: 'Touch hazard' },
+        { tier: 'wild', label: 'Pocket Kishibe’s note, grab a fire extinguisher, and make your own exit.', cost_hint: 'Triggers outside ambush' }
+      ]
+    },
+    custom: {
+      label: 'Custom Freeform Start (Write Your Own!)',
+      maxVol: 9,
+      location: 'Tokyo Backstreet (Night)',
+      hook: 'Neon flickers in a rain puddle. Whatever trouble you walked into tonight, Tokyo’s devils are already listening—and one of them just noticed you.',
+      devilVoice: '“Hey. You look broke enough to listen to an offer…”',
+      devilWant: 'Something small first. Always small at the start.',
+      choices: [
+        { tier: 'safe', label: 'Hear it out from arm’s length while keeping your exit clear.', cost_hint: 'Cautious opener' },
+        { tier: 'risky', label: 'Call its bluff and demand to see what it’s hiding.', cost_hint: 'Pushes tension up' },
+        { tier: 'wild', label: 'Throw out an unhinged counter-offer of your own.', cost_hint: 'Chaos from Turn 1' }
       ]
     }
   };
@@ -89,13 +102,14 @@
     fox: 'Fox Devil (“Kon” — costs arm skin/topknot per summon)',
     ghost: 'Ghost Devil (Invisible right arm — already paid right eye)',
     stone: 'Stone Devil (Petrifies foes — requires drawn summoning circle)',
-    none: 'No Contract Yet (Pure grit; bargain mid-run)'
+    none: 'No Contract Yet (Free to bargain anytime)'
   };
 
   const CLASSES = {
-    hunter: { label: 'Human Devil Hunter', hp: 80, lifespan: 20.0, calm: 65, debt: 150000 },
+    hunter: { label: 'Public Safety Hunter', hp: 80, lifespan: 20.0, calm: 65, debt: 150000 },
     hybrid: { label: 'Weapon Hybrid', hp: 95, lifespan: 18.0, calm: 60, debt: 3500000 },
-    fiend: { label: 'Fiend', hp: 90, lifespan: 15.0, calm: 50, debt: 0 }
+    fiend: { label: 'Fiend', hp: 90, lifespan: 15.0, calm: 50, debt: 0 },
+    rogue: { label: 'Civilian / Rogue', hp: 75, lifespan: 22.0, calm: 60, debt: 400000 }
   };
 
   let loreIndex = [];
@@ -105,9 +119,7 @@
     .catch(() => {});
 
   function getStoredKey() {
-    try {
-      return sessionStorage.getItem(KEY_STORE) || localStorage.getItem(KEY_STORE) || '';
-    } catch (_) { return ''; }
+    try { return sessionStorage.getItem(KEY_STORE) || localStorage.getItem(KEY_STORE) || ''; } catch (_) { return ''; }
   }
   function saveApiKey(key, remember) {
     try {
@@ -119,18 +131,13 @@
     } catch (_) {}
   }
   function getProviderPrefs() {
-    try {
-      return JSON.parse(localStorage.getItem(PROV_STORE) || '{}');
-    } catch (_) { return {}; }
+    try { return JSON.parse(localStorage.getItem(PROV_STORE) || '{}'); } catch (_) { return {}; }
   }
   function saveProviderPrefs(prefs) {
     try { localStorage.setItem(PROV_STORE, JSON.stringify(prefs)); } catch (_) {}
   }
   function loadGame() {
-    try {
-      const raw = localStorage.getItem(SAVE_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) { return null; }
+    try { const raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
   }
   function saveGame(g) {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(g)); } catch (_) {}
@@ -141,19 +148,23 @@
   let showLedger = false;
   let showSettings = false;
 
-  function createSession({ name, role, weapon, contractKey, arcKey }) {
+  function createSession({ name, role, weapon, contractKey, arcKey, customPrompt, diceEnabled }) {
     const cls = CLASSES[role] || CLASSES.hunter;
     const arc = ARCS[arcKey] || ARCS.vol1;
     const contracts = [];
-    if (role === 'hunter' && contractKey !== 'none') contracts.push(CONTRACTS[contractKey]);
-    if (role === 'hybrid') contracts.push(`${weapon || 'Blade'} Heart Hybrid (Pull trigger + drink blood to heal)`);
-    if (role === 'fiend') contracts.push(`${weapon || 'Blood'} Fiend Body (Cannot form devil contracts)`);
+    if ((role === 'hunter' || role === 'rogue') && contractKey !== 'none') contracts.push(CONTRACTS[contractKey]);
+    if (role === 'hybrid') contracts.push(`${weapon || 'Blade'} Heart Hybrid (Trigger + blood heals)`);
+    if (role === 'fiend') contracts.push(`${weapon || 'Blood'} Fiend Body (Cannot sign devil contracts)`);
 
-    const flags = role === 'fiend'
-      ? ['You are a Fiend under Public Safety leash — zero human rights and barred from devil contracts.']
-      : role === 'hybrid'
-        ? [`You carry a ${weapon || 'Blade'} Devil heart and ¥3,500,000 debt.`]
-        : ['Public Safety Division 4 rookie — survival depends on keeping calm.'];
+    const customNote = (customPrompt || '').trim().slice(0, 320);
+    const introText = customNote
+      ? `${customNote}\n\n${arcKey === 'custom' ? 'The air smells faintly of iron and rain. Someone—or something—watches how you play your very first move.' : arc.hook}`
+      : arc.hook;
+
+    const flags = [];
+    if (customNote) flags.push(`Origin: ${customNote}`);
+    if (role === 'fiend') flags.push('Fiend physiology — cannot sign contracts with other devils.');
+    if (role === 'rogue') flags.push('Unregistered civilian/rogue — outside Public Safety protection.');
 
     return {
       id: Date.now(),
@@ -164,6 +175,7 @@
       arcKey,
       arcLabel: arc.label,
       arcMaxVol: arc.maxVol,
+      diceEnabled: Boolean(diceEnabled),
       turn: 1,
       hp: cls.hp,
       maxHp: 100,
@@ -174,17 +186,17 @@
       contracts,
       memoriesLost: [],
       memoryFlags: flags,
-      npcMoods: { Aki: 0, Power: 0, Makima: 0, Kishibe: 0 },
-      lastChallenges: ['horror'],
-      storySummary: `Turn 1 (${arc.label}): ${name || 'Ren'} (${cls.label}) entered ${arc.location}.`,
+      npcMoods: {},
+      lastChallenges: [],
+      storySummary: `Turn 1: ${name || 'Ren'} (${cls.label}) began in ${arc.location}.${customNote ? ` Concept: ${customNote}` : ''}`,
       choices: arc.choices,
       log: [
         {
           kind: 'gm',
           turn: 1,
-          text: arc.hook,
-          devilVoice: arc.devilVoice,
-          devilWant: arc.devilWant,
+          text: introText,
+          devilVoice: arcKey === 'custom' && customNote ? '' : arc.devilVoice,
+          devilWant: arcKey === 'custom' && customNote ? '' : arc.devilWant,
           roll: null,
           priceNote: ''
         }
@@ -193,10 +205,15 @@
     };
   }
 
-  // ---------- Dice Engine (JS owns fairness — AI cannot cheat!) ----------
-  function rollDice(tier, g) {
-    const dcMap = { safe: 8, risky: 12, wild: 16, free: 11 };
-    const dc = dcMap[tier] || 11;
+  // ---------- Smart Optional Dice (Only rolls on dangerous/risky moves if enabled!) ----------
+  function maybeRollDice(tier, actionText, g) {
+    if (!g.diceEnabled) return null;
+    if (tier === 'safe') return null; // Safe or calm roleplay flows naturally without dice!
+    const low = String(actionText || '').toLowerCase();
+    const calmAction = /^(talk|ask|say|speak|look|check|eat|drink|walk|sit|wait|listen|smile|joke|hug|pet)\b/.test(low) && tier === 'free';
+    if (calmAction) return null;
+
+    const dc = tier === 'wild' ? 15 : (tier === 'risky' ? 12 : 11);
     let mod = 0;
     if (g.calm >= 70) mod += 1;
     if (g.hp <= 25) mod -= 2;
@@ -205,7 +222,7 @@
     const total = raw + mod;
     let verdict = 'SUCCESS WITH A COST';
     if (raw === 1 || total <= dc - 5) verdict = 'BRUTAL DISASTER';
-    else if (total < dc) verdict = 'FAIL / COMPLICATION';
+    else if (total < dc) verdict = 'COMPLICATION';
     else if (raw === 20) verdict = 'UNHINGED CRITICAL';
     else if (total >= dc + 4) verdict = 'CLEAN SUCCESS';
     return { raw, mod, total, dc, tier, verdict };
@@ -230,116 +247,94 @@
     return scored.slice(0, 3).map((s) => `[${s.item.meta}] ${s.item.title}: ${s.item.text.slice(0, 230)}`);
   }
 
-  // ---------- Offline Starter Mode (Playable with $0 / No API Key) ----------
+  // ---------- Offline Starter Mode (Freedom-friendly demo without API key) ----------
   function runOfflineTurn(g, actionText, roll) {
     const t = g.turn + 1;
-    const twistDue = t % 3 === 0 || t % 4 === 0;
-    const lastCh = g.lastChallenges[g.lastChallenges.length - 1] || 'combat';
-    const nextCh = lastCh === 'combat' ? 'bargain' : (lastCh === 'bargain' ? 'comedy' : 'combat');
-    const win = roll.verdict.includes('SUCCESS') || roll.verdict.includes('CRITICAL');
-
+    const win = !roll || roll.verdict.includes('SUCCESS') || roll.verdict.includes('CRITICAL');
     let narrative = '';
     let devilVoice = '';
     let devilWant = '';
     let deltas = { hp: 0, calm: 0, lifespan: 0, debt: 0 };
-    let flag = '';
-    let memoryLost = '';
-    let npcShift = '';
+    let flag = `Turn ${t}: "${actionText.slice(0, 55)}"`;
 
-    if (roll.tier === 'safe') {
-      narrative = win
-        ? `You keep your head down and execute "${actionText}" cleanly. Debris crashes inches behind your boots while Power loudly claims credit for saving your life—even though she hid behind a vending machine.`
-        : `Playing it safe buys breathing room, until a rotten ceiling pipe bursts straight onto your suit. Worse, the creature smells hesitation (fear feeds devils!).`;
-      deltas = win ? { hp: -4, calm: 4, lifespan: 0, debt: 15000 } : { hp: -12, calm: -8, lifespan: 0, debt: 30000 };
-      flag = win ? `Turn ${t}: Played cautious; Power owes you cover.` : `Turn ${t}: Hesitated under pressure; devil sensed fear.`;
-    } else if (roll.tier === 'risky' || roll.tier === 'free') {
-      narrative = win
-        ? `You commit hard to "${actionText}" and land a visceral strike! Blood splashes across the tile floor—your gambit works, though a sharp devil fang clips your ribs on the way out.`
-        : `Your risky lunge misses by an inch. Concrete explodes beneath your heel as a nearby devil laughs from the shadows and offers an ugly shortcut.`;
-      deltas = win ? { hp: -12, calm: 6, lifespan: -0.2, debt: 0 } : { hp: -22, calm: -10, lifespan: -0.5, debt: 50000 };
-      devilVoice = '“That hurt! Want to borrow my claws? Only costs your memory of last summer…”';
-      devilWant = 'One warm childhood memory or half a year of lifespan.';
-      flag = `Turn ${t}: Took a bruised risky gamble (${roll.verdict}).`;
+    if (!roll) {
+      narrative = `You go with "${actionText}". For half a beat, Tokyo actually slows down—Power loudly complains about vegetables from down the hall while rain taps against cracked glass.\n\nThen the floorboards creak. Something small with too many eyes peers around the doorway, curious about what you’ll offer next.`;
+      deltas = { hp: 0, calm: 5, lifespan: 0, debt: 0 };
+      devilVoice = '“You’re weirdly calm… got anything sweet in your pockets?”';
+      devilWant = 'Information, a cigarette, or a drop of blood.';
+    } else if (win) {
+      narrative = `You commit hard to "${actionText}" and pull it off cleanly! Blood and sparks cut across the room while a bystander stares with their jaw on the floor.\n\nEven so, victory leaves a lingering hook: a torn Public Safety badge lies smoking on the floor beside a ringing payphone.`;
+      deltas = { hp: -8, calm: 8, lifespan: -0.2, debt: -25000 };
     } else {
-      narrative = win
-        ? `Absolute Chainsaw-Man madness! Going full throttle on "${actionText}" tears the threat wide open while a terrified civilian drops a warm pork bun beside your boot. Even Aki stares in disbelief.`
-        : `Unhinged chaos backfires spectacularly! You crash straight through a dry-cleaning rack, wearing three tangled hangers while a grinning devil collects its toll straight from your mind.`;
-      deltas = win ? { hp: -16, calm: 12, lifespan: -0.4, debt: -40000 } : { hp: -28, calm: -12, lifespan: -1.0, debt: 120000 };
-      memoryLost = win ? '' : `Forgot what your favorite breakfast tasted like (Turn ${t} toll).`;
-      npcShift = win ? 'Aki: +1 (impressed by grit)' : 'Aki: -1 (reckless mess)';
-      flag = `Turn ${t}: Wild stunt — ${win ? 'stole momentum' : 'paid heavy debt & memory'}.`;
-    }
-
-    if (twistDue && g.memoryFlags.length) {
-      const refFlag = g.memoryFlags[Math.floor(Math.random() * g.memoryFlags.length)];
-      narrative += `\n\n⚡ TWIST: Right as you catch your breath, a pigeon perches on the broken streetlight—and your earlier choice ("${refFlag}") catches up! A Public Safety courier steps out holding a sealed order with Makima’s wax stamp.`;
-      devilVoice = devilVoice || '“Didn’t think anyone saw that earlier, did you?”';
-      devilWant = devilWant || 'Obey the sealed envelope without reading page two.';
-    } else {
-      narrative += `\n\nAcross the alley, another set of red eyes flickers awake in the rain—and a phone booth starts ringing by itself.`;
+      narrative = `"${actionText}" goes delightfully sideways! You crash straight through a stack of crates as a grinning devil catches your collar mid-fall and leans in close.\n\n“Good try,” it chuckles, tapping your forehead with one cold claw.`;
+      deltas = { hp: -18, calm: -6, lifespan: -0.4, debt: 60000 };
+      devilVoice = '“I’ll pull you out of this mess—just owe me one tiny favor later.”';
+      devilWant = 'One unspoken favor to be collected whenever it wants.';
     }
 
     return {
       narrative,
       devil_voice: devilVoice,
       devil_want: devilWant,
-      challenge_type: nextCh,
+      challenge_type: roll ? 'action' : 'story',
       location: g.location,
       deltas,
-      memory_lost: memoryLost,
+      memory_lost: '',
       new_contract: '',
       consequence_flag: flag,
-      npc_shift: npcShift,
-      summary_add: `Turn ${t}: ${actionText.slice(0, 60)} (${roll.verdict}).`,
+      npc_shift: '',
+      summary_add: `Turn ${t}: ${actionText.slice(0, 60)}.`,
       choices: [
-        { tier: 'safe', label: 'Patch your bleeding arm and answer the ringing phone cautiously.', cost_hint: 'Small time loss; low risk' },
-        { tier: 'risky', label: 'Follow the red eyes into the dark alley with your weapon raised.', cost_hint: 'Ambush chance (-HP / +clues)' },
-        { tier: 'wild', label: 'Bargain with the watching devil right now using your debt as leverage.', cost_hint: 'Big power or steep lifespan/memory toll' }
+        { tier: 'safe', label: 'Keep talking, observe carefully, or take a breather.', cost_hint: 'No dice roll; pure story' },
+        { tier: 'risky', label: 'Push your advantage before the devil changes its mind.', cost_hint: 'Dramatic roll / real stakes' },
+        { tier: 'wild', label: 'Flip the table completely with a crazy Chainsaw-style play.', cost_hint: 'High stakes / big shift' }
       ],
       offline: true
     };
   }
 
-  // ---------- Prompt Builder + AI Calls (Gemini & OpenRouter) ----------
+  // ---------- Soft-Guidance Prompt Builder (Supports Freedom, Never Chains the AI!) ----------
   function buildGmPrompt(g, actionText, roll, canonSnippets) {
-    const twistDue = (g.turn + 1) % 3 === 0 || (g.turn + 1) % 4 === 0;
-    const recent = g.log.slice(-4).map((m) => (m.kind === 'player' ? `PLAYER: ${m.text}` : `GM: ${m.text}`)).join('\n');
-    const lastCh = g.lastChallenges.slice(-2).join(', ') || 'none';
-    const twistTarget = g.memoryFlags.length ? g.memoryFlags[Math.floor(Math.random() * g.memoryFlags.length)] : 'starting debt';
+    const recent = g.log.slice(-6).map((m) => (m.kind === 'player' ? `PLAYER: ${m.text}` : `GM: ${m.text}`)).join('\n');
+    const npcs = Object.entries(g.npcMoods);
+    const gentleTwist = g.turn >= 3 && g.turn % 4 === 0 && g.memoryFlags.length
+      ? `- Optional story nudge: this might be a fun turn to echo or twist an earlier thread (${g.memoryFlags[g.memoryFlags.length - 1]}), if it fits naturally.`
+      : '';
 
-    const system = `You are the Chainsaw Man RPG Game Master (Fujimoto tone: visceral dark horror mixed with sudden absurd comedy).
-CANON RULES (strict, no invented lore contradicting canon):
-- Fear feeds devils; calm or crazy grit rattles them.
-- Devil contracts are strictly binding (price: HP/blood, lifespan, body parts, memory, or yen debt).
-- Hybrids survive heavy trauma if trigger is pulled and blood is drunk. Fiends CANNOT make contracts with devils.
-- Starting Arc cap: Volumes 1-${g.arcMaxVol} ONLY. Never spoil events past Vol. ${g.arcMaxVol}.
-- FUN ENGINE: Open hot, give devils a distinct voice and greedy want, make success tempt with a price, make failure twist the story, end with a sharp cliffhanger + 3 choices (1 safe, 1 risky, 1 wild).
-- ANTI-REPEAT: Recent challenges were [${lastCh}]. Pick a DIFFERENT challenge_type this turn.
-${twistDue ? `- MANDATORY TWIST THIS TURN: Pay off or twist this earlier consequence -> "${twistTarget}"!` : ''}
-Return ONLY valid JSON matching:
-{"narrative":"2-3 punchy paragraphs ending in a cliffhanger","devil_voice":"quote or empty","devil_want":"what devil wants or empty","challenge_type":"combat|bargain|mystery|social|horror|comedy","location":"short location","deltas":{"hp":0,"calm":0,"lifespan":0,"debt":0},"memory_lost":"string or empty","new_contract":"string or empty","consequence_flag":"short 1-line remembered fact","npc_shift":"e.g. Aki: +1 (reason) or empty","summary_add":"1 short sentence","choices":[{"tier":"safe","label":"...","cost_hint":"..."},{"tier":"risky","label":"...","cost_hint":"..."},{"tier":"wild","label":"...","cost_hint":"..."}]}`;
+    const system = `You are the Game Master for an open-ended, player-driven Chainsaw Man RPG (Fujimoto tone: visceral weird horror mixed with sudden deadpan comedy and real emotion).
+CORE PHILOSOPHY — PLAYER & STORY FREEDOM:
+- Follow the player's lead! Whether they choose fighting, absurd comedy, running a bakery, flirting, double-crossing Public Safety, or befriending a bizarre devil, roll with their choice sincerely and invent interesting scenes, original devils, or canon characters (up to Vol. ${g.arcMaxVol}) as needed.
+- Never spoil canon events past Vol. ${g.arcMaxVol}. Keep world physics/rules consistent (fear feeds devils; contracts bind; hybrids revive via trigger + blood; fiends cannot sign devil contracts).
+- Give devils a distinct voice and strange desire when they appear. Keep pacing fresh instead of repeating the same beat twice.
+${gentleTwist}
+- Return valid JSON so the HUD stays accurate (keep stats reasonable; 0 deltas if just talking):
+{"narrative":"2-3 vivid paragraphs ending on an open moment or hook","devil_voice":"quote if a devil speaks, else empty","devil_want":"what it wants if bargaining, else empty","challenge_type":"story|combat|bargain|mystery|comedy|horror","location":"current location","deltas":{"hp":0,"calm":0,"lifespan":0,"debt":0},"memory_lost":"optional or empty","new_contract":"optional or empty","consequence_flag":"short 1-line thing the world might remember later, or empty","npc_shift":"optional e.g. 'Kobeni: +1' or 'Coffee Devil: +2'","summary_add":"1 short sentence","choices":[{"tier":"safe","label":"cautious or social option","cost_hint":"..."},{"tier":"risky","label":"bold option","cost_hint":"..."},{"tier":"wild","label":"weird/unhinged option","cost_hint":"..."}]}`;
 
-    const user = `LEDGER:
-Name: ${g.name} | Class: ${g.roleLabel} | Weapon: ${g.weapon} | Turn: ${g.turn + 1}
+    const rollLine = roll
+      ? `DICE ROLL (honor this outcome naturally): d20=${roll.raw} + mod(${roll.mod}) = ${roll.total} vs DC ${roll.dc} (${roll.tier.toUpperCase()}) => ${roll.verdict}`
+      : `NO DICE ROLL NEEDED: Narrate this freely based on character skills, tone, and common sense.`;
+
+    const user = `CHARACTER & WORLD STATE:
+Name: ${g.name} | Role: ${g.roleLabel} | Weapon/Form: ${g.weapon} | Turn: ${g.turn + 1}
 HP/Blood: ${g.hp}/100 | Calm: ${g.calm}/100 | Lifespan: ${g.lifespan.toFixed(1)} yrs | Debt: ¥${g.debt}
 Location: ${g.location}
 Contracts: ${g.contracts.join('; ') || 'None'}
 Memories Lost: ${g.memoriesLost.join('; ') || 'None'}
-NPC Moods: ${Object.entries(g.npcMoods).map(([k, v]) => `${k}:${v}`).join(', ')}
-World Flags: ${g.memoryFlags.slice(-8).join(' | ')}
-Rolling Summary: ${g.storySummary}
-${canonSnippets.length ? `\nCANON FACTS FROM ARCHIVE:\n${canonSnippets.join('\n')}` : ''}
+NPC Relationships: ${npcs.length ? npcs.map(([k, v]) => `${k}: ${v >= 0 ? '+' : ''}${v}`).join(', ') : 'None established yet'}
+Memory Flags: ${g.memoryFlags.slice(-10).join(' | ') || 'Fresh start'}
+Story So Far: ${g.storySummary}
+${canonSnippets.length ? `\nCANON REFERENCE (from archive):\n${canonSnippets.join('\n')}` : ''}
 
-RECENT LOG:
+RECENT TURNS:
 ${recent}
 
 PLAYER ACTION: "${actionText}"
-REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod}) = ${roll.total} vs DC ${roll.dc} (${roll.tier.toUpperCase()}) => ${roll.verdict}`;
+${rollLine}`;
 
     return { system, user };
   }
 
-  function parseDonkeyProofJson(rawText, g, roll) {
+  function parseDonkeyProofJson(rawText, g) {
     let txt = String(rawText || '').trim();
     txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
     const first = txt.indexOf('{');
@@ -350,21 +345,21 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     }
     if (!obj || typeof obj !== 'object') {
       return {
-        narrative: txt || 'The devil lunges through the static before you can blink—your pulse spikes as the dust settles.',
+        narrative: txt || 'The rain pauses for half a second as something shifts across the street.',
         devil_voice: '',
         devil_want: '',
-        challenge_type: 'mystery',
+        challenge_type: 'story',
         location: g.location,
-        deltas: roll.verdict.includes('FAIL') || roll.verdict.includes('DISASTER') ? { hp: -12, calm: -6, lifespan: 0, debt: 0 } : { hp: -4, calm: 2, lifespan: 0, debt: 0 },
+        deltas: { hp: 0, calm: 0, lifespan: 0, debt: 0 },
         memory_lost: '',
         new_contract: '',
-        consequence_flag: `Turn ${g.turn + 1}: Survived unexpected turn (${roll.verdict}).`,
+        consequence_flag: '',
         npc_shift: '',
-        summary_add: `Turn ${g.turn + 1}: Acted with ${roll.verdict}.`,
+        summary_add: `Turn ${g.turn + 1}: Story continued freely.`,
         choices: [
-          { tier: 'safe', label: 'Hold position, check your blood/wounds, and listen carefully.', cost_hint: 'Low risk; devil closes distance' },
-          { tier: 'risky', label: 'Press straight forward with your weapon or contract ready.', cost_hint: 'HP/lifespan risk for real edge' },
-          { tier: 'wild', label: 'Attempt an unhinged Chainsaw-style gamble to flip the room.', cost_hint: 'Huge payoff or brutal price' }
+          { tier: 'safe', label: 'Keep talking or look closer before making a move.', cost_hint: 'Low risk' },
+          { tier: 'risky', label: 'Push forward and test your luck directly.', cost_hint: 'Real stakes' },
+          { tier: 'wild', label: 'Do something completely unexpected.', cost_hint: 'High chaos' }
         ]
       };
     }
@@ -372,7 +367,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     const tiers = ['safe', 'risky', 'wild'];
     obj.choices = tiers.map((t, i) => ({
       tier: t,
-      label: (ch && ch[i] && ch[i].label) ? String(ch[i].label).slice(0, 140) : `Take a ${t} move.`,
+      label: (ch && ch[i] && ch[i].label) ? String(ch[i].label).slice(0, 150) : `Try a ${t} move.`,
       cost_hint: (ch && ch[i] && ch[i].cost_hint) ? String(ch[i].cost_hint).slice(0, 60) : ''
     }));
     return obj;
@@ -384,14 +379,11 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: prompt.system }] },
           contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
-          generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 900 }
+          generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 1000 }
         })
       });
       const data = await res.json();
@@ -413,8 +405,8 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
           { role: 'system', content: prompt.system },
           { role: 'user', content: prompt.user }
         ],
-        max_tokens: 900,
-        temperature: 0.85
+        max_tokens: 1000,
+        temperature: 0.9
       })
     });
     const data = await res.json();
@@ -422,14 +414,13 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     return data?.choices?.[0]?.message?.content || '';
   }
 
-  // ---------- Apply Turn Output Safely (JS clamps & validates everything) ----------
   function applyTurnToGame(g, actionText, roll, rawOut) {
-    const out = parseDonkeyProofJson(rawOut, g, roll);
+    const out = parseDonkeyProofJson(rawOut, g);
     const d = out.deltas || {};
-    const hpD = clamp(Number(d.hp) || 0, -45, 45);
-    const calmD = clamp(Number(d.calm) || 0, -35, 35);
-    const lifeD = clamp(Number(d.lifespan) || 0, -5, 0);
-    const debtD = clamp(Number(d.debt) || 0, -500000, 2000000);
+    const hpD = clamp(Number(d.hp) || 0, -50, 50);
+    const calmD = clamp(Number(d.calm) || 0, -40, 40);
+    const lifeD = clamp(Number(d.lifespan) || 0, -8, 1);
+    const debtD = clamp(Number(d.debt) || 0, -1000000, 3000000);
 
     g.turn += 1;
     g.hp = clamp(g.hp + hpD, 0, g.maxHp);
@@ -441,7 +432,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     const priceParts = [];
     if (hpD) priceParts.push(`HP ${hpD > 0 ? '+' : ''}${hpD}`);
     if (calmD) priceParts.push(`Calm ${calmD > 0 ? '+' : ''}${calmD}`);
-    if (lifeD) priceParts.push(`Lifespan ${lifeD} yrs`);
+    if (lifeD) priceParts.push(`Lifespan ${lifeD > 0 ? '+' : ''}${lifeD} yrs`);
     if (debtD) priceParts.push(`Debt ${debtD > 0 ? '+' : ''}¥${debtD.toLocaleString()}`);
 
     if (out.memory_lost && String(out.memory_lost).trim()) {
@@ -451,7 +442,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     }
     if (out.new_contract && String(out.new_contract).trim()) {
       if (g.role === 'fiend') {
-        priceParts.push('Contract blocked (Fiends cannot sign contracts!)');
+        priceParts.push('Contract failed (Fiends cannot sign contracts)');
       } else {
         const nc = String(out.new_contract).trim().slice(0, 100);
         if (!g.contracts.includes(nc)) g.contracts.push(nc);
@@ -460,13 +451,15 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     }
     if (out.consequence_flag && String(out.consequence_flag).trim()) {
       g.memoryFlags.push(String(out.consequence_flag).trim().slice(0, 130));
-      if (g.memoryFlags.length > 10) g.memoryFlags = g.memoryFlags.slice(-10);
+      if (g.memoryFlags.length > 12) g.memoryFlags = g.memoryFlags.slice(-12);
     }
     if (out.npc_shift && String(out.npc_shift).trim()) {
-      const m = String(out.npc_shift).match(/(Aki|Power|Makima|Kishibe)\s*:\s*([+-]?\d+)/i);
+      const m = String(out.npc_shift).match(/^([^:]{1,30}):\s*([+-]?\d+)/);
       if (m) {
-        const k = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
-        g.npcMoods[k] = clamp((g.npcMoods[k] || 0) + parseInt(m[2], 10), -5, 5);
+        const npcName = m[1].trim();
+        g.npcMoods[npcName] = clamp((g.npcMoods[npcName] || 0) + parseInt(m[2], 10), -5, 5);
+        const keys = Object.keys(g.npcMoods);
+        if (keys.length > 12) delete g.npcMoods[keys[0]];
       }
     }
     if (out.challenge_type) {
@@ -475,7 +468,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     }
     if (out.summary_add) {
       g.storySummary = `${g.storySummary} ${String(out.summary_add).trim()}`.trim();
-      if (g.storySummary.length > 900) g.storySummary = `…${g.storySummary.slice(-860)}`;
+      if (g.storySummary.length > 950) g.storySummary = `…${g.storySummary.slice(-900)}`;
     }
 
     g.choices = out.choices;
@@ -490,7 +483,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
       priceNote: priceParts.join(' • '),
       offline: Boolean(out.offline)
     });
-    if (g.log.length > 36) g.log = g.log.slice(-36);
+    if (g.log.length > 40) g.log = g.log.slice(-40);
 
     if (g.hp <= 0 || g.lifespan <= 0) {
       if (g.role === 'hybrid' && g.lifespan > 0) {
@@ -519,18 +512,17 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     busy = true;
     render();
 
-    const roll = rollDice(tier, game);
+    const roll = maybeRollDice(tier, actionText, game);
     const key = getStoredKey().trim();
     const prefs = getProviderPrefs();
     const provider = prefs.provider || 'gemini';
     const model = prefs.model || PROVIDERS[provider].defaultModel;
 
     try {
-      let resultObj;
       if (!key) {
-        await new Promise((r) => setTimeout(r, 350));
-        resultObj = runOfflineTurn(game, actionText, roll);
-        applyTurnToGame(game, actionText, roll, JSON.stringify(resultObj));
+        await new Promise((r) => setTimeout(r, 300));
+        const res = runOfflineTurn(game, actionText, roll);
+        applyTurnToGame(game, actionText, roll, JSON.stringify(res));
       } else {
         const snippets = searchCanonSnippets(`${actionText} ${game.location} ${game.contracts.join(' ')}`, game.arcMaxVol);
         const prompt = buildGmPrompt(game, actionText, roll, snippets);
@@ -542,7 +534,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
         kind: 'error',
         text: `AI API error: ${err.message}. Check your API key / model ID in Settings, or clear the key to continue in Offline Demo mode.`
       });
-      saveGame(game);
+      saveGame(g);
     } finally {
       busy = false;
       render();
@@ -551,27 +543,27 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     }
   }
 
-  // ---------- Render UI ----------
   function renderSetup() {
     const prefs = getProviderPrefs();
     const prov = prefs.provider || 'gemini';
     const hasKey = Boolean(getStoredKey());
     root.innerHTML = `
       <section class="prose-card">
-        <h2>New Chainsaw World Run</h2>
-        <p style="margin:0 0 12px;">Pick your identity and starting arc. Play right away in <strong>Offline Starter Mode</strong>, or add your own free API key below for unlimited dynamic AI storytelling.</p>
+        <h2>Enter Chainsaw World</h2>
+        <p style="margin:0 0 12px;">Create any character or write your own opening. Play immediately in <strong>Offline Starter Mode</strong>, or connect your own free API key for open-ended AI roleplay.</p>
 
         <div class="rpg-form-grid">
           <div>
-            <label for="rpg-name" class="rpg-lbl">Hunter Name</label>
+            <label for="rpg-name" class="rpg-lbl">Name</label>
             <input id="rpg-name" class="search-input" style="padding-left:10px;" value="Ren" maxlength="28" />
           </div>
           <div>
-            <label for="rpg-role" class="rpg-lbl">Class</label>
+            <label for="rpg-role" class="rpg-lbl">Class / Role</label>
             <select id="rpg-role" class="search-input" style="padding-left:10px;">
-              <option value="hunter">Human Devil Hunter (Contracts)</option>
+              <option value="hunter">Public Safety Hunter (Contracts)</option>
               <option value="hybrid">Weapon Hybrid (Trigger + Blood Heal)</option>
               <option value="fiend">Fiend (Strong Body; No Contracts)</option>
+              <option value="rogue">Civilian / Rogue (Unregistered)</option>
             </select>
           </div>
           <div id="rpg-contract-wrap">
@@ -580,7 +572,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
               <option value="fox">Fox Devil (“Kon”)</option>
               <option value="ghost">Ghost Devil (Right Arm)</option>
               <option value="stone">Stone Devil (Circle)</option>
-              <option value="none">No Contract Yet (Pure Grit)</option>
+              <option value="none">No Contract Yet (Bargain Live)</option>
             </select>
           </div>
           <div id="rpg-weapon-wrap" hidden>
@@ -588,17 +580,24 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
             <input id="rpg-weapon" class="search-input" style="padding-left:10px;" value="Katana" maxlength="30" />
           </div>
           <div>
-            <label for="rpg-arc" class="rpg-lbl">Starting Arc (Spoiler-Safe)</label>
+            <label for="rpg-arc" class="rpg-lbl">Starting World / Arc</label>
             <select id="rpg-arc" class="search-input" style="padding-left:10px;">
               ${Object.entries(ARCS).map(([k, a]) => `<option value="${k}">${esc(a.label)}</option>`).join('')}
             </select>
           </div>
         </div>
 
-        <details class="scene-acc" style="margin-top:14px;" ${hasKey ? 'open' : ''}>
+        <label for="rpg-custom" class="rpg-lbl" style="margin-top:10px;">Custom Backstory / Opening Idea (Optional)</label>
+        <textarea id="rpg-custom" class="search-input" rows="2" style="padding:8px 10px;resize:vertical;" placeholder="e.g. I'm a broke bakery worker hiding a tiny Vending Machine Devil in my backpack..."></textarea>
+
+        <label style="display:flex;align-items:center;gap:7px;font-size:0.83rem;color:#d1d5db;margin-top:10px;">
+          <input type="checkbox" id="rpg-dice-init" checked /> Use Smart Dice (rolls only on risky/wild danger; uncheck for pure free RP)
+        </label>
+
+        <details class="scene-acc" style="margin-top:12px;" ${hasKey ? 'open' : ''}>
           <summary class="scene-header"><div class="scene-title-wrap"><div class="scene-title">🔑 Bring Your Own API Key (Optional — Free AI Studio / OpenRouter)</div></div></summary>
           <div class="scene-body" style="padding-top:12px;">
-            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Your key stays strictly in your own browser (session-only unless you check Remember). Leave blank to play the offline starter encounter first.</p>
+            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Your key stays strictly in your own browser (session-only unless you check Remember). Leave blank to play the starter demo first.</p>
             <div class="rpg-form-grid">
               <div>
                 <label for="rpg-provider" class="rpg-lbl">AI Provider</label>
@@ -615,14 +614,14 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
             <label for="rpg-key" class="rpg-lbl" style="margin-top:8px;">API Key</label>
             <input id="rpg-key" type="password" class="search-input" style="padding-left:10px;" placeholder="${esc(PROVIDERS[prov].placeholder)}" value="${esc(getStoredKey())}" autocomplete="off" />
             <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:#d1d5db;margin-top:8px;">
-              <input type="checkbox" id="rpg-remember" /> Remember key on this device (unchecked = wipe on tab close)
+              <input type="checkbox" id="rpg-remember" /> Remember key on this device
             </label>
             <p id="rpg-prov-help" style="font-size:0.78rem;color:var(--muted);margin:6px 0 0;">${esc(PROVIDERS[prov].help)}</p>
           </div>
         </details>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-          <button type="button" id="rpg-start-btn" class="support-btn" style="padding:10px 16px;font-size:0.9rem;">🔥 Enter Chainsaw World</button>
+          <button type="button" id="rpg-start-btn" class="support-btn" style="padding:10px 16px;font-size:0.9rem;">🔥 Start Playing</button>
           <label class="action-pill" style="cursor:pointer;">📥 Import Save<input type="file" id="rpg-import-file" accept=".json,application/json" class="sr-only" /></label>
         </div>
       </section>
@@ -632,8 +631,9 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     const cWrap = document.getElementById('rpg-contract-wrap');
     const wWrap = document.getElementById('rpg-weapon-wrap');
     roleSel.addEventListener('change', () => {
-      cWrap.hidden = roleSel.value !== 'hunter';
-      wWrap.hidden = roleSel.value === 'hunter';
+      const hasContract = roleSel.value === 'hunter' || roleSel.value === 'rogue';
+      cWrap.hidden = !hasContract;
+      wWrap.hidden = hasContract;
     });
 
     const provSel = document.getElementById('rpg-provider');
@@ -656,7 +656,9 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
         role: roleSel.value,
         weapon: document.getElementById('rpg-weapon').value,
         contractKey: document.getElementById('rpg-contract').value,
-        arcKey: document.getElementById('rpg-arc').value
+        arcKey: document.getElementById('rpg-arc').value,
+        customPrompt: document.getElementById('rpg-custom').value,
+        diceEnabled: document.getElementById('rpg-dice-init').checked
       });
       saveGame(game);
       render();
@@ -682,17 +684,17 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
     const hasKey = Boolean(getStoredKey());
     const prefs = getProviderPrefs();
     const prov = prefs.provider || 'gemini';
-    const nextTurn = game.turn + 1;
-    const twistIncoming = nextTurn % 3 === 0 || nextTurn % 4 === 0;
+    const npcList = Object.entries(game.npcMoods || {});
 
     root.innerHTML = `
       <div class="rpg-hud" aria-label="Character stats">
         <div class="rpg-hud-top">
           <div>
             <strong>${esc(game.name)}</strong> • <span>${esc(game.roleLabel)}</span> • <span>Turn ${game.turn}</span>
-            <div style="font-size:0.75rem;color:var(--muted);">📍 ${esc(game.location)} ${twistIncoming ? '• ⚡ Twist near' : ''}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">📍 ${esc(game.location)}</div>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="chip-tool" id="rpg-dice-btn">${game.diceEnabled ? '🎲 Dice: ON' : '🎭 Pure RP'}</button>
             <button type="button" class="chip-tool" id="rpg-ledger-btn">🧠 Memory (${game.memoryFlags.length})</button>
             <button type="button" class="chip-tool" id="rpg-settings-btn">🔑 ${hasKey ? 'AI Active' : 'Demo Mode'}</button>
             <button type="button" class="chip-tool" id="rpg-export-btn">💾 Export</button>
@@ -711,8 +713,8 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
         <h2>What the World Remembers</h2>
         <p style="font-size:0.83rem;margin:0 0 6px;"><strong>Contracts:</strong> ${esc(game.contracts.join(' | ') || 'None')}</p>
         <p style="font-size:0.83rem;margin:0 0 6px;"><strong>Memories Lost:</strong> ${esc(game.memoriesLost.join(' | ') || 'None yet')}</p>
-        <p style="font-size:0.83rem;margin:0 0 6px;"><strong>NPC Moods:</strong> ${Object.entries(game.npcMoods).map(([k, v]) => `${esc(k)} (${v >= 0 ? '+' : ''}${v})`).join(' • ')}</p>
-        <ul>${game.memoryFlags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+        <p style="font-size:0.83rem;margin:0 0 6px;"><strong>NPCs Met:</strong> ${npcList.length ? npcList.map(([k, v]) => `${esc(k)} (${v >= 0 ? '+' : ''}${v})`).join(' • ') : 'None recorded yet'}</p>
+        ${game.memoryFlags.length ? `<ul>${game.memoryFlags.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
       </section>` : ''}
 
       ${showSettings ? `<section class="prose-card" style="margin-bottom:12px;">
@@ -745,7 +747,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
         ${game.log.map((m) => {
           if (m.kind === 'player') {
             return `<div class="rpg-msg rpg-player">
-              <div class="rpg-roll-badge">🎲 d20=${m.roll.raw}${m.roll.mod ? (m.roll.mod > 0 ? `+${m.roll.mod}` : m.roll.mod) : ''} (${m.roll.total} vs DC ${m.roll.dc}) → <strong>${esc(m.roll.verdict)}</strong></div>
+              ${m.roll ? `<div class="rpg-roll-badge">🎲 d20=${m.roll.raw}${m.roll.mod ? (m.roll.mod > 0 ? `+${m.roll.mod}` : m.roll.mod) : ''} (${m.roll.total} vs DC ${m.roll.dc}) → <strong>${esc(m.roll.verdict)}</strong></div>` : ''}
               <div>${esc(m.text)}</div>
             </div>`;
           }
@@ -756,7 +758,7 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
             <div style="font-size:0.71rem;color:var(--crimson);font-weight:700;text-transform:uppercase;margin-bottom:5px;">Turn ${m.turn}${m.offline ? ' • Offline Starter' : ''}</div>
             ${m.text.split(/\n+/).map((p) => `<p style="margin:0 0 8px;">${esc(p)}</p>`).join('')}
             ${m.devilVoice ? `<div class="quote-box" style="margin-top:6px;padding-right:12px;"><div class="quote-speaker">Devil Voice</div><div class="quote-text">${esc(m.devilVoice)}${m.devilWant ? `<div style="font-size:0.76rem;color:#fda4af;margin-top:3px;">Want: ${esc(m.devilWant)}</div>` : ''}</div></div>` : ''}
-            ${m.priceNote ? `<div class="rpg-price-tag">⚖️ Price: ${esc(m.priceNote)}</div>` : ''}
+            ${m.priceNote ? `<div class="rpg-price-tag">⚖️ ${esc(m.priceNote)}</div>` : ''}
           </article>`;
         }).join('')}
       </div>
@@ -765,9 +767,15 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
         <section class="tldr-card" style="margin-top:12px;">
           <span class="badge-red">Run Ended on Turn ${game.turn}</span>
           <p style="margin:0 0 10px;">Your story ended inside ${esc(game.location)} with ${game.memoryFlags.length} remembered consequences.</p>
-          <button type="button" class="support-btn" id="rpg-restart-dead">Start a Fresh Hunter</button>
+          <button type="button" class="support-btn" id="rpg-restart-dead">Start a Fresh Character</button>
         </section>
       ` : `
+        <form class="rpg-free-form" id="rpg-free-form" style="margin-bottom:10px;">
+          <label for="rpg-free-input" class="sr-only">Do or say anything</label>
+          <input id="rpg-free-input" class="search-input" style="padding-left:12px;" placeholder="${busy ? 'Narrating…' : 'Say or do literally anything…'}" ${busy ? 'disabled' : ''} />
+          <button type="submit" class="support-btn" ${busy ? 'disabled' : ''}>${busy ? '…' : 'Act'}</button>
+        </form>
+
         <div class="rpg-choices">
           ${game.choices.map((c) => `<button type="button" class="rpg-choice-btn rpg-tier-${esc(c.tier)}" data-choice-tier="${esc(c.tier)}" data-choice-text="${esc(c.label)}" ${busy ? 'disabled' : ''}>
             <span class="rpg-tier-tag">${esc(c.tier.toUpperCase())}</span>
@@ -775,15 +783,14 @@ REAL JS DICE ROLL (YOU MUST OBEY THIS OUTCOME): d20=${roll.raw} + mod(${roll.mod
             ${c.cost_hint ? `<small>${esc(c.cost_hint)}</small>` : ''}
           </button>`).join('')}
         </div>
-
-        <form class="rpg-free-form" id="rpg-free-form">
-          <label for="rpg-free-input" class="sr-only">Free action</label>
-          <input id="rpg-free-input" class="search-input" style="padding-left:12px;" placeholder="${busy ? 'Rolling dice & narrating…' : 'Or type any free action…'}" ${busy ? 'disabled' : ''} />
-          <button type="submit" class="support-btn" ${busy ? 'disabled' : ''}>${busy ? '…' : 'Act'}</button>
-        </form>
       `}
     `;
 
+    document.getElementById('rpg-dice-btn').addEventListener('click', () => {
+      game.diceEnabled = !game.diceEnabled;
+      saveGame(game);
+      render();
+    });
     document.getElementById('rpg-ledger-btn').addEventListener('click', () => { showLedger = !showLedger; render(); });
     document.getElementById('rpg-settings-btn').addEventListener('click', () => { showSettings = !showSettings; render(); });
     document.getElementById('rpg-new-btn').addEventListener('click', () => {
