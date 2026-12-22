@@ -150,6 +150,7 @@ export function renderLayout({
   const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   const navTabs = [
     { id: 'home', label: 'Home', path: '/' },
+    { id: 'rpg', label: '🎮 Play RPG', path: '/rpg/' },
     { id: 'volumes', label: 'Volumes 1–9', path: '/volumes/' },
     ...VOL_META.map((v) => ({ id: v.slug, label: `Vol. ${v.num}`, path: `/volumes/${v.slug}/` })),
     { id: 'characters', label: 'Characters (48)', path: '/characters/' },
@@ -243,6 +244,7 @@ export function renderLayout({
     <div class="drawer-section">
       <p class="drawer-label">Explore</p>
       <a class="drawer-link${activeNav === 'home' ? ' active' : ''}" href="${esc(u('/'))}">Home <small>Overview + FAQ</small></a>
+      <a class="drawer-link${activeNav === 'rpg' ? ' active' : ''}" href="${esc(u('/rpg/'))}">🎮 Play Chainsaw RPG <small>BYOK</small></a>
       <a class="drawer-link${activeNav === 'volumes' ? ' active' : ''}" href="${esc(u('/volumes/'))}">All Volumes <small>Vols. 1–9</small></a>
       <a class="drawer-link${activeNav === 'characters' ? ' active' : ''}" href="${esc(u('/characters/'))}">48 Characters <small>Encyclopedia</small></a>
       <a class="drawer-link${activeNav === 'lore' ? ' active' : ''}" href="${esc(u('/lore/'))}">Lore &amp; Contracts <small>Hub</small></a>
@@ -323,6 +325,7 @@ export function renderLayout({
 
   <div class="toast" id="toast" role="status" aria-live="polite">Done!</div>
   <script src="${esc(u('/assets/app.js'))}" defer></script>
+  ${extraScript ? `<script src="${esc(extraScript)}" defer></script>` : ''}
 </body>
 </html>`;
 }
