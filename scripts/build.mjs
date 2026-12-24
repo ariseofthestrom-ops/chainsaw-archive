@@ -142,6 +142,10 @@ fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src/assets/styles.css'), path.join(DIST, 'assets/styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/app.js'), path.join(DIST, 'assets/app.js'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/rpg.js'), path.join(DIST, 'assets/rpg.js'));
+const iconsDir = path.join(ROOT, 'src/assets/icons');
+if (fs.existsSync(iconsDir)) {
+  fs.cpSync(iconsDir, path.join(DIST, 'assets/icons'), { recursive: true });
+}
 const iconSrc = path.join(ROOT, 'src/assets/favicon.jpg');
 if (fs.existsSync(iconSrc)) {
   fs.copyFileSync(iconSrc, path.join(DIST, 'assets/favicon.jpg'));
