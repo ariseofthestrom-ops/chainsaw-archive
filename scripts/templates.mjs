@@ -186,7 +186,11 @@ export function renderLayout({
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d10'/%3E%3Cpath d='M16 44L40 16l8 8-24 28H16v-8z' fill='%23e11d48'/%3E%3Ccircle cx='22' cy='42' r='4' fill='%23f3f4f6'/%3E%3C/svg%3E" />
+  <meta property="og:image" content="${esc(absUrl('/assets/favicon.jpg'))}" />
+  <meta name="twitter:image" content="${esc(absUrl('/assets/favicon.jpg'))}" />
+  <link rel="icon" type="image/jpeg" href="${esc(u('/assets/favicon.jpg'))}" />
+  <link rel="shortcut icon" href="${esc(u('/assets/favicon.jpg'))}" />
+  <link rel="apple-touch-icon" href="${esc(u('/assets/favicon.jpg'))}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
