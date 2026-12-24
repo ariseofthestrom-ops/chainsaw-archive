@@ -844,7 +844,10 @@ writeFile('rpg/index.html', renderLayout({
   bottomNav: { left: { label: '← Volumes', path: '/volumes/' }, mid: { label: 'Home', path: '/' }, right: { label: 'Characters →', path: '/characters/' } },
   bodyHtml: `
     ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Chainsaw World RPG', path: '/rpg/' }])}
-    <h1 class="page-title">Chainsaw World RPG</h1>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+      <img src="${esc(u('/assets/icons/rpg.png'))}" alt="" width="56" height="56" style="border-radius:12px;border:1px solid var(--border);object-fit:cover;flex-shrink:0;" />
+      <h1 class="page-title" style="margin:0;">Chainsaw World RPG</h1>
+    </div>
     <p class="page-subtitle">Hunter • Weapon Hybrid • Fiend • Real Dice &amp; Canon Memory</p>
     <div id="rpg-root">
       <div class="prose-card">
