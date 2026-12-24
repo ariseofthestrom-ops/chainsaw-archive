@@ -668,3 +668,12 @@ mark { background: rgba(225, 29, 72, 0.36); color: #fff; padding: 0 2px; border-
 .rpg-tier-wild .rpg-tier-tag { background: rgba(225,29,72,0.2); color: #fda4af; }
 .rpg-free-form { display: flex; gap: 8px; }
 .rpg-free-form input { flex: 1; min-width: 0; }
+.hub-icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
