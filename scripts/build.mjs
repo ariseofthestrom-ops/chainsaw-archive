@@ -286,10 +286,10 @@ writeFile('index.html', renderLayout({
     </section>
 
     <div class="quick-hub">
-      <a class="hub-btn" href="${esc(u('/lore/deaths/'))}">💀 Death List<span>Every Death (Ch. 1–79)</span></a>
-      <a class="hub-btn" href="${esc(u('/lore/contracts-and-rules/'))}">📜 Devil Rules<span>Contracts &amp; Costs</span></a>
-      <a class="hub-btn" href="${esc(u('/lore/timeline/'))}">⏱️ Timeline<span>Nov. 18 &amp; Sept. 12</span></a>
-      <a class="hub-btn" href="${esc(u('/characters/'))}">👥 48 Characters<span>Spoiler-Shielded</span></a>
+      <a class="hub-btn" href="${esc(u('/lore/deaths/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/deaths.png'))}" alt="" width="64" height="64" loading="lazy" />Death List<span>Every Death (Ch. 1–79)</span></a>
+      <a class="hub-btn" href="${esc(u('/lore/contracts-and-rules/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/contracts.png'))}" alt="" width="64" height="64" loading="lazy" />Devil Rules<span>Contracts &amp; Costs</span></a>
+      <a class="hub-btn" href="${esc(u('/lore/timeline/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/timeline.png'))}" alt="" width="64" height="64" loading="lazy" />Timeline<span>Nov. 18 &amp; Sept. 12</span></a>
+      <a class="hub-btn" href="${esc(u('/characters/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/characters.png'))}" alt="" width="64" height="64" loading="lazy" />48 Characters<span>Spoiler-Shielded</span></a>
     </div>
 
     ${renderAdSlot('native')}
