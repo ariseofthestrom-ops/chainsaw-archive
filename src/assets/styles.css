@@ -66,6 +66,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 /* Header */
 .top-header {
   position: sticky; top: 0; z-index: 1000;
+  padding-top: env(safe-area-inset-top);
   background: rgba(13, 13, 16, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -195,7 +196,7 @@ iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
 }
 .drawer.open { transform: translateX(0); }
 .drawer-head {
-  padding: 14px; border-bottom: 1px solid var(--border);
+  padding: 14px; padding-top: calc(14px + env(safe-area-inset-top)); border-bottom: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between;
 }
 .drawer-title { font-family: 'Oswald', sans-serif; font-size: 1.15rem; letter-spacing: 0.06em; }

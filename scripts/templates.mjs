@@ -191,9 +191,6 @@ export function renderLayout({
   <link rel="icon" type="image/jpeg" href="${esc(u('/assets/favicon.jpg'))}" />
   <link rel="shortcut icon" href="${esc(u('/assets/favicon.jpg'))}" />
   <link rel="apple-touch-icon" href="${esc(u('/assets/favicon.jpg'))}" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${esc(u('/assets/styles.css'))}" />
   ${schemaGraph.length ? `<script type="application/ld+json">${safeJsonLd(schemaGraph)}</script>` : ''}
 </head>
@@ -307,7 +304,7 @@ export function renderLayout({
   </nav>
 
   <div class="cookie-bar" id="cookie-bar" role="dialog" aria-label="Privacy and cookie consent">
-    <p><strong>Your privacy choice:</strong> Third-party scripts (<strong>Adsterra ads</strong> and <strong>Google Translate</strong>) are <strong>blocked by default</strong>. Tap <em>Accept All</em> to enable them, or <em>Essential Only</em> to keep only local browser storage for bookmarks, reading size, and spoiler settings. <a href="${esc(u('/privacy/'))}">Privacy Policy</a>.</p>
+    <p><strong>Your privacy choice:</strong> Third-party scripts (<strong>Adsterra ads</strong> and <strong>Google Translate</strong>) are <strong>blocked by default</strong>. Tap <em>Accept All</em> to enable them, or <em>Essential Only</em> for no third-party requests and only local browser storage for bookmarks, reading size, spoiler settings, RPG saves/settings, and API keys (session-only by default). <a href="${esc(u('/privacy/'))}">Privacy Policy</a>.</p>
     <div class="cookie-actions">
       <button type="button" class="cookie-btn cookie-essential" id="cookie-essential-btn">Essential Only</button>
       <button type="button" class="cookie-btn cookie-accept" id="cookie-accept-btn">Accept All</button>
