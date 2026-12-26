@@ -10,6 +10,9 @@
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (ch) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[ch]));
+  const safeDecode = (value) => {
+    try { return decodeURIComponent(value); } catch (_) { return value; }
+  };
 
   const url = (p) => `${BASE}${p.startsWith('/') ? p : '/' + p}`;
 
@@ -34,7 +37,7 @@
     } else if (part === 'about' || part === 'privacy' || part === 'terms' || part === 'contact') {
       dest = url(`/${part}/`);
     } else if (part === 'search' && sub) {
-      dest = url(`/search/?q=${encodeURIComponent(decodeURIComponent(sub))}`);
+      dest = url(`/search/?q=${encodeURIComponent(safeDecode(sub))}`);
     }
     if (dest) {
       location.replace(dest);
@@ -377,7 +380,7 @@
   // Open deep-linked <details> scene on arrival
   function openHashDetails() {
     if (!location.hash || location.hash.length < 2) return;
-    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const el = document.getElementById(safeDecode(location.hash.slice(1)));
     if (el && el.tagName === 'DETAILS') {
       el.open = true;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });

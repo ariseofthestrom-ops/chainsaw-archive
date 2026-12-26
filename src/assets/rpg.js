@@ -131,13 +131,57 @@
     } catch (_) {}
   }
   function getProviderPrefs() {
-    try { return JSON.parse(localStorage.getItem(PROV_STORE) || '{}'); } catch (_) { return {}; }
+    try {
+      const prefs = JSON.parse(localStorage.getItem(PROV_STORE) || '{}');
+      if (!prefs || typeof prefs !== 'object' || Array.isArray(prefs)) return { provider: 'gemini' };
+      if (!Object.prototype.hasOwnProperty.call(PROVIDERS, prefs.provider)) prefs.provider = 'gemini';
+      return prefs;
+    } catch (_) { return { provider: 'gemini' }; }
   }
   function saveProviderPrefs(prefs) {
     try { localStorage.setItem(PROV_STORE, JSON.stringify(prefs)); } catch (_) {}
   }
+  function isValidGame(g) {
+    return Boolean(
+      g && typeof g === 'object' && !Array.isArray(g) &&
+      typeof g.name === 'string' &&
+      typeof g.role === 'string' &&
+      typeof g.roleLabel === 'string' &&
+      typeof g.weapon === 'string' &&
+      typeof g.arcKey === 'string' &&
+      typeof g.arcLabel === 'string' &&
+      Number.isFinite(g.arcMaxVol) &&
+      typeof g.diceEnabled === 'boolean' &&
+      Number.isFinite(g.turn) &&
+      Number.isFinite(g.hp) &&
+      Number.isFinite(g.maxHp) &&
+      Number.isFinite(g.lifespan) &&
+      Number.isFinite(g.calm) &&
+      Number.isFinite(g.debt) &&
+      typeof g.location === 'string' &&
+      Array.isArray(g.contracts) && g.contracts.every((item) => typeof item === 'string') &&
+      Array.isArray(g.memoriesLost) && g.memoriesLost.every((item) => typeof item === 'string') &&
+      Array.isArray(g.memoryFlags) && g.memoryFlags.every((item) => typeof item === 'string') &&
+      g.npcMoods && typeof g.npcMoods === 'object' && !Array.isArray(g.npcMoods) &&
+      Array.isArray(g.lastChallenges) &&
+      typeof g.storySummary === 'string' &&
+      Array.isArray(g.choices) && g.choices.every((choice) =>
+        choice && typeof choice === 'object' &&
+        typeof choice.tier === 'string' && typeof choice.label === 'string'
+      ) &&
+      Array.isArray(g.log) && g.log.every((entry) =>
+        entry && typeof entry === 'object' && typeof entry.text === 'string'
+      ) &&
+      typeof g.gameOver === 'boolean'
+    );
+  }
   function loadGame() {
-    try { const raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; } catch (_) { return null; }
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return isValidGame(parsed) ? parsed : null;
+    } catch (_) { return null; }
   }
   function saveGame(g) {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(g)); } catch (_) {}
@@ -534,7 +578,7 @@ ${rollLine}`;
         kind: 'error',
         text: `AI API error: ${err.message}. Check your API key / model ID in Settings, or clear the key to continue in Offline Demo mode.`
       });
-      saveGame(g);
+      saveGame(game);
     } finally {
       busy = false;
       render();
@@ -669,12 +713,16 @@ ${rollLine}`;
       if (!f) return;
       try {
         const parsed = JSON.parse(await f.text());
-        if (parsed && parsed.name && Array.isArray(parsed.log)) {
+        if (!isValidGame(parsed)) {
+          alert('Invalid RPG save file. Choose a valid Chainsaw RPG save to import.');
+        } else {
           game = parsed;
           saveGame(game);
           render();
         }
-      } catch (_) {}
+      } catch (_) {
+        alert('Could not read this RPG save file. Choose a valid JSON save to import.');
+      }
       e.target.value = '';
     });
   }
@@ -698,7 +746,7 @@ ${rollLine}`;
             <button type="button" class="chip-tool" id="rpg-ledger-btn">🧠 Memory (${game.memoryFlags.length})</button>
             <button type="button" class="chip-tool" id="rpg-settings-btn">🔑 ${hasKey ? 'AI Active' : 'Demo Mode'}</button>
             <button type="button" class="chip-tool" id="rpg-export-btn">💾 Export</button>
-            <button type="button" class="chip-tool" id="rpg-new-btn">↻ New Run</button>
+            <button type="button" class="chip-tool" id="rpg-new-btn" ${busy ? 'disabled' : ''}>↻ New Run</button>
           </div>
         </div>
         <div class="rpg-stats">

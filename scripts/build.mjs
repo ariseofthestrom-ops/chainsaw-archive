@@ -991,7 +991,7 @@ const legalPages = [
       <p><em>Last updated: ${esc(SITE.lastUpdated)}</em></p>
       <p>${esc(SITE.name)} requires no user registration and collects no personal account data on its own servers.</p>
       <ul>
-        <li><strong>Essential Local Storage Only (Default):</strong> Bookmarks, reading progress, font size, spoiler-shield preference, RPG save state, and your consent choice are stored strictly inside your browser’s <code>localStorage</code>.</li>
+        <li><strong>Essential Only (Default):</strong> This choice makes no third-party requests; page assets are served by this site, and bookmarks, reading progress, font size, spoiler-shield preference, RPG save/settings, and your consent choice are stored in your browser’s <code>localStorage</code>. RPG API keys are session-only by default.</li>
         <li><strong>Blocked by Default Until You Consent:</strong> Neither <strong>Adsterra advertising scripts</strong> (<code>bauval.org</code>) nor <strong>Google Translate</strong> (<code>translate.google.com</code>) are loaded when you first open the site or when you choose <strong>Essential Only</strong>.</li>
         <li><strong>When You Choose “Accept All”:</strong> Only after you explicitly tap <em>Accept All</em> does your browser load Adsterra native/banner ads (clearly labeled <em>Advertisement</em>) and the Google Website Translator widget (which may set a functional <code>googtrans</code> cookie).</li>
         <li><strong>Withdraw Consent Anytime:</strong> Tap <strong>Cookie Settings</strong> in the footer on any page and choose <em>Essential Only</em>. Your consent choice updates, <code>googtrans</code> cookies are cleared, and the page reloads so third-party scripts stop running.</li>
