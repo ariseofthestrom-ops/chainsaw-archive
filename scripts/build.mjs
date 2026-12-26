@@ -138,7 +138,7 @@ function parseCharactersText(rawText) {
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 
-// Copy CSS, JS & Google verification file
+// Copy CSS, JS, icons, favicon & Google verification file
 fs.copyFileSync(path.join(ROOT, 'src/assets/styles.css'), path.join(DIST, 'assets/styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/app.js'), path.join(DIST, 'assets/app.js'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/rpg.js'), path.join(DIST, 'assets/rpg.js'));
@@ -205,6 +205,14 @@ const totalScenes = volumes.reduce((a, v) => a + v.scenes.length, 0);
 const sitemapUrls = [];
 const searchIndex = [];
 const flaggedQuotes = [];
+const longDescriptions = [];
+
+const checkDesc = (pagePath, desc) => {
+  if (desc.length > 160) {
+    longDescriptions.push(`${pagePath} (${desc.length} chars)`);
+  }
+  return desc;
+};
 
 const addSitemap = (p, priority = '0.8') => {
   sitemapUrls.push({ loc: absUrl(p), priority, lastmod: SITE.lastUpdated });
@@ -222,17 +230,56 @@ for (const vol of volumes) {
   }
 }
 
-// Optional extra ad slots helper (max 2 extra display banners so total never exceeds 3)
 const extraAdHtml = (idx) => {
   const src = ADS.extraBannerSlots[idx];
   return src ? renderAdSlot('banner', src) : '';
 };
 
+// Targeted SEO titles & descriptions (all <= 142 chars) matched to GSC Queries.csv
+const VOL_SEO = {
+  1: {
+    t: 'Bat Devil Arc & Intro (Vol. 1, Ch. 1–7) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 1 (Ch. 1–7): Denji & Pochita contract, yakuza debt, devil hunter pay, Makima, Power & Bat Devil arc recap.'
+  },
+  2: {
+    t: 'Morino Hotel & Bat Fight (Vol. 2, Ch. 8–16) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 2 (Ch. 8–16): Bat & Leech Devils, Fox Devil Kon, Gun Devil wish, Nov. 18 casualties & Morino Hotel Floor 8.'
+  },
+  3: {
+    t: 'Eternity Devil & Katana Ambush (Vol. 3, Ch. 17–25) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 3 (Ch. 17–25): Three-day Eternity Devil fight, Division 4 party, Shinkansen ambush & Himeno’s final contract.'
+  },
+  4: {
+    t: 'Katana Man Counterattack (Vol. 4, Ch. 26–34) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 4 (Ch. 26–34): Makima’s Kyoto shrine ritual, Arai’s death, Kishibe’s training & Aki’s Future Devil contract.'
+  },
+  5: {
+    t: 'Stronghold Raid & Reze Intro (Vol. 5, Ch. 35–43) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 5 (Ch. 35–43): Aki vs Ghost Devil, Katana Man defeat, Makima movie date & Denji meeting Reze in the rain.'
+  },
+  6: {
+    t: 'Bomb Devil Arc Climax (Vol. 6, Ch. 44–52) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 6 (Ch. 44–52): Reze Bomb hybrid fight, Typhoon Devil hurricane, ocean battle & Café Crossroads ambush.'
+  },
+  7: {
+    t: 'International Assassins Arc (Vol. 7, Ch. 53–61) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 7 (Ch. 53–61): Immortal Brothers, Kurose & Tendo, Yoshida, Quanxi, Santa Claus, Curse nail & doll swarm.'
+  },
+  8: {
+    t: 'Darkness Devil & Hell Arc (Vol. 8, Ch. 62–70) — Chainsaw Archive',
+    d: 'Chainsaw Man Vol. 8 recap: Hell Devil, Primal Darkness Devil, Beam, Violence, Pingtsi, Long, Cosmo Halloween & Quanxi decapitation.'
+  },
+  9: {
+    t: 'Gun Devil Arc (Vol. 9, Ch. 71–79): When Aki Dies & Gun Fiend',
+    d: 'How long is the Gun Devil arc? 9 chapters (Vol. 9, Ch. 71–79). Sept. 12, 1997 attack, Makima’s 29th death & when Aki becomes Gun Fiend.'
+  }
+};
+
 // ---------- 1. Home Page (/) ----------
 addSitemap('/', '1.0');
 writeFile('index.html', renderLayout({
-  title: 'Chainsaw Archive — Chainsaw Man Part 1 (Vols. 1–9) Recaps, Lore, Deaths & Characters',
-  description: 'Static mobile-first Chainsaw Man Part 1 (Volumes 1–9, Chapters 1–79; Vols. 10–11 coming soon) guide: scene breakdowns, dialogue quotes, death list, devil contracts, Gun Devil timeline, RPG mode, and 48-character encyclopedia.',
+  title: 'Chainsaw Archive — Chainsaw Man Part 1 (Vols. 1–9) Recaps, Deaths & RPG',
+  description: checkDesc('/', 'Chainsaw Man Part 1 guide (Vols. 1–9, Ch. 1–79): scene recaps, deaths in order, devil contracts, Gun Devil timeline, free RPG & 48 characters.'),
   canonicalPath: '/',
   activeNav: 'home',
   isHome: true,
@@ -241,7 +288,7 @@ writeFile('index.html', renderLayout({
       '@type': 'WebSite',
       name: SITE.name,
       url: absUrl('/'),
-      description: 'Independent Chainsaw Man Part 1 (Volumes 1–9, Chapters 1–79) lore database, scene summaries, death list, timeline, and character encyclopedia.'
+      description: 'Independent Chainsaw Man Part 1 (Vols. 1–9, Ch. 1–79) lore database, deaths, timeline, RPG & 48 characters.'
     },
     {
       '@type': 'Article',
@@ -331,8 +378,8 @@ for (const f of HOME_FAQS) {
 // ---------- 2. Volumes Index (/volumes/) ----------
 addSitemap('/volumes/', '0.9');
 writeFile('volumes/index.html', renderLayout({
-  title: 'All Volumes 1–9 (Ch. 1–79) — Chainsaw Man Part 1 Recaps | Chainsaw Archive',
-  description: 'Browse all 9 covered Chainsaw Man Part 1 volume breakdowns (Chapters 1–79) with scene summaries, quotes, canon state recaps, and editorial commentary. Volumes 10–11 coming soon.',
+  title: 'All Volumes 1–9 (Ch. 1–79) — Chainsaw Man Recaps | Chainsaw Archive',
+  description: checkDesc('/volumes/', 'Browse Chainsaw Man Volumes 1–9 (Ch. 1–79) recaps, dialogue quotes, canon state logs, and commentary. Volumes 10–11 coming soon.'),
   canonicalPath: '/volumes/',
   activeNav: 'volumes',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Volumes 1–9', path: '/volumes/' }])],
@@ -361,6 +408,10 @@ writeFile('volumes/index.html', renderLayout({
 // ---------- 3. Individual Volume Pages (/volumes/vol-1/ ... /volumes/vol-9/) ----------
 for (let i = 0; i < volumes.length; i++) {
   const v = volumes[i];
+  const seo = VOL_SEO[v.num] || {
+    t: `Vol. ${v.num}: ${v.arc} (${v.chapters}) — Chainsaw Archive`,
+    d: `Chainsaw Man Vol. ${v.num}: ${v.arc} (${v.chapters}) recap, key quotes, deaths, devil rules & analysis.`
+  };
   const prev = i > 0 ? { label: `Vol. ${v.num - 1}: ${volumes[i - 1].arc}`, path: `/volumes/vol-${v.num - 1}/` } : null;
   const next = i < volumes.length - 1 ? { label: `Vol. ${v.num + 1}: ${volumes[i + 1].arc}`, path: `/volumes/vol-${v.num + 1}/` } : { label: 'Part 1 Death List', path: '/lore/deaths/' };
   const volPath = `/volumes/${v.slug}/`;
@@ -379,9 +430,26 @@ for (let i = 0; i < volumes.length; i++) {
     timeline: 'Timeline'
   };
 
+  const quickAnswerBox = v.num === 9 ? `
+    <section class="prose-card" aria-label="Quick Answers">
+      <h2>Gun Devil Arc — Quick Answers</h2>
+      <ul>
+        <li><strong>How long is the Gun Devil arc?</strong> <strong>9 chapters</strong> in this volume (<strong>Vol. 9, Ch. 71–79</strong>).</li>
+        <li><strong>When does the Gun Devil appear?</strong> Off the coast of Nikaho, Akita Prefecture on <strong>September 12, 1997 at 3:18:21 PM</strong>.</li>
+        <li><strong>When does Makima die &amp; Aki become the Gun Fiend?</strong> Makima suffers her <strong>29th recorded death</strong> and Aki is listed dead at <strong>3:18:26 PM</strong>; that same evening, the fleeing Gun Devil possesses Aki’s corpse as the Gun Fiend.</li>
+      </ul>
+    </section>` : (v.num === 1 ? `
+    <section class="prose-card" aria-label="Quick Answers">
+      <h2>Devil Hunter Pay (Vol. 1 Quick Fact)</h2>
+      <ul>
+        <li><strong>Freelance devil pay:</strong> Denji says killing one devil is usually about <strong>¥300,000</strong>; the Tomato Devil paid <strong>¥400,000</strong> before the yakuza took loan payments and fees, leaving only <strong>¥70,000</strong>.</li>
+        <li><strong>Compared to tree-cutting:</strong> Denji earned only <strong>¥60,000/month</strong> cutting trees while facing a <strong>¥38,040,000</strong> yakuza debt.</li>
+      </ul>
+    </section>` : '');
+
   writeFile(`volumes/${v.slug}/index.html`, renderLayout({
-    title: `Vol. ${v.num}: ${v.arc} (${v.chapters}) — Chainsaw Archive`,
-    description: `Full static scene-by-scene recap, dialogue quotes, canon state, deaths, devil rules, and analysis for Chainsaw Man Volume ${v.num}: ${v.arc} (${v.chapters}).`,
+    title: seo.t,
+    description: checkDesc(volPath, seo.d),
     canonicalPath: volPath,
     activeNav: v.slug,
     schemaGraph: [
@@ -416,6 +484,8 @@ for (let i = 0; i < volumes.length; i++) {
         <span class="badge-red">Quick TL;DR</span>
         <ul>${v.tldr.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
       </section>
+
+      ${quickAnswerBox}
 
       <div class="link-chips" aria-label="Related characters and lore">
         ${v.groups.map((gs) => {
@@ -480,7 +550,7 @@ for (let i = 0; i < volumes.length; i++) {
 addSitemap('/characters/', '0.9');
 writeFile('characters/index.html', renderLayout({
   title: '48 Characters Encyclopedia (Spoiler Shield) — Chainsaw Archive',
-  description: 'Complete encyclopedia of 48 Chainsaw Man character cards (53 individuals) across Public Safety, Kyoto & Miyagi, International Assassins, Yakuza, and Devils with keyboard-accessible spoiler shields.',
+  description: checkDesc('/characters/', '48 Chainsaw Man character cards (53 individuals) with powers, statuses & spoiler shields across Public Safety, Assassins, Yakuza & Devils.'),
   canonicalPath: '/characters/',
   activeNav: 'characters',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Characters (48)', path: '/characters/' }])],
@@ -531,7 +601,7 @@ for (let i = 0; i < CHAR_GROUPS.length; i++) {
 
   writeFile(`characters/${grp.slug}/index.html`, renderLayout({
     title: `${grp.title} — Chainsaw Man Characters | Chainsaw Archive`,
-    description: `${grp.intro} Browse ${groupChars.length} detailed Chainsaw Man character profiles with combat powers and spoiler-shielded status.`,
+    description: checkDesc(grpPath, `Browse ${groupChars.length} Chainsaw Man profiles in ${grp.shortTitle}: roles, combat powers & spoiler-shielded statuses (Vol. 7 baseline).`),
     canonicalPath: grpPath,
     activeNav: 'characters',
     schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Characters', path: '/characters/' }, { name: grp.shortTitle, path: grpPath }])],
@@ -574,7 +644,7 @@ for (const c of characters) {
 addSitemap('/lore/', '0.9');
 writeFile('lore/index.html', renderLayout({
   title: 'Lore, Devil Contracts, Deaths & Timeline — Chainsaw Archive',
-  description: 'Explore Chainsaw Man Part 1 (Volumes 1–9) devil contracts, world rules, major devils, chronological death list, and exact Gun Devil attack timeline.',
+  description: checkDesc('/lore/', 'Explore Chainsaw Man Part 1 (Vols. 1–9) devil contracts, world rules, major devils, deaths in order & the Sept. 12, 1997 timeline.'),
   canonicalPath: '/lore/',
   activeNav: 'lore',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore & Rules', path: '/lore/' }])],
@@ -617,7 +687,7 @@ writeFile('lore/index.html', renderLayout({
 addSitemap('/lore/contracts-and-rules/', '0.95');
 writeFile('lore/contracts-and-rules/index.html', renderLayout({
   title: 'Devil Contracts, Costs & World Rules (Vols. 1–9) — Chainsaw Archive',
-  description: 'Complete Chainsaw Man Part 1 guide to binding contract law, devil reincarnation, fear-power scaling, every hunter contract cost, and compiled volume rules.',
+  description: checkDesc('/lore/contracts-and-rules/', 'All Chainsaw Man devil contracts, costs & world rules (Vols. 1–9): Pochita, Fox, Ghost, Curse, Future, Snake, Hell, Octopus & Gun Devil.'),
   canonicalPath: '/lore/contracts-and-rules/',
   activeNav: 'lore',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Contracts & Rules', path: '/lore/contracts-and-rules/' }])],
@@ -678,7 +748,7 @@ loreEntries.forEach((e, idx) => {
 addSitemap('/lore/major-devils/', '0.9');
 writeFile('lore/major-devils/index.html', renderLayout({
   title: 'Major Devils & Weapon Hybrids Explained (Vols. 1–9) — Chainsaw Archive',
-  description: 'Canon breakdown of Makima (Control Devil), Darkness Devil, Gun Devil 20% attack rules, Doll Devil, Cosmos Fiend, Angel Devil, Eternity, Typhoon, and Weapon Hybrids.',
+  description: checkDesc('/lore/major-devils/', 'Chainsaw Man major devils & hybrids (Vols. 1–9): Makima Control Devil, Darkness Devil, Gun Devil 20% rules, Doll Devil, Cosmo & Angel.'),
   canonicalPath: '/lore/major-devils/',
   activeNav: 'lore',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Major Devils', path: '/lore/major-devils/' }])],
@@ -703,7 +773,7 @@ writeFile('lore/major-devils/index.html', renderLayout({
   `
 }));
 
-// /lore/deaths/
+// /lore/deaths/ (#1 impression page — targeted titles, desc & Quick Answers)
 addSitemap('/lore/deaths/', '0.95');
 const deathGroups = [
   { v: 1, title: 'Vol. 1 (Ch. 1–7)', items: ['Denji’s father (prior debt) and mother (heart illness).', 'Tomato Devil, Zombie Devil, Yakuza Boss &amp; gang, Muscle Devil, Mandible Devilman, Namako Devil.', '<em>Note:</em> Power &amp; Meowy swallowed by Bat Devil — rescued alive in Vol. 2.'] },
@@ -717,19 +787,24 @@ const deathGroups = [
   { v: 9, title: 'Vol. 9 (Ch. 71–79)', items: ['Beam &amp; Violence Fiend explicitly confirmed dead from Hell by Aki.', 'Nikaho coastal civilians &amp; church choir (Sept. 12, 1997, 3:18:21–3:18:24 PM).', 'Makima’s <strong>29th recorded death</strong> at 3:18:26 PM (immediately revives/acts).', '<strong>Aki Hayakawa:</strong> Recorded dead at 3:18:26 PM; possessed as the Gun Fiend, kills residential civilians (incl. young soccer boy), then impaled and killed by Chainsaw Man.'] }
 ];
 
+const deathFaqs = [
+  { q: 'Who dies in Chainsaw Man Season 1 (Vols. 1–5)?', a: 'In the arcs covered through Volume 5 (Ch. 38), major deaths include Himeno (Vol. 3), Hirokazu Arai (Vol. 4), Akane Sawatari (Vol. 5), and nearly all human agents in Special Divisions 1–4.' },
+  { q: 'Are Reze and Quanxi permanently dead after Volumes 6 and 8?', a: 'No. Both are Weapon Hybrids (Bomb and Crossbow), who are effectively immortal and can be revived after fatal wounds or decapitation. Quanxi’s fiends (Pingtsi, Long, Cosmo, and the stitched fiend) died permanently.' },
+  { q: 'What volume does Angel Devil die?', a: 'Angel Devil does not die in Volumes 1–9. He loses both arms in Hell (Vol. 8), falls under Makima’s control contract in Vol. 9, and is chained into the Gun Devil fight—his fate after Ch. 79 is unshown in Vols. 1–9.' },
+  { q: 'How many times did Makima die in Volumes 1–9?', a: 'During the September 12, 1997 Gun Devil attack in Volume 9, the manga explicitly logs Makima’s 29th recorded death at 3:18:26 PM—after which she immediately resumes acting.' },
+  { q: 'Did Kobeni survive Volumes 1–9?', a: 'Yes. Kobeni survived both the Tokyo ambush and Hell (losing both arms there before returning to Tokyo) and formally resigned in Volume 9.' }
+];
+
 writeFile('lore/deaths/index.html', renderLayout({
-  title: 'Every Death in Chainsaw Man Part 1 (Vols. 1–9, Ch. 1–79) — Chainsaw Archive',
-  description: 'Complete chronological death list for Chainsaw Man Part 1 Volumes 1–9 (Ch. 1–79) with cause of death and Weapon Hybrid immortality notes for Reze and Quanxi.',
+  title: 'Who Dies in Chainsaw Man? Deaths in Order (Vol. 1–9, Ch. 1–79)',
+  description: checkDesc('/lore/deaths/', 'Who dies in Chainsaw Man Part 1? Deaths in order (Vol. 1–9): Himeno, Arai, Aki, Beam, Violence, Cosmo, Long, Quanxi & Reze hybrid notes.'),
   canonicalPath: '/lore/deaths/',
   activeNav: 'deaths',
   schemaGraph: [
     breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Deaths', path: '/lore/deaths/' }]),
     {
       '@type': 'FAQPage',
-      mainEntity: [
-        { '@type': 'Question', name: 'Are Reze and Quanxi permanently dead after Volumes 6 and 8?', acceptedAnswer: { '@type': 'Answer', text: 'No. Both are Weapon Hybrids (Bomb and Crossbow), who are effectively immortal and can be revived after fatal wounds or decapitation.' } },
-        { '@type': 'Question', name: 'Did Kobeni survive Volumes 1–9?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Kobeni survived both the Tokyo ambush and Hell (losing both arms there before returning to Tokyo) and formally resigned in Volume 9.' } }
-      ]
+      mainEntity: deathFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
     }
   ],
   bottomNav: {
@@ -739,8 +814,8 @@ writeFile('lore/deaths/index.html', renderLayout({
   },
   bodyHtml: `
     ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Part 1 Death List', path: '/lore/deaths/' }])}
-    <h1 class="page-title">Every Death in Part 1 (Vols. 1–9)</h1>
-    <p class="page-subtitle">Chapters 1–79 • Major Spoilers • Hybrid Notes Included</p>
+    <h1 class="page-title">Who Dies in Chainsaw Man? (Vols. 1–9)</h1>
+    <p class="page-subtitle">Deaths in Order • Ch. 1–79 • Major Spoilers • Hybrid Notes</p>
     <div class="notice-box"><strong>⚠️ Hybrid Immortality Note:</strong> Weapon Hybrids (Denji, Katana Man, Reze, Quanxi) are effectively immortal and can revive after fatal wounds or decapitation. Entries below distinguish permanent deaths from neutralized hybrids through Ch. 79.</div>
     <div class="table-wrap">
       <table>
@@ -764,6 +839,8 @@ writeFile('lore/deaths/index.html', renderLayout({
       <h3>${esc(g.title)}</h3>
       <ul>${g.items.map((x) => `<li>${x}</li>`).join('')}</ul>
     </article>`).join('')}
+    <h2 class="sec-title">Quick Death Questions</h2>
+    ${deathFaqs.map((f) => `<section class="prose-card"><h2>${esc(f.q)}</h2><p>${esc(f.a)}</p></section>`).join('')}
     ${renderPager({ label: 'Major Devils', path: '/lore/major-devils/' }, { label: 'Timeline', path: '/lore/timeline/' })}
   `
 }));
@@ -772,7 +849,7 @@ writeFile('lore/deaths/index.html', renderLayout({
 addSitemap('/lore/timeline/', '0.95');
 writeFile('lore/timeline/index.html', renderLayout({
   title: 'Chainsaw Man Part 1 Timeline (Nov. 18 & Sept. 12, 1997) — Chainsaw Archive',
-  description: 'Chronological timeline of Chainsaw Man Part 1 (Volumes 1–9, Ch. 1–79), including global November 18 Gun Devil casualties and the second-by-second September 12, 1997 Nikaho battle.',
+  description: checkDesc('/lore/timeline/', 'Chainsaw Man 1997 timeline (Vols. 1–9): Nov. 18 global Gun Devil attack stats & exact Sept. 12, 1997 (3:18:21–3:18:28 PM) Nikaho log.'),
   canonicalPath: '/lore/timeline/',
   activeNav: 'timeline',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Timeline', path: '/lore/timeline/' }])],
@@ -826,7 +903,7 @@ writeFile('lore/timeline/index.html', renderLayout({
 }));
 
 searchIndex.push(
-  { kind: 'Guide', title: 'Every Death in Part 1 (Vols. 1–9)', meta: 'Static Guide', text: 'Himeno Arai Sawatari Reze Hybrid Quanxi Hybrid Kurose Tendo Subaru Beam Violence Pingtsi Long Cosmo Stitched Tolka Kusakabe Tamaki Aki Hayakawa Gun Fiend Nikaho', href: '/lore/deaths/', spoiler: true, vol: 9 },
+  { kind: 'Guide', title: 'Who Dies in Chainsaw Man? Deaths in Order (Vol. 1–9)', meta: 'Static Guide', text: 'Himeno Arai Sawatari Reze Hybrid Quanxi Hybrid Kurose Tendo Subaru Beam Violence Pingtsi Long Cosmo Stitched Tolka Kusakabe Tamaki Aki Hayakawa Gun Fiend Nikaho Season 1 Angel Devil Makima 29th death', href: '/lore/deaths/', spoiler: true, vol: 9 },
   { kind: 'Guide', title: 'Devil Contracts, Costs & World Rules', meta: 'Static Guide', text: 'Pochita Fox Kon Ghost Curse Future Snake Skin Stone Octopus Mold Hell Claw Knife Needle Gun Devil binding contract reincarnation', href: '/lore/contracts-and-rules/', spoiler: false, vol: 3 },
   { kind: 'Guide', title: 'Major Devils & Weapon Hybrids Explained', meta: 'Static Guide', text: 'Makima Control Devil Darkness Devil Primal Fear Gun Devil 20 percent Doll Devil Santa Claus Cosmos Halloween Angel Devil Reze Quanxi Katana Man', href: '/lore/major-devils/', spoiler: true, vol: 9 },
   { kind: 'Guide', title: 'Part 1 Timeline & Sept. 12, 1997 Gun Devil Attack', meta: 'Static Guide', text: 'November 18 1.2 million casualties 548012 USA 316932 China 155302 Soviet 57912 Japan September 12 1997 3:18:21 3:18:24 3:18:26 3:18:28 Nikaho Akita', href: '/lore/timeline/', spoiler: true, vol: 9 }
@@ -836,7 +913,7 @@ searchIndex.push(
 addSitemap('/rpg/', '0.9');
 writeFile('rpg/index.html', renderLayout({
   title: 'Play Chainsaw World RPG (Hunter, Hybrid or Fiend) — Chainsaw Archive',
-  description: 'Free interactive Chainsaw Man Part 1 roleplay RPG powered by your own Gemini or OpenRouter API key (plus offline starter mode), dice rolls, devil contracts, and canon memory.',
+  description: checkDesc('/rpg/', 'Play a free Chainsaw Man Part 1 RPG (Hunter, Hybrid, Fiend, or Rogue). Smart dice or pure RP, offline demo, or your own Gemini/OpenRouter key.'),
   canonicalPath: '/rpg/',
   activeNav: 'rpg',
   extraScript: u('/assets/rpg.js'),
@@ -862,7 +939,7 @@ writeFile('rpg/index.html', renderLayout({
 addSitemap('/search/', '0.6');
 writeFile('search/index.html', renderLayout({
   title: 'Search Archive — Chainsaw Archive',
-  description: 'Search across Chainsaw Man Volumes 1–9 scenes, quotes, 48 characters, devil contracts, death logs, and FAQ answers.',
+  description: checkDesc('/search/', 'Search Chainsaw Man Volumes 1–9 scenes, dialogue quotes, 48 characters, devil contracts, death logs & FAQ answers.'),
   canonicalPath: '/search/',
   activeNav: 'search',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Search', path: '/search/' }])],
@@ -900,7 +977,7 @@ writeFile('saved/index.html', renderLayout({
 const legalPages = [
   {
     slug: 'about', nav: 'about', title: 'About & Editorial Policy',
-    desc: 'Editorial standards, archive scope (Volumes 1–9; Vols. 10–11 coming soon), and unofficial fan-work disclaimer for Chainsaw Archive.',
+    desc: 'Editorial standards, Vols. 1–9 scope (Vols. 10–11 coming soon) & unofficial fan disclaimer for Chainsaw Archive.',
     html: `<section class="prose-card"><h2>About ${esc(SITE.name)}</h2>
       <p><strong>${esc(SITE.name)}</strong> is an independent, mobile-first reference database and editorial commentary guide covering <em>Chainsaw Man Part 1</em>, currently <strong>Volumes 1–9 (Chapters 1–79)</strong>. Volumes 10–11 are planned to finish Part 1.</p>
       <p>Every volume, scene, quote, character card, contract rule, death log, and timeline page is compiled into static HTML—identical for human visitors and search crawlers, with zero cloaking or hidden SEO text.</p>
@@ -909,7 +986,7 @@ const legalPages = [
   },
   {
     slug: 'privacy', nav: 'privacy', title: 'Privacy Policy & Cookies',
-    desc: 'How Chainsaw Archive handles localStorage, strict opt-in consent for Adsterra ads and Google Translate, BYOK RPG privacy, and cookie withdrawal.',
+    desc: 'Privacy policy: localStorage only by default, strict opt-in consent for Adsterra & Google Translate, plus BYOK RPG key privacy.',
     html: `<section class="prose-card"><h2>Privacy Policy &amp; Cookie Disclosures</h2>
       <p><em>Last updated: ${esc(SITE.lastUpdated)}</em></p>
       <p>${esc(SITE.name)} requires no user registration and collects no personal account data on its own servers.</p>
@@ -954,7 +1031,7 @@ for (let i = 0; i < legalPages.length; i++) {
   addSitemap(lpPath, '0.4');
   writeFile(`${lp.slug}/index.html`, renderLayout({
     title: `${lp.title} — Chainsaw Archive`,
-    description: lp.desc,
+    description: checkDesc(lpPath, lp.desc),
     canonicalPath: lpPath,
     activeNav: lp.nav,
     schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: lp.title, path: lpPath }])],
@@ -1042,6 +1119,8 @@ ${CHAR_GROUPS.map((g) => `- [${g.title}](${absUrl(`/characters/${g.slug}/`)})`).
 console.log('=== CHAINSAW ARCHIVE BUILD COMPLETE ===');
 console.log(`Volumes parsed: ${volumes.length} | Total scenes: ${totalScenes} | Character cards: ${characters.length}`);
 console.log(`Sitemap URLs: ${sitemapUrls.length} | Search records: ${searchIndex.length}`);
+console.log(`Meta descriptions > 160 chars: ${longDescriptions.length}`);
+if (longDescriptions.length) longDescriptions.forEach((d) => console.log(`  ! ${d}`));
 console.log(`\n--- KNOWN CANON REVIEW FLAGS (${KNOWN_CANON_FLAGS.length}) ---`);
 KNOWN_CANON_FLAGS.forEach((f, i) => console.log(`${i + 1}. ${f}`));
 console.log(`\n--- LONG VERBATIM QUOTES > ${SITE.longQuoteWordLimit} WORDS (${flaggedQuotes.length}) ---`);
