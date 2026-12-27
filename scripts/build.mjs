@@ -425,7 +425,7 @@ for (let i = 0; i < volumes.length; i++) {
   const bn = {
     left: v.num === 1 ? { label: '← Home', path: '/' } : { label: `← Vol. ${v.num - 1}`, path: `/volumes/vol-${v.num - 1}/` },
     mid: v.num === 1 ? { label: 'All Volumes', path: '/volumes/' } : { label: 'Home', path: '/' },
-    right: v.num < 9 ? { label: `Vol. ${v.num + 1} →`, path: `/volumes/vol-${v.num + 1}/` } : { label: 'Deaths →', path: '/lore/deaths/' }
+    right: v.num < 10 ? { label: `Vol. ${v.num + 1} →`, path: `/volumes/vol-${v.num + 1}/` } : { label: 'Deaths →', path: '/lore/deaths/' }
   };
 
   const relatedLoreLabels = {
