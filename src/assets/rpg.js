@@ -17,18 +17,72 @@
 
   const PROVIDERS = {
     gemini: {
-      label: 'Google Gemini (Free AI Studio)',
-      defaultModel: 'gemini-3.8-flash',
+      label: 'Google Gemini (AI Studio — Free Tier)',
+      defaultModel: 'gemini-3.5-flash-lite',
       placeholder: 'AIzaSy... (from aistudio.google.com)',
-      help: 'Get a free key at aistudio.google.com — no credit card required.'
+      help: 'Free key at aistudio.google.com (no credit card). Free-tier prompts may be used by Google to improve products.',
+      models: [
+        { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (Recommended — Fastest, Free Tier)' },
+        { id: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Flash-Lite (Fast, Low-Cost, Free Tier)' },
+        { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Smartest Everyday, 1M)' },
+        { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Strong Story & Lore, 1M)' },
+        { id: 'gemini-4-neon', label: 'Gemini 4 Neon (High Quality, 1M)' },
+        { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash (Legacy Flash, 1M)' }
+      ]
     },
     openrouter: {
-      label: 'OpenRouter (Free Router / Models)',
+      label: 'OpenRouter (Free Router & Multi-Model)',
       defaultModel: 'openrouter/free',
       placeholder: 'sk-or-v1-... (from openrouter.ai)',
-      help: 'openrouter/free picks an available free model automatically.'
+      help: 'Auto Free picks an available free model. Use a Gemini 1M model for Epic Full-Lore Mode.',
+      models: [
+        { id: 'openrouter/free', label: 'OpenRouter Auto Free (Recommended — Zero Setup)' },
+        { id: 'google/gemini-3.5-flash-lite', label: 'Google: Gemini 3.5 Flash-Lite (1M context)' },
+        { id: 'google/gemini-3.1-flash-lite', label: 'Google: Gemini 3.1 Flash-Lite (1M context)' },
+        { id: 'google/gemini-3.8-flash', label: 'Google: Gemini 3.8 Flash (1M context)' },
+        { id: 'google/gemini-4-hydrogen', label: 'Google: Gemini 4 Hydrogen (1M context)' },
+        { id: 'google/gemini-3.1-pro-preview', label: 'Google: Gemini 3.1 Pro Preview (1M context)' }
+      ]
     }
   };
+
+  // Compact, spoiler-gated Canon Bible (used every turn in both Smart & Epic modes)
+  const CORE_CANON_RULES = [
+    'Fear-Power Scaling: Devils bear a concept name; the more humans fear that name, the stronger the devil.',
+    'Binding Contracts: Only humans and devils can sign binding contracts. Fulfilling one side forces the other to obey or die. Fiends and devils CANNOT make contracts with each other.',
+    'Blood Healing: Devils heal wounds and limbs by drinking blood. Hybrid and fiend blood tastes foul to normal devils.',
+    'Fiends: Devils possessing dead human corpses with abnormal head shapes (e.g., Power’s horns). Stronger than humans, weaker than full devils.',
+    'Weapon Hybrids: Rare humans whose heart is fused with a devil (Denji/Chainsaw, Katana Man, Reze/Bomb, Quanxi/Crossbow, etc.). Pulling their trigger with blood revives them even from decapitation or bisection.',
+    'Reincarnation Cycle: Devils killed on Earth revive in Hell; killed in Hell, they return to Earth without memories of Hell—except Special Division devils remember the roaring sound of Chainsaw’s engine right before dying in Hell.',
+    'Gun Devil History (Pre-Story): Nov. 18 (13 yrs prior) killed ~1.2M worldwide in ~5 minutes (548,012 USA, 316,932 China, 155,302 USSR, 57,912 Japan). Its flesh fragments boost devils and pull toward its main body.',
+    'Tone: Tatsuki Fujimoto style — raw weird horror colliding with sudden deadpan comedy, awkward silence, poverty/food cravings, and real human grief.'
+  ];
+
+  const VOL_CHECKPOINTS = [
+    { v: 1, text: 'Vol. 1: Denji fuses with Pochita, kills Zombie/Muscle Devils, joins Makima’s Public Safety Division 4 with Aki & Power (Blood Fiend, cat Meowy).' },
+    { v: 2, text: 'Vol. 2: Denji kills Bat; Aki’s Fox Devil ("Kon") eats Leech; Power moves in with Aki; Makima offers any wish to kill Gun Devil; Division 4 enters Morino Hotel (clocks frozen 8:18).' },
+    { v: 3, text: 'Vol. 3: Denji fights Eternity Devil 3 days nonstop; party & Himeno pact; coordinated gunmen ambush Tokyo; Katana Man & Akane Sawatari (Snake) attack; Himeno sacrifices entire body to Ghost Devil for Aki.' },
+    { v: 4, text: 'Vol. 4: Makima survives Shinkansen ambush & remotely crushes Tokyo gunmen from Kyoto shrine; Arai dies; Divisions 1–3 merge into Div. 4; Kishibe trains Denji & Power; Aki takes Future Devil in right eye (2 yrs left); Div. 4 adds Beam, Violence, Princi & Angel.' },
+    { v: 5, text: 'Vol. 5: Aki decapitates Ghost ("Easy revenge!" cigarette); Denji splits Katana Man; Sawatari dies in custody; 6.4 kg Gun flesh pulls; Denji dates Makima at movies & meets Reze in rain (ties to Typhoon).' },
+    { v: 6, text: 'Vol. 6: Reze transforms into Bomb hybrid, wrecks Div. 2, summons Typhoon; Aki loses ~2 months saving Angel; Denji beats Reze underwater; Makima & Angel ambush Reze near Café Crossroads.' },
+    { v: 7, text: 'Vol. 7: TV exposes Chainsaw Man; Kurose, Tendo & Subaru killed by Three Immortal Brothers (Skin Devil); Kusakabe (Stone), Tamaki & Yoshida guard Denji; Quanxi + 4 fiends & Santa Claus (Doll Devil) attack department store; Kishibe writes "Makima is listening."' },
+    { v: 8, text: 'Vol. 8: Master is real Doll Devil; Hell Devil drops store into Hell; Primal Darkness Devil kills Beam, Violence, Kusakabe, Tamaki, Pingtsi & Long; Makima escapes via Princi’s zipper; gasoline-torch Denji beats Santa; Cosmo shatters Santa ("Halloween!"); Makima decapitates Quanxi, Cosmo & Stitched Fiend; Aldo escapes.' },
+    { v: 9, text: 'Vol. 9: Kobeni resigns; Hokkaido trip bonds trio; Makima reveals Gun Devil is already defeated/confined (20% USA, 28% USSR, 11% China, 4% other, 37% devil fragments) & guns are secretly human-made; U.S. summons 20% Gun Devil on Sept. 12, 1997 (3:18:21 PM, Nikaho) against Makima (Control Devil); Makima’s 29th death & Aki dies at 3:18:26 PM; Aki possessed as Gun Fiend, slain by Denji amid snowball delusion.' },
+    { v: 10, text: 'Vol. 10: Denji turns 17; Makima kills Power ("Bang.") & reveals Denji killed his father in self-defense, breaking Pochita’s contract; Prime Minister contract transfers attacks on Makima to Japanese citizens; Kishibe summons Hell Devil; true 4-armed Hero of Hell erases eaten devils’ names/concepts; Kobeni burger/arcade date; Makima deploys all 7 Div. 5 Weapon Hybrids (incl. Reze & Quanxi) & blasts Chainsaw Man into space.' }
+  ];
+
+  const STOP_WORDS = new Set([
+    'the', 'and', 'for', 'with', 'that', 'this', 'you', 'your', 'from', 'into', 'have', 'just',
+    'like', 'want', 'wants', 'say', 'says', 'ask', 'asks', 'try', 'tries', 'get', 'gets', 'make',
+    'makes', 'look', 'looks', 'take', 'takes', 'give', 'gives', 'keep', 'back', 'out', 'off',
+    'over', 'under', 'about', 'after', 'before', 'while', 'when', 'where', 'what', 'who', 'why',
+    'how', 'are', 'was', 'were', 'been', 'will', 'would', 'could', 'should', 'can', 'not', 'but',
+    'all', 'any', 'some', 'more', 'very', 'too', 'now', 'then', 'here', 'there', 'their', 'them',
+    'they', 'his', 'her', 'she', 'him', 'our', 'its', 'one', 'two', 'turn', 'devil', 'devils',
+    'chainsaw', 'man', 'human', 'humans', 'public', 'safety', 'contract', 'contracts', 'blood',
+    'fight', 'attack', 'run', 'runs', 'walk', 'talk', 'tell', 'stop', 'move', 'pull', 'grab',
+    'jump', 'hit', 'kill', 'kills', 'dead', 'die', 'Tokyo', 'tokyo', 'room', 'street', 'door'
+  ]);
 
   const ARCS = {
     vol1: {
@@ -84,7 +138,7 @@
       ]
     },
     custom: {
-      label: 'Custom Freeform Start (Write Your Own!)',
+      label: 'Custom Freeform Start (Full Vols. 1–10 World)',
       maxVol: 10,
       location: 'Tokyo Backstreet (Night)',
       hook: 'Neon flickers in a rain puddle. Whatever trouble you walked into tonight, Tokyo’s devils are already listening—and one of them just noticed you.',
@@ -113,7 +167,7 @@
   };
 
   let loreIndex = [];
-  fetch(url('/search-index.json'))
+  const loreReady = fetch(url('/search-index.json'))
     .then((r) => r.json())
     .then((d) => { if (Array.isArray(d)) loreIndex = d; })
     .catch(() => {});
@@ -146,12 +200,59 @@
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(g)); } catch (_) {}
   }
 
+  function modelOptionsHtml(providerKey, selectedModel) {
+    const p = PROVIDERS[providerKey] || PROVIDERS.gemini;
+    const target = selectedModel || p.defaultModel;
+    const isPreset = p.models.some((m) => m.id === target);
+    return [
+      ...p.models.map((m) => `<option value="${esc(m.id)}"${m.id === target ? ' selected' : ''}>${esc(m.label)}</option>`),
+      `<option value="__custom__"${!isPreset ? ' selected' : ''}>Custom Model ID (Type manually)</option>`
+    ].join('');
+  }
+
+  function wireModelPicker(provSelId, modelSelId, customWrapId, customInpId, keyInpId, helpId) {
+    const provSel = document.getElementById(provSelId);
+    const modSel = document.getElementById(modelSelId);
+    const customWrap = document.getElementById(customWrapId);
+    const customInp = document.getElementById(customInpId);
+    const keyInp = document.getElementById(keyInpId);
+    const helpEl = helpId ? document.getElementById(helpId) : null;
+
+    const syncCustomVisibility = () => {
+      customWrap.hidden = modSel.value !== '__custom__';
+    };
+
+    provSel.addEventListener('change', () => {
+      const p = PROVIDERS[provSel.value] || PROVIDERS.gemini;
+      modSel.innerHTML = modelOptionsHtml(provSel.value, p.defaultModel);
+      customInp.value = '';
+      if (keyInp) keyInp.placeholder = p.placeholder;
+      if (helpEl) helpEl.textContent = p.help;
+      syncCustomVisibility();
+    });
+
+    modSel.addEventListener('change', () => {
+      syncCustomVisibility();
+      if (modSel.value === '__custom__') customInp.focus();
+    });
+
+    syncCustomVisibility();
+
+    return () => {
+      const p = PROVIDERS[provSel.value] || PROVIDERS.gemini;
+      if (modSel.value === '__custom__') {
+        return customInp.value.trim() || p.defaultModel;
+      }
+      return modSel.value || p.defaultModel;
+    };
+  }
+
   let game = loadGame();
   let busy = false;
   let showLedger = false;
   let showSettings = false;
 
-  function createSession({ name, role, weapon, contractKey, arcKey, customPrompt, diceEnabled }) {
+  function createSession({ name, role, weapon, contractKey, arcKey, customPrompt, diceEnabled, epicMode }) {
     const cls = CLASSES[role] || CLASSES.hunter;
     const arc = ARCS[arcKey] || ARCS.vol1;
     const contracts = [];
@@ -179,6 +280,7 @@
       arcLabel: arc.label,
       arcMaxVol: arc.maxVol,
       diceEnabled: Boolean(diceEnabled),
+      epicMode: Boolean(epicMode),
       turn: 1,
       hp: cls.hp,
       maxHp: 100,
@@ -208,10 +310,10 @@
     };
   }
 
-  // ---------- Smart Optional Dice (Only rolls on dangerous/risky moves if enabled!) ----------
+  // ---------- Smart Optional Dice ----------
   function maybeRollDice(tier, actionText, g) {
     if (!g.diceEnabled) return null;
-    if (tier === 'safe') return null; // Safe or calm roleplay flows naturally without dice!
+    if (tier === 'safe') return null;
     const low = String(actionText || '').toLowerCase();
     const calmAction = /^(talk|ask|say|speak|look|check|eat|drink|walk|sit|wait|listen|smile|joke|hug|pet)\b/.test(low) && tier === 'free';
     if (calmAction) return null;
@@ -231,26 +333,57 @@
     return { raw, mod, total, dc, tier, verdict };
   }
 
-  // ---------- Client-Side Mini-RAG (Spoiler-Safe up to arcMaxVol) ----------
+  // ---------- Canon Grounding (Spoiler-Safe Smart Lookup + Optional Epic Full-Lore) ----------
+  function isEntrySafeForVol(item, maxVol) {
+    if ((item.vol || 99) > maxVol) return false;
+    // Character cards carry Vol. 10 CHAR_UPDATES even when tagged vol: 1 — only allow them at maxVol >= 10!
+    if (maxVol < 10 && item.kind === 'Character') return false;
+    if (maxVol < 10 && (item.kind === 'FAQ' || item.kind === 'Guide')) return false;
+    return true;
+  }
+
   function searchCanonSnippets(query, maxVol) {
     if (!loreIndex.length) return [];
-    const words = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
-    if (!words.length) return [];
+    const rawWords = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+    const words = Array.from(new Set(rawWords.filter((w) => !STOP_WORDS.has(w))));
+    const searchTerms = words.length ? words : rawWords;
+    if (!searchTerms.length) return [];
+
     const scored = [];
     for (const item of loreIndex) {
-      if ((item.vol || 9) > maxVol) continue;
-      const hay = `${item.title} ${item.meta} ${item.text}`.toLowerCase();
+      if (!isEntrySafeForVol(item, maxVol)) continue;
+      const titleLow = String(item.title || '').toLowerCase();
+      const hay = `${titleLow} ${String(item.meta || '').toLowerCase()} ${String(item.text || '').toLowerCase()}`;
       let score = 0;
-      for (const w of words) {
-        if (hay.includes(w)) score += (item.title.toLowerCase().includes(w) ? 3 : 1);
+      for (const w of searchTerms) {
+        if (hay.includes(w)) {
+          score += (titleLow.includes(w) ? 4 : 1);
+          if (item.kind === 'Lore') score += 1;
+        }
       }
       if (score > 0) scored.push({ score, item });
     }
     scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, 3).map((s) => `[${s.item.meta}] ${s.item.title}: ${s.item.text.slice(0, 230)}`);
+    return scored.slice(0, 5).map((s) => `[${s.item.meta}] ${s.item.title}: ${String(s.item.text || '').slice(0, 450)}`);
   }
 
-  // ---------- Offline Starter Mode (Freedom-friendly demo without API key) ----------
+  function buildFullLoreContext(maxVol) {
+    if (!loreIndex.length) return [];
+    const MAX_CHARS = 260000; // ~65k tokens safely under Gemini 1M & 128k caps
+    const out = [];
+    let used = 0;
+    for (const item of loreIndex) {
+      if (!isEntrySafeForVol(item, maxVol)) continue;
+      if (item.kind === 'FAQ') continue;
+      const line = `[${item.meta}] ${item.title}: ${String(item.text || '').slice(0, 1200)}`;
+      if (used + line.length > MAX_CHARS) break;
+      out.push(line);
+      used += line.length + 1;
+    }
+    return out;
+  }
+
+  // ---------- Preview Demo Mode (clearly labeled when no API key is set) ----------
   function runOfflineTurn(g, actionText, roll) {
     const t = g.turn + 1;
     const win = !roll || roll.verdict.includes('SUCCESS') || roll.verdict.includes('CRITICAL');
@@ -261,15 +394,15 @@
     const flag = `Turn ${t}: "${actionText.slice(0, 55)}"`;
 
     if (!roll) {
-      narrative = `You go with "${actionText}". For half a beat, Tokyo actually slows down—Power loudly complains about vegetables from down the hall while rain taps against cracked glass.\n\nThen the floorboards creak. Something small with too many eyes peers around the doorway, curious about what you’ll offer next.`;
+      narrative = `You go with "${actionText}". For half a beat, Tokyo actually slows down—Power loudly complains about vegetables from down the hall while rain taps against cracked glass.\n\nThen the floorboards creak. Something small with too many eyes peers around the doorway, curious about what you’ll offer next.\n\n(Preview Demo reply — add a free Gemini or OpenRouter key in 🔑 Settings to unlock real archive-grounded AI narration.)`;
       deltas = { hp: 0, calm: 5, lifespan: 0, debt: 0 };
       devilVoice = '“You’re weirdly calm… got anything sweet in your pockets?”';
       devilWant = 'Information, a cigarette, or a drop of blood.';
     } else if (win) {
-      narrative = `You commit hard to "${actionText}" and pull it off cleanly! Blood and sparks cut across the room while a bystander stares with their jaw on the floor.\n\nEven so, victory leaves a lingering hook: a torn Public Safety badge lies smoking on the floor beside a ringing payphone.`;
+      narrative = `You commit hard to "${actionText}" and pull it off cleanly! Blood and sparks cut across the room while a bystander stares with their jaw on the floor.\n\nEven so, victory leaves a lingering hook: a torn Public Safety badge lies smoking on the floor beside a ringing payphone.\n\n(Preview Demo reply — add a free Gemini or OpenRouter key in 🔑 Settings for live AI!)`;
       deltas = { hp: -8, calm: 8, lifespan: -0.2, debt: -25000 };
     } else {
-      narrative = `"${actionText}" goes delightfully sideways! You crash straight through a stack of crates as a grinning devil catches your collar mid-fall and leans in close.\n\n“Good try,” it chuckles, tapping your forehead with one cold claw.`;
+      narrative = `"${actionText}" goes delightfully sideways! You crash straight through a stack of crates as a grinning devil catches your collar mid-fall and leans in close.\n\n“Good try,” it chuckles, tapping your forehead with one cold claw.\n\n(Preview Demo reply — add a free Gemini or OpenRouter key in 🔑 Settings for live AI!)`;
       deltas = { hp: -18, calm: -6, lifespan: -0.4, debt: 60000 };
       devilVoice = '“I’ll pull you out of this mess—just owe me one tiny favor later.”';
       devilWant = 'One unspoken favor to be collected whenever it wants.';
@@ -296,26 +429,40 @@
     };
   }
 
-  // ---------- Soft-Guidance Prompt Builder (Supports Freedom, Never Chains the AI!) ----------
+  // ---------- Prompt Builder (Canon Bible + Anti-Hallucination + Spoiler Wall) ----------
   function buildGmPrompt(g, actionText, roll, canonSnippets) {
     const recent = g.log.slice(-6).map((m) => (m.kind === 'player' ? `PLAYER: ${m.text}` : `GM: ${m.text}`)).join('\n');
-    const npcs = Object.entries(g.npcMoods);
+    const npcs = Object.entries(g.npcMoods || {});
+    const safeCheckpoints = VOL_CHECKPOINTS.filter((c) => c.v <= g.arcMaxVol).map((c) => `- ${c.text}`).join('\n');
     const gentleTwist = g.turn >= 3 && g.turn % 4 === 0 && g.memoryFlags.length
-      ? `- Optional story nudge: this might be a fun turn to echo or twist an earlier thread (${g.memoryFlags[g.memoryFlags.length - 1]}), if it fits naturally.`
+      ? `- Optional story nudge: echo or twist an earlier thread (${g.memoryFlags[g.memoryFlags.length - 1]}) if it fits naturally.`
       : '';
 
     const system = `You are the Game Master for an open-ended, player-driven Chainsaw Man RPG (Fujimoto tone: visceral weird horror mixed with sudden deadpan comedy and real emotion).
-CORE PHILOSOPHY — PLAYER & STORY FREEDOM:
-- Follow the player's lead! Whether they choose fighting, absurd comedy, running a bakery, flirting, double-crossing Public Safety, or befriending a bizarre devil, roll with their choice sincerely and invent interesting scenes, original devils, or canon characters (up to Vol. ${g.arcMaxVol}) as needed.
-- Never spoil canon events past Vol. ${g.arcMaxVol}. Keep world physics/rules consistent (fear feeds devils; contracts bind; hybrids revive via trigger + blood; fiends cannot sign devil contracts).
-- Give devils a distinct voice and strange desire when they appear. Keep pacing fresh instead of repeating the same beat twice.
+
+CORE CANON LAWS (always obey):
+${CORE_CANON_RULES.map((r) => `- ${r}`).join('\n')}
+
+CANON TIMELINE ALLOWED (Vol. 1 through Vol. ${g.arcMaxVol} ONLY):
+${safeCheckpoints}
+
+STRICT ACCURACY & SPOILER WALL:
+- NEVER spoil, foreshadow, or reference canon events past Volume ${g.arcMaxVol} (even if you know them from outside training!).
+- Do NOT invent fake manga trivia, fake canon contract prices, or Part 2 characters/events. If a specific canon detail isn't in the Canon Timeline or Archive Reference below, keep it ambiguous OR invent an clearly original minor devil/NPC instead of claiming it is canon.
+- Follow the player's lead! Fighting, comedy, romance, running a shop, betraying Public Safety, or befriending weird devils are all valid.
+- Give devils distinct voices and strange desires. Keep pacing fresh.
 ${gentleTwist}
-- Return valid JSON so the HUD stays accurate (keep stats reasonable; 0 deltas if just talking):
-{"narrative":"2-3 vivid paragraphs ending on an open moment or hook","devil_voice":"quote if a devil speaks, else empty","devil_want":"what it wants if bargaining, else empty","challenge_type":"story|combat|bargain|mystery|comedy|horror","location":"current location","deltas":{"hp":0,"calm":0,"lifespan":0,"debt":0},"memory_lost":"optional or empty","new_contract":"optional or empty","consequence_flag":"short 1-line thing the world might remember later, or empty","npc_shift":"optional e.g. 'Kobeni: +1' or 'Coffee Devil: +2'","summary_add":"1 short sentence","choices":[{"tier":"safe","label":"cautious or social option","cost_hint":"..."},{"tier":"risky","label":"bold option","cost_hint":"..."},{"tier":"wild","label":"weird/unhinged option","cost_hint":"..."}]}`;
+
+Respond ONLY with valid JSON:
+{"narrative":"2-3 vivid paragraphs ending on an open moment or hook","devil_voice":"quote if a devil speaks, else empty","devil_want":"what it wants if bargaining, else empty","challenge_type":"story|combat|bargain|mystery|comedy|horror","location":"current location","deltas":{"hp":0,"calm":0,"lifespan":0,"debt":0},"memory_lost":"optional or empty","new_contract":"optional or empty","consequence_flag":"short 1-line thing the world remembers later, or empty","npc_shift":"optional e.g. 'Kobeni: +1' or 'Coffee Devil: +2'","summary_add":"1 short sentence","choices":[{"tier":"safe","label":"cautious or social option","cost_hint":"..."},{"tier":"risky","label":"bold option","cost_hint":"..."},{"tier":"wild","label":"weird/unhinged option","cost_hint":"..."}]}`;
 
     const rollLine = roll
-      ? `DICE ROLL (honor this outcome naturally): d20=${roll.raw} + mod(${roll.mod}) = ${roll.total} vs DC ${roll.dc} (${roll.tier.toUpperCase()}) => ${roll.verdict}`
-      : `NO DICE ROLL NEEDED: Narrate this freely based on character skills, tone, and common sense.`;
+      ? `DICE ROLL (honor naturally): d20=${roll.raw} + mod(${roll.mod}) = ${roll.total} vs DC ${roll.dc} (${roll.tier.toUpperCase()}) => ${roll.verdict}`
+      : `NO DICE ROLL NEEDED: Narrate freely using common sense, character skills, and tone.`;
+
+    const loreHeader = g.epicMode
+      ? `FULL ARCHIVE LORE (EPIC MODE — ${canonSnippets.length} entries up to Vol. ${g.arcMaxVol}):`
+      : `ARCHIVE REFERENCE SNIPPETS (matching this turn, up to Vol. ${g.arcMaxVol}):`;
 
     const user = `CHARACTER & WORLD STATE:
 Name: ${g.name} | Role: ${g.roleLabel} | Weapon/Form: ${g.weapon} | Turn: ${g.turn + 1}
@@ -323,10 +470,10 @@ HP/Blood: ${g.hp}/100 | Calm: ${g.calm}/100 | Lifespan: ${g.lifespan.toFixed(1)}
 Location: ${g.location}
 Contracts: ${g.contracts.join('; ') || 'None'}
 Memories Lost: ${g.memoriesLost.join('; ') || 'None'}
-NPC Relationships: ${npcs.length ? npcs.map(([k, v]) => `${k}: ${v >= 0 ? '+' : ''}${v}`).join(', ') : 'None established yet'}
+NPC Relationships: ${npcs.length ? npcs.map(([k, v]) => `${k}: ${v >= 0 ? '+' : ''}${v}`).join(', ') : 'None yet'}
 Memory Flags: ${g.memoryFlags.slice(-10).join(' | ') || 'Fresh start'}
 Story So Far: ${g.storySummary}
-${canonSnippets.length ? `\nCANON REFERENCE (from archive):\n${canonSnippets.join('\n')}` : ''}
+${canonSnippets.length ? `\n${loreHeader}\n${canonSnippets.join('\n')}` : ''}
 
 RECENT TURNS:
 ${recent}
@@ -390,7 +537,13 @@ ${rollLine}`;
         })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error?.message || `Gemini HTTP ${res.status}`);
+      if (!res.ok) {
+        const msg = data?.error?.message || `Gemini HTTP ${res.status}`;
+        if (res.status === 429) {
+          throw new Error(`${msg} — Rate limit hit! Turn off Epic Full-Lore Mode or switch to Gemini 3.5 Flash-Lite / 3.1 Flash-Lite in Settings.`);
+        }
+        throw new Error(msg);
+      }
       return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
     }
 
@@ -413,7 +566,13 @@ ${rollLine}`;
       })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data?.error?.message || `OpenRouter HTTP ${res.status}`);
+    if (!res.ok) {
+      const msg = data?.error?.message || `OpenRouter HTTP ${res.status}`;
+      if (res.status === 429) {
+        throw new Error(`${msg} — Rate limit hit! Turn off Epic Full-Lore Mode or pick OpenRouter Auto Free / a Gemini Flash-Lite model.`);
+      }
+      throw new Error(msg);
+    }
     return data?.choices?.[0]?.message?.content || '';
   }
 
@@ -523,11 +682,14 @@ ${rollLine}`;
 
     try {
       if (!key) {
-        await new Promise((r) => setTimeout(r, 300));
+        await new Promise((r) => setTimeout(r, 250));
         const res = runOfflineTurn(game, actionText, roll);
         applyTurnToGame(game, actionText, roll, JSON.stringify(res));
       } else {
-        const snippets = searchCanonSnippets(`${actionText} ${game.location} ${game.contracts.join(' ')}`, game.arcMaxVol);
+        await loreReady;
+        const snippets = game.epicMode
+          ? buildFullLoreContext(game.arcMaxVol)
+          : searchCanonSnippets(`${actionText} ${game.location} ${game.contracts.join(' ')}`, game.arcMaxVol);
         const prompt = buildGmPrompt(game, actionText, roll, snippets);
         const rawText = await callAiProvider(provider, model, key, prompt);
         applyTurnToGame(game, actionText, roll, rawText);
@@ -535,7 +697,7 @@ ${rollLine}`;
     } catch (err) {
       game.log.push({
         kind: 'error',
-        text: `AI API error: ${err.message}. Check your API key / model ID in Settings, or clear the key to continue in Offline Demo mode.`
+        text: `AI API error: ${err.message}`
       });
       saveGame(game);
     } finally {
@@ -548,13 +710,16 @@ ${rollLine}`;
 
   function renderSetup() {
     const prefs = getProviderPrefs();
-    const prov = prefs.provider || 'gemini';
+    const prov = PROVIDERS[prefs.provider] ? prefs.provider : 'gemini';
+    const savedModel = prefs.model || PROVIDERS[prov].defaultModel;
     const hasKey = Boolean(getStoredKey());
     const remembered = isKeyRemembered();
+    const isCustomModel = !PROVIDERS[prov].models.some((m) => m.id === savedModel);
+
     root.innerHTML = `
       <section class="prose-card">
         <h2>Enter Chainsaw World</h2>
-        <p style="margin:0 0 12px;">Create any character or write your own opening. Play immediately in <strong>Offline Starter Mode</strong>, or connect your own free API key for open-ended AI roleplay.</p>
+        <p style="margin:0 0 12px;">Create any character or write your own opening. Test the UI in <strong>Preview Demo Mode</strong> (sample replies), or plug in a free Google AI Studio / OpenRouter key for real <strong>archive-grounded AI roleplay</strong>.</p>
 
         <div class="rpg-form-grid">
           <div>
@@ -599,9 +764,9 @@ ${rollLine}`;
         </label>
 
         <details class="scene-acc" style="margin-top:12px;" ${hasKey ? 'open' : ''}>
-          <summary class="scene-header"><div class="scene-title-wrap"><div class="scene-title">🔑 Bring Your Own API Key (Optional — Free AI Studio / OpenRouter)</div></div></summary>
+          <summary class="scene-header"><div class="scene-title-wrap"><div class="scene-title">🔑 Connect Free AI Key (Gemini 3.5 / 3.1 Flash-Lite, Hydrogen, OpenRouter)</div></div></summary>
           <div class="scene-body" style="padding-top:12px;">
-            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Your key stays strictly in your own browser (session-only unless you check Remember). Leave blank to play the starter demo first.</p>
+            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Your key stays strictly in your own browser (session-only unless you check Remember). Leave blank for Preview Demo Mode.</p>
             <div class="rpg-form-grid">
               <div>
                 <label for="rpg-provider" class="rpg-lbl">AI Provider</label>
@@ -611,14 +776,23 @@ ${rollLine}`;
                 </select>
               </div>
               <div>
-                <label for="rpg-model" class="rpg-lbl">Model ID</label>
-                <input id="rpg-model" class="search-input" style="padding-left:10px;" value="${esc(prefs.model || PROVIDERS[prov].defaultModel)}" />
+                <label for="rpg-model-sel" class="rpg-lbl">Pick a Model (No Coding Needed)</label>
+                <select id="rpg-model-sel" class="search-input" style="padding-left:10px;">
+                  ${modelOptionsHtml(prov, savedModel)}
+                </select>
               </div>
+            </div>
+            <div id="rpg-model-custom-wrap" ${isCustomModel ? '' : 'hidden'} style="margin-top:8px;">
+              <label for="rpg-model-custom" class="rpg-lbl">Custom Model ID</label>
+              <input id="rpg-model-custom" class="search-input" style="padding-left:10px;" value="${esc(isCustomModel ? savedModel : '')}" placeholder="e.g. gemini-3.1-flash-lite" />
             </div>
             <label for="rpg-key" class="rpg-lbl" style="margin-top:8px;">API Key</label>
             <input id="rpg-key" type="password" class="search-input" style="padding-left:10px;" placeholder="${esc(PROVIDERS[prov].placeholder)}" value="${esc(getStoredKey())}" autocomplete="off" />
             <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:#d1d5db;margin-top:8px;">
               <input type="checkbox" id="rpg-remember"${remembered ? ' checked' : ''} /> Remember key on this device
+            </label>
+            <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:#fde68a;margin-top:8px;">
+              <input type="checkbox" id="rpg-epic-init" /> ⚡ Epic Full-Lore Mode (sends full archive up to your arc — best for Gemini 1M paid/high-quota keys; may hit Free Tier 429 limits)
             </label>
             <p id="rpg-prov-help" style="font-size:0.78rem;color:var(--muted);margin:6px 0 0;">${esc(PROVIDERS[prov].help)}</p>
           </div>
@@ -640,21 +814,14 @@ ${rollLine}`;
       wWrap.hidden = hasContract;
     });
 
-    const provSel = document.getElementById('rpg-provider');
-    const modInp = document.getElementById('rpg-model');
-    const keyInp = document.getElementById('rpg-key');
-    const helpEl = document.getElementById('rpg-prov-help');
-    provSel.addEventListener('change', () => {
-      const p = PROVIDERS[provSel.value];
-      modInp.value = p.defaultModel;
-      keyInp.placeholder = p.placeholder;
-      helpEl.textContent = p.help;
-    });
+    const getPickedModel = wireModelPicker(
+      'rpg-provider', 'rpg-model-sel', 'rpg-model-custom-wrap', 'rpg-model-custom', 'rpg-key', 'rpg-prov-help'
+    );
 
     document.getElementById('rpg-start-btn').addEventListener('click', () => {
-      const p = provSel.value;
-      saveProviderPrefs({ provider: p, model: modInp.value.trim() || PROVIDERS[p].defaultModel });
-      saveApiKey(keyInp.value.trim(), document.getElementById('rpg-remember').checked);
+      const p = document.getElementById('rpg-provider').value;
+      saveProviderPrefs({ provider: p, model: getPickedModel() });
+      saveApiKey(document.getElementById('rpg-key').value.trim(), document.getElementById('rpg-remember').checked);
       game = createSession({
         name: document.getElementById('rpg-name').value,
         role: roleSel.value,
@@ -662,7 +829,8 @@ ${rollLine}`;
         contractKey: document.getElementById('rpg-contract').value,
         arcKey: document.getElementById('rpg-arc').value,
         customPrompt: document.getElementById('rpg-custom').value,
-        diceEnabled: document.getElementById('rpg-dice-init').checked
+        diceEnabled: document.getElementById('rpg-dice-init').checked,
+        epicMode: document.getElementById('rpg-epic-init').checked
       });
       saveGame(game);
       render();
@@ -688,7 +856,9 @@ ${rollLine}`;
     const hasKey = Boolean(getStoredKey());
     const remembered = isKeyRemembered();
     const prefs = getProviderPrefs();
-    const prov = prefs.provider || 'gemini';
+    const prov = PROVIDERS[prefs.provider] ? prefs.provider : 'gemini';
+    const savedModel = prefs.model || PROVIDERS[prov].defaultModel;
+    const isCustomModel = !PROVIDERS[prov].models.some((m) => m.id === savedModel);
     const npcList = Object.entries(game.npcMoods || {});
 
     root.innerHTML = `
@@ -696,12 +866,12 @@ ${rollLine}`;
         <div class="rpg-hud-top">
           <div>
             <strong>${esc(game.name)}</strong> • <span>${esc(game.roleLabel)}</span> • <span>Turn ${game.turn}</span>
-            <div style="font-size:0.75rem;color:var(--muted);">📍 ${esc(game.location)}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">📍 ${esc(game.location)} • Lore: ${game.epicMode ? '⚡ Epic Full-Lore' : 'Smart Canon'} (≤ Vol. ${game.arcMaxVol})</div>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
             <button type="button" class="chip-tool" id="rpg-dice-btn">${game.diceEnabled ? '🎲 Dice: ON' : '🎭 Pure RP'}</button>
             <button type="button" class="chip-tool" id="rpg-ledger-btn">🧠 Memory (${game.memoryFlags.length})</button>
-            <button type="button" class="chip-tool" id="rpg-settings-btn">🔑 ${hasKey ? 'AI Active' : 'Demo Mode'}</button>
+            <button type="button" class="chip-tool" id="rpg-settings-btn">🔑 ${hasKey ? 'AI Active' : 'Demo Preview'}</button>
             <button type="button" class="chip-tool" id="rpg-export-btn">💾 Export</button>
             <button type="button" class="chip-tool" id="rpg-new-btn">↻ New Run</button>
           </div>
@@ -723,7 +893,7 @@ ${rollLine}`;
       </section>` : ''}
 
       ${showSettings ? `<section class="prose-card" style="margin-bottom:12px;">
-        <h2>BYOK AI Settings (${hasKey ? 'Live AI Mode' : 'Offline Starter Mode'})</h2>
+        <h2>AI Settings (${hasKey ? `Live: ${esc(savedModel)}` : 'Preview Demo Mode — No Key'})</h2>
         <div class="rpg-form-grid">
           <div>
             <label for="rpg-s-prov" class="rpg-lbl">Provider</label>
@@ -733,18 +903,28 @@ ${rollLine}`;
             </select>
           </div>
           <div>
-            <label for="rpg-s-mod" class="rpg-lbl">Model ID</label>
-            <input id="rpg-s-mod" class="search-input" style="padding-left:10px;" value="${esc(prefs.model || PROVIDERS[prov].defaultModel)}" />
+            <label for="rpg-s-mod-sel" class="rpg-lbl">Pick a Model</label>
+            <select id="rpg-s-mod-sel" class="search-input" style="padding-left:10px;">
+              ${modelOptionsHtml(prov, savedModel)}
+            </select>
           </div>
+        </div>
+        <div id="rpg-s-mod-custom-wrap" ${isCustomModel ? '' : 'hidden'} style="margin-top:8px;">
+          <label for="rpg-s-mod-custom" class="rpg-lbl">Custom Model ID</label>
+          <input id="rpg-s-mod-custom" class="search-input" style="padding-left:10px;" value="${esc(isCustomModel ? savedModel : '')}" placeholder="e.g. gemini-3.1-flash-lite" />
         </div>
         <label for="rpg-s-key" class="rpg-lbl" style="margin-top:8px;">API Key</label>
         <input id="rpg-s-key" type="password" class="search-input" style="padding-left:10px;" placeholder="${esc(PROVIDERS[prov].placeholder)}" value="${esc(getStoredKey())}" />
         <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:#d1d5db;margin-top:8px;">
           <input type="checkbox" id="rpg-s-rem"${remembered ? ' checked' : ''} /> Remember key on this device
         </label>
+        <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:#fde68a;margin-top:8px;">
+          <input type="checkbox" id="rpg-s-epic"${game.epicMode ? ' checked' : ''} /> ⚡ Epic Full-Lore Mode (full archive up to Vol. ${game.arcMaxVol}; best for Gemini 1M paid/high-quota keys)
+        </label>
+        <p id="rpg-s-help" style="font-size:0.78rem;color:var(--muted);margin:6px 0 0;">${esc(PROVIDERS[prov].help)}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           <button type="button" class="action-pill active" id="rpg-s-save">Save Key &amp; Settings</button>
-          <button type="button" class="action-pill" id="rpg-s-clear">🗑️ Clear Key (Use Demo)</button>
+          <button type="button" class="action-pill" id="rpg-s-clear">🗑️ Clear Key (Preview Demo)</button>
         </div>
       </section>` : ''}
 
@@ -760,7 +940,7 @@ ${rollLine}`;
             return `<div class="notice-box" style="margin:6px 0;">${esc(m.text)}</div>`;
           }
           return `<article class="rpg-msg rpg-gm">
-            <div style="font-size:0.71rem;color:var(--crimson);font-weight:700;text-transform:uppercase;margin-bottom:5px;">Turn ${m.turn}${m.offline ? ' • Offline Starter' : ''}</div>
+            <div style="font-size:0.71rem;color:var(--crimson);font-weight:700;text-transform:uppercase;margin-bottom:5px;">Turn ${m.turn}${m.offline ? ' • Preview Demo (Sample Reply)' : ''}</div>
             ${m.text.split(/\n+/).map((p) => `<p style="margin:0 0 8px;">${esc(p)}</p>`).join('')}
             ${m.devilVoice ? `<div class="quote-box" style="margin-top:6px;padding-right:12px;"><div class="quote-speaker">Devil Voice</div><div class="quote-text">${esc(m.devilVoice)}${m.devilWant ? `<div style="font-size:0.76rem;color:#fda4af;margin-top:3px;">Want: ${esc(m.devilWant)}</div>` : ''}</div></div>` : ''}
             ${m.priceNote ? `<div class="rpg-price-tag">⚖️ ${esc(m.priceNote)}</div>` : ''}
@@ -812,16 +992,15 @@ ${rollLine}`;
     });
 
     if (showSettings) {
-      const sp = document.getElementById('rpg-s-prov');
-      const sm = document.getElementById('rpg-s-mod');
-      const sk = document.getElementById('rpg-s-key');
-      sp.addEventListener('change', () => {
-        sm.value = PROVIDERS[sp.value].defaultModel;
-        sk.placeholder = PROVIDERS[sp.value].placeholder;
-      });
+      const getPickedModel = wireModelPicker(
+        'rpg-s-prov', 'rpg-s-mod-sel', 'rpg-s-mod-custom-wrap', 'rpg-s-mod-custom', 'rpg-s-key', 'rpg-s-help'
+      );
       document.getElementById('rpg-s-save').addEventListener('click', () => {
-        saveProviderPrefs({ provider: sp.value, model: sm.value.trim() || PROVIDERS[sp.value].defaultModel });
-        saveApiKey(sk.value.trim(), document.getElementById('rpg-s-rem').checked);
+        const p = document.getElementById('rpg-s-prov').value;
+        saveProviderPrefs({ provider: p, model: getPickedModel() });
+        saveApiKey(document.getElementById('rpg-s-key').value.trim(), document.getElementById('rpg-s-rem').checked);
+        game.epicMode = document.getElementById('rpg-s-epic').checked;
+        saveGame(game);
         showSettings = false;
         render();
       });
