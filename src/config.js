@@ -7,8 +7,8 @@ export const SITE = {
   supportUrl: 'https://jami.bio/pddtheum9og',
   lastUpdated: '2026-12-22',
   googleVerifyFile: 'google28f8cfb289d1f660.html',
-  scopeShort: 'Vols. 1–9 (Ch. 1–79)',
-  scopeNote: 'Volumes 1–9 (Chapters 1–79) • Vols. 10–11 Coming Soon',
+  scopeShort: 'Vols. 1–10 (Ch. 1–88)',
+  scopeNote: 'Volumes 1–10 (Chapters 1–88) • Vol. 11 Finale Coming Soon',
   longQuoteWordLimit: 40
 };
 
