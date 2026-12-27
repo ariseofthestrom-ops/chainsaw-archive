@@ -31,6 +31,7 @@ export const FILE_SOURCES = {
   7: ['Volume 7 chainsaw man .txt', 'Volume 7 chainsaw man.txt', 'vol7.txt', 'volume7.txt'],
   8: ['Volume 8 last form chainsawman.txt', 'Volume 8 chainsaw man.txt', 'vol8.txt', 'volume8.txt'],
   9: ['Volume 9 chainsaw man.txt', 'Volume 9 chainsaw man .txt', 'vol9.txt', 'volume9.txt'],
+  10: ['Volume ten.txt', 'vol10.txt', 'Volume 10 chainsaw man.txt', 'volume10.txt'],
   chars: ['Cards of characters .txt', 'Cards of characters.txt', 'characters.txt', 'cards.txt']
 };
 
