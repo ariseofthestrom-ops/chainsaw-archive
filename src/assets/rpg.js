@@ -85,7 +85,7 @@
     },
     custom: {
       label: 'Custom Freeform Start (Write Your Own!)',
-      maxVol: 9,
+      maxVol: 10,
       location: 'Tokyo Backstreet (Night)',
       hook: 'Neon flickers in a rain puddle. Whatever trouble you walked into tonight, Tokyo’s devils are already listening—and one of them just noticed you.',
       devilVoice: '“Hey. You look broke enough to listen to an offer…”',
@@ -120,6 +120,9 @@
 
   function getStoredKey() {
     try { return sessionStorage.getItem(KEY_STORE) || localStorage.getItem(KEY_STORE) || ''; } catch (_) { return ''; }
+  }
+  function isKeyRemembered() {
+    try { return Boolean(localStorage.getItem(KEY_STORE)); } catch (_) { return false; }
   }
   function saveApiKey(key, remember) {
     try {
@@ -255,7 +258,7 @@
     let devilVoice = '';
     let devilWant = '';
     let deltas = { hp: 0, calm: 0, lifespan: 0, debt: 0 };
-    let flag = `Turn ${t}: "${actionText.slice(0, 55)}"`;
+    const flag = `Turn ${t}: "${actionText.slice(0, 55)}"`;
 
     if (!roll) {
       narrative = `You go with "${actionText}". For half a beat, Tokyo actually slows down—Power loudly complains about vegetables from down the hall while rain taps against cracked glass.\n\nThen the floorboards creak. Something small with too many eyes peers around the doorway, curious about what you’ll offer next.`;
@@ -534,7 +537,7 @@ ${rollLine}`;
         kind: 'error',
         text: `AI API error: ${err.message}. Check your API key / model ID in Settings, or clear the key to continue in Offline Demo mode.`
       });
-      saveGame(g);
+      saveGame(game);
     } finally {
       busy = false;
       render();
@@ -547,6 +550,7 @@ ${rollLine}`;
     const prefs = getProviderPrefs();
     const prov = prefs.provider || 'gemini';
     const hasKey = Boolean(getStoredKey());
+    const remembered = isKeyRemembered();
     root.innerHTML = `
       <section class="prose-card">
         <h2>Enter Chainsaw World</h2>
@@ -614,7 +618,7 @@ ${rollLine}`;
             <label for="rpg-key" class="rpg-lbl" style="margin-top:8px;">API Key</label>
             <input id="rpg-key" type="password" class="search-input" style="padding-left:10px;" placeholder="${esc(PROVIDERS[prov].placeholder)}" value="${esc(getStoredKey())}" autocomplete="off" />
             <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:#d1d5db;margin-top:8px;">
-              <input type="checkbox" id="rpg-remember" /> Remember key on this device
+              <input type="checkbox" id="rpg-remember"${remembered ? ' checked' : ''} /> Remember key on this device
             </label>
             <p id="rpg-prov-help" style="font-size:0.78rem;color:var(--muted);margin:6px 0 0;">${esc(PROVIDERS[prov].help)}</p>
           </div>
@@ -682,6 +686,7 @@ ${rollLine}`;
   function render() {
     if (!game) { renderSetup(); return; }
     const hasKey = Boolean(getStoredKey());
+    const remembered = isKeyRemembered();
     const prefs = getProviderPrefs();
     const prov = prefs.provider || 'gemini';
     const npcList = Object.entries(game.npcMoods || {});
@@ -735,7 +740,7 @@ ${rollLine}`;
         <label for="rpg-s-key" class="rpg-lbl" style="margin-top:8px;">API Key</label>
         <input id="rpg-s-key" type="password" class="search-input" style="padding-left:10px;" placeholder="${esc(PROVIDERS[prov].placeholder)}" value="${esc(getStoredKey())}" />
         <label style="display:flex;align-items:center;gap:7px;font-size:0.8rem;color:#d1d5db;margin-top:8px;">
-          <input type="checkbox" id="rpg-s-rem" /> Remember key on this device
+          <input type="checkbox" id="rpg-s-rem"${remembered ? ' checked' : ''} /> Remember key on this device
         </label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           <button type="button" class="action-pill active" id="rpg-s-save">Save Key &amp; Settings</button>
