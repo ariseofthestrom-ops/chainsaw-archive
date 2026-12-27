@@ -273,6 +273,11 @@ const VOL_SEO = {
     t: 'Gun Devil Arc (Vol. 9, Ch. 71–79): When Aki Dies & Gun Fiend',
     d: 'How long is the Gun Devil arc? 9 chapters (Vol. 9, Ch. 71–79). Sept. 12, 1997 attack, Makima’s 29th death & when Aki becomes Gun Fiend.'
   }
+  ,
+  10: {
+    t: 'Control Devil Arc (Vol. 10, Ch. 80–88): Power, Hero of Hell & 7 Hybrids',
+    d: 'Chainsaw Man Vol. 10 (Ch. 80–88): Power’s birthday death, Makima’s Prime Minister contract, Hero of Hell, Kobeni burger date & 7 Hybrids.'
+  }
 };
 
 // ---------- 1. Home Page (/) ----------
