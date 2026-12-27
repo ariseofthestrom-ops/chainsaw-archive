@@ -207,6 +207,26 @@ export const VOL_META = [
       'The dramatic irony of young Aki laughing inside a gentle childhood snowball fight while Chainsaw Man begs him to turn back amid shattered blocks and bleeding civilians is peak visual storytelling. When the Future Devil chuckles overhead, Denji has survived the battle and lost everything that made living feel warm.'
     ]
   }
+,
+  {
+    num: 10,
+    slug: 'vol-10',
+    chapters: 'Ch. 80–88',
+    arc: 'Control Devil Arc (Power & Hero of Hell)',
+    spoiler: true,
+    shortDesc: 'Makima breaks Pochita’s contract with Power’s “Bang.”, unleashes true four-armed Chainsaw Man, and deploys all seven Weapon Hybrids.',
+    groups: ['public-safety', 'international-assassins'],
+    loreLinks: ['major-devils', 'deaths', 'timeline'],
+    tldr: [
+      'Broken after Aki’s death, Denji begs to become Makima’s obedient dog—only for her to kill Power with “Bang.” holding his 17th birthday cake and expose his father’s death behind the door.',
+      'Kishibe’s strike team summons the Hell Devil, unleashing Pochita’s true four-armed Hero of Hell form—revealed to erase eaten devils’ names from past, present, and memory.',
+      'After a chaotic Family Burger and arcade “date” with Kobeni, Makima summons Special Division 5 (all seven Weapon Hybrids, incl. Reze and Quanxi) and blasts Chainsaw Man into space.'
+    ],
+    take: [
+      'Volume 10 is arguably the sharpest emotional execution in modern shonen. Opening on Denji staring blankly at a “Winner” popsicle stick before Makima dismantles every scrap of warmth he ever built turns the whole series’ premise inside out—making Power’s quiet birthday cake knock hit even harder than the explosions that follow.',
+      'Yet Fujimoto refuses to let despair turn pretentious: placing cosmic concept-erasure lore directly beside Kobeni weeping over a squished floor burger and hitting a 62-combo dance score is pure tonal audacity. Launching Chainsaw Man into orbit only for him to rip out his own heart on reentry seals Volume 10 as absolute peak spectacle.'
+    ]
+  }
 ];
 
 export const CHAR_GROUPS = [
