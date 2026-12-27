@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://ariseofthestrom-ops.github.io/chainsaw-archive',
   contactEmail: 'dongod661@gmail.com',
   supportUrl: 'https://jami.bio/pddtheum9og',
-  lastUpdated: '2026-12-22',
+  lastUpdated: '2026-12-27',
   googleVerifyFile: 'google28f8cfb289d1f660.html',
   scopeShort: 'Vols. 1–10 (Ch. 1–88)',
   scopeNote: 'Volumes 1–10 (Chapters 1–88) • Vol. 11 Finale Coming Soon',
@@ -30,7 +30,7 @@ export const FILE_SOURCES = {
   6: ['Volume 6 chainsaw man .txt', 'Volume 6 chainsaw man.txt', 'vol6.txt', 'volume6.txt'],
   7: ['Volume 7 chainsaw man .txt', 'Volume 7 chainsaw man.txt', 'vol7.txt', 'volume7.txt'],
   8: ['Volume 8 last form chainsawman.txt', 'Volume 8 chainsaw man.txt', 'vol8.txt', 'volume8.txt'],
-  9: ['Volume 9 chainsaw man.txt', 'Volume 9 chainsaw man .txt', 'vol9.txt', 'volume9.txt'],
+  9: ['Volume 9 chainsaw man.txt', 'Volume 9 chainsaw man.txt', 'vol9.txt', 'volume9.txt'],
   10: ['Volume ten.txt', 'vol10.txt', 'Volume 10 chainsaw man.txt', 'volume10.txt'],
   chars: ['Cards of characters .txt', 'Cards of characters.txt', 'characters.txt', 'cards.txt']
 };
@@ -143,7 +143,7 @@ export const VOL_META = [
     tldr: [
       'Reze bites off Denji’s tongue and transforms into the Bomb Devil hybrid, slaughtering Division 2 veterans before clashing with Denji and Beam.',
       'Typhoon levels Tokyo while Aki spends ~2 months of lifespan holding Angel’s bare hand—refusing to let another partner die before his eyes.',
-      'Denji drags Reze underwater and offers to run away together; she abandons her train to meet him, only for Makima and Angel to ambush her (Hybrid note: incapacitated, not permanently killed).'
+      'Denji drags Reze underwater and offers to run away together; she abandons her train to meet him, only for Makima and Angel to ambush her (Hybrid note: incapacitated, returns in Vol. 10).'
     ],
     take: [
       'Volume 6 wraps wild kinetic spectacle around Aesop’s Town Mouse and Country Mouse fable. Riding a giant flying shark into a hurricane and chaining oneself into dark ocean water reads like pure adrenaline, yet the lasting ache belongs to quiet choices—Aki grabbing Angel’s bare wrist and Reze letting the 11:08 bullet train leave without her.',
@@ -181,7 +181,7 @@ export const VOL_META = [
     tldr: [
       'Master unmasks as the true Doll Devil (“Santa Claus”) and invokes the Hell Devil to drop the entire department store into Hell.',
       'The Primal Fear Darkness Devil slaughters Beam, Violence, Pingtsi, Long, Kusakabe, and Tamaki until Makima enters via Princi’s zipper to escape.',
-      'Dousing himself in gasoline to counter Darkness regeneration, Denji wins before Cosmo shatters Santa—and Makima decapitates surrendered Quanxi (Hybrid), Cosmo, and the stitched fiend beside blindfolded Kishibe.'
+      'Dousing himself in gasoline to counter Darkness regeneration, Denji wins before Cosmo shatters Santa—and Makima decapitates surrendered Quanxi (Hybrid, returns Vol. 10), Cosmo, and the stitched fiend beside blindfolded Kishibe.'
     ],
     take: [
       'Volume 8 stands as Part 1’s mythic and visual peak. Two kneeling rows of bisected astronauts beneath a sky tiled with doors instantly convey Primal Fear supremacy without needing a single power-level number, stripping every veteran hunter helpless in one frame of floating severed arms.',
@@ -206,8 +206,7 @@ export const VOL_META = [
       'The Gun Devil arc is where Part 1 completes its devastating turn from dark comedy into modern tragedy. Spending the opening chapters on fragile domestic care—guarding Power’s bath, eating rotten grave offerings, watching snow in Hokkaido—makes every millisecond of the Nikaho slaughter and Aki’s quiet withdrawal plea feel unbearable.',
       'The dramatic irony of young Aki laughing inside a gentle childhood snowball fight while Chainsaw Man begs him to turn back amid shattered blocks and bleeding civilians is peak visual storytelling. When the Future Devil chuckles overhead, Denji has survived the battle and lost everything that made living feel warm.'
     ]
-  }
-,
+  },
   {
     num: 10,
     slug: 'vol-10',
@@ -235,7 +234,7 @@ export const CHAR_GROUPS = [
     title: 'Public Safety Division 4 & Veterans',
     shortTitle: 'Division 4',
     ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-    intro: 'Core members of Tokyo’s Special Division 4, non-human Devil Extermination agents, Captain Kishibe, and key early allies (baseline statuses reflect Volume 7, with spoiler-shielded notes for Volumes 8–9).'
+    intro: 'Core members of Tokyo’s Special Division 4, non-human Devil Extermination agents, Captain Kishibe, and key early allies (baseline statuses updated through Volume 10).'
   },
   {
     slug: 'kyoto-miyagi-div2',
@@ -246,41 +245,48 @@ export const CHAR_GROUPS = [
   },
   {
     slug: 'international-assassins',
-    title: 'International Assassins & Reze',
-    shortTitle: 'Assassins & Reze',
-    ids: [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
-    intro: 'Soviet Bomb hybrid Reze, Quanxi and her four fiends from China, America’s Three Immortal Brothers, Master and Tolka, and Germany’s elderly Santa Claus doll.'
+    title: 'International Assassins, Reze & Div. 5 Hybrids',
+    shortTitle: 'Assassins & Hybrids',
+    ids: [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 49, 50, 51, 52],
+    intro: 'Soviet Bomb hybrid Reze, Quanxi and her four fiends from China, America’s Three Immortal Brothers, Master and Tolka, Germany’s Santa Claus doll, and Makima’s four additional Division 5 Weapon Hybrids (Vol. 10).'
   },
   {
     slug: 'yakuza-and-devils',
-    title: 'Yakuza Faction & Arc Devils',
+    title: 'Yakuza Faction & Major Arc Devils',
     shortTitle: 'Yakuza & Devils',
-    ids: [39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
-    intro: 'Denji’s yakuza creditor, Katana Man (Samurai Sword), Akane Sawatari, and every major devil antagonist encountered across Volumes 1–6.'
+    ids: [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 53, 54],
+    intro: 'Denji’s yakuza creditor, Katana Man (Samurai Sword), Akane Sawatari, every major arc devil across Volumes 1–6, the Hell Devil, and Makima’s kneeling hallway followers from Volume 10.'
   }
 ];
 
-// Factual post-Vol.-7 updates sourced strictly from attached Vol. 8 & Vol. 9 .txt files + Hybrid note.
+// Factual post-Vol.-7 updates sourced strictly from attached Vol. 8, Vol. 9 & Vol. 10 .txt files.
 export const CHAR_UPDATES = {
-  3: 'Vol. 9 (Ch. 76): Identified by the U.S. President as the Control Devil; records her 29th death before chaining hunters.',
-  4: 'Vol. 9 (Ch. 76–79): Left arm lost in Hell; dies at 3:18:26 PM; possessed as the Gun Fiend and killed by Chainsaw Man.',
-  5: 'Vol. 9: Survives Hell with severe Darkness Devil PTSD, recovers in Hokkaido, and escapes Aki’s apartment safely with Meowy.',
-  8: 'Vol. 9 (Ch. 71): Survives Hell (both arms severed there) and formally resigns from Public Safety.',
-  10: 'Vol. 8–9: Sliced into three pieces by the Darkness Devil in Hell; confirmed dead by Aki in Vol. 9.',
-  11: 'Vol. 8–9: Unmasked as a six-eyed man; impaled fatally by Darkness Devil in Hell; confirmed dead by Aki in Vol. 9.',
-  12: 'Vol. 8–9: Limbs severed in Hell and zipper used by Makima; appears chained in Vol. 9 ritual (post-battle fate unshown in Ch. 79).',
-  13: 'Vol. 9: Both arms permanently lost; mind-controlled by Makima on the beach and chained during Gun Devil fight (final fate unshown in Ch. 79).',
+  1: 'Vol. 10 (Ch. 80–88): Turns 17; killed abusive father in self-defense (staged as suicide). Pochita’s contract breaks, unleashing Hero of Hell.',
+  2: 'Vol. 10 (Ch. 84–88): True four-armed Hero of Hell form active; erases eaten devils’ names and concepts from memory and history.',
+  3: 'Vol. 9–10: Identified as Control Devil; Prime Minister contract redirects attacks to Japanese citizens. Commands 8 followers & 7 Div. 5 Hybrids.',
+  4: 'Vol. 9–10: Left arm lost in Hell; dies at 3:18:26 PM, possessed as Gun Fiend & slain by Denji. Will splits savings between Denji & Himeno’s family.',
+  5: 'Vol. 9–10: Survives Hell & Gun Fiend; fatally blasted apart by Makima’s “Bang.” holding Denji’s birthday cake (Ch. 81). Body/head among Makima’s followers (Ch. 83).',
+  6: 'Vol. 10: Survives the Gun Fiend attack and lives in Denji & Power’s rented apartment.',
+  8: 'Vol. 9–10: Resigns from Public Safety (Vol. 9); works at Family Burger and survives chaotic burger & 62-combo arcade “date” with Hero of Hell (Vol. 10).',
+  10: 'Vol. 8–10: Sliced into three pieces by Darkness Devil in Hell; confirmed dead (Vol. 9). Appears among Makima’s 8 kneeling followers (Ch. 83).',
+  11: 'Vol. 8–10: Unmasked as six-eyed man (Galgali) & impaled fatally in Hell; severed head beside body appears among Makima’s 8 followers (Ch. 83).',
+  12: 'Vol. 8–10: Limbs severed in Hell; chained in Vol. 9 ritual; appears kneeling among Makima’s 8 followers (Ch. 83).',
+  13: 'Vol. 9–10: Both arms lost; mind-controlled and chained in Vol. 9; appears kneeling among Makima’s 8 followers (Ch. 83).',
+  14: 'Vol. 10 (Ch. 83–85): Leads failed anti-Makima Hell Devil strike team raid; survives in the ruined hall.',
   20: 'Vol. 8 (Ch. 64): Petrified and shattered alongside the Stone Devil by the Darkness Devil in Hell.',
   21: 'Vol. 8 (Ch. 65): Decapitated by the Darkness Devil in Hell.',
-  28: 'Hybrid note: Fatally impaled by Angel Devil in Vol. 6 (Ch. 52); as a Weapon Hybrid (Bomb), not permanently killed in canon.',
-  29: 'Vol. 8 (Ch. 68–70): Revealed as the Crossbow/Arrow Hybrid (“first devil hunter”); decapitated by Makima (Hybrid — not permanently killed in canon).',
+  22: 'Vol. 8 (Ch. 70): Survives Quanxi & Santa battles; last seen beside blindfolded Kishibe.',
+  28: 'Vol. 6 & 10: Impaled by Angel Devil in Vol. 6; returns alive in Vol. 10 (Ch. 86–88) in Division 5. Decapitated in Ch. 88 (Hybrid — regenerates).',
+  29: 'Vol. 8 & 10: Crossbow/Arrow Hybrid; decapitated by Makima in Vol. 8; returns alive in Vol. 10 (Ch. 86–88) in Division 5. Cut down in Ch. 87 (Hybrid — regenerates).',
   30: 'Vol. 8 (Ch. 70): Named the Cosmos Fiend (“Cosmo”); permanently shatters Santa’s mind, then decapitated by Makima.',
   31: 'Vol. 8 (Ch. 65–69): Killed by Darkness Devil in Hell; corpse converted into a doll by Santa Claus.',
   32: 'Vol. 8 (Ch. 65–70): Twin-Horned (Long) killed in Hell and turned into a doll; Stitched Fiend decapitated by Makima.',
   35: 'Vol. 8 (Ch. 70): Survives by faking the “Halloween!” trance to escape into the street crowd.',
   36: 'Vol. 8 (Ch. 63–70): Unmasked as the true Doll Devil (“Santa Claus”); mind permanently shattered into chanting “Halloween!” by Cosmo.',
   37: 'Vol. 8 (Ch. 63–66): Turned into a doll, decapitated by Darkness Devil; head used by Makima to summon the Hell Devil.',
-  38: 'Vol. 8 (Ch. 63–64): Revealed as a “sophisticated doll” (the Puppeteer); dies sacrificing heart and three children to summon Hell Devil.'
+  38: 'Vol. 8 (Ch. 63–64): Revealed as a “sophisticated doll” (the Puppeteer); dies sacrificing heart and three children to summon Hell Devil.',
+  40: 'Vol. 10 (Ch. 86–88): Returns from Public Safety custody in Makima’s Division 5; bisected vertically in Ch. 87 (Hybrid — regenerates).',
+  41: 'Vol. 9 (Ch. 76): Appears chained in Makima’s Gun Devil ritual via antemortem Snake Devil contract.'
 };
 
 export const HOME_FAQS = [
@@ -300,9 +306,9 @@ export const HOME_FAQS = [
     a: "Devil contracts are strictly binding agreements: if one party fulfills its end, the other must obey or die, and fiends or devils cannot form contracts with each other. Devils never truly die—when killed on Earth they revive in another form in Hell, and when killed in Hell they return to Earth without memories of Hell, except every Special Division devil recalls hearing Chainsaw's roaring engine sound right before dying in Hell."
   },
   {
-    q: "What is Makima's true identity and full ability list (Vols. 1–9)?",
+    q: "What is Makima's true identity and full ability list (Vols. 1–10)?",
     spoiler: true,
-    a: "In Volume 9, the U.S. President identifies Makima as the Control Devil. She can force anyone she considers lesser—including Aki and Angel Devil—to obey absolute commands, suppress memories, borrow the hearing of lower life-forms (rats, birds), manifest from speaking rat swarms, crush targets remotely via death-row convicts from high altitude, travel through Princi's facial zipper into Hell, survive lethal attacks (29th recorded death), and chain living/dead allies together to invoke their contracts."
+    a: "Makima is the Control Devil. She forces anyone she deems lesser to obey absolute orders, suppresses/erases memories, borrows hearing from rats and birds, manifests from rat swarms, crushes targets remotely from Kyoto, enters Hell via Princi's zipper, fires finger-gun “Bang.” blasts (killing Power and launching Chainsaw Man into space), and chains living/dead allies together. Her contract with the Prime Minister transfers any attack on her into illnesses and accidents among Japanese citizens."
   },
   {
     q: "Why did Denji kill Aki Hayakawa in Volume 9?",
@@ -310,9 +316,9 @@ export const HOME_FAQS = [
     a: "On September 12, 1997, Aki was placed under Makima's control contract and recorded dead at 3:18:26 PM during the Gun Devil battle. The fleeing portion of the defeated Gun Devil possessed Aki's corpse as the Gun Fiend and rang Denji's doorbell. Makima told Denji to fight without thinking, forcing a weeping Denji to impale Aki while Aki experienced a gentle childhood snowball-fight delusion."
   },
   {
-    q: "Why did Pochita merge with Denji and how does Denji regenerate?",
-    spoiler: false,
-    a: "After the yakuza and Zombie Devil hacked Denji and Pochita apart, Denji's blood revived Pochita, who fused into Denji's chest as his heart under a contract: keep Denji alive and heal his body (including his missing right eye) in exchange for Denji showing Pochita his dreams. Pulling his chest starter cord transforms him into Chainsaw Man, and drinking blood lets him regenerate continuously."
+    q: "Why does Pochita's true Hero of Hell form awaken in Volume 10?",
+    spoiler: true,
+    a: "Makima deliberately gave Denji a loving found family (Aki & Power) solely to destroy it—forcing Denji to kill Aki, murdering Power with “Bang.” holding his 17th birthday cake, and exposing that Denji killed his abusive father in self-defense. That breaks Pochita's “live a normal life” contract, unleashing the four-armed Hero of Hell, whose bites erase eaten devils' names and concepts from past, present, and memory."
   },
   {
     q: "How does the Darkness Devil's power work?",
@@ -322,19 +328,19 @@ export const HOME_FAQS = [
   {
     q: "Are Reze and Quanxi permanently dead after Volumes 6 and 8?",
     spoiler: true,
-    a: "No. Although Reze was fatally impaled in Volume 6 (Ch. 52) and Quanxi was decapitated in Volume 8 (Ch. 70), both are Weapon Hybrids (Bomb and Crossbow). Just like Denji and Katana Man, hybrids are effectively immortal and can be revived after fatal wounds or decapitation. Quanxi's fiends—Pingtsi, Long, Cosmo, and the stitched fiend—are fiends, not hybrids, so their deaths are permanent."
+    a: "No. Both are Weapon Hybrids (Bomb and Crossbow) and return alive in Volume 10 (Ch. 86–88) under Makima in Special Division 5 alongside Katana Man, Spear, Whip, Longsword, and Flamethrower. Hybrids regenerate when revived; Quanxi's fiends (Pingtsi, Long, Cosmo, and the stitched fiend) died permanently."
   }
 ];
 
 export const KNOWN_CANON_FLAGS = [
-  'Scope label corrected from "Part 1 Complete" to "Volumes 1–9 (Ch. 1–79) • Vols. 10–11 Coming Soon" (Part 1 totals 11 volumes / 97 chapters).',
-  'Reze (Vol. 6, Ch. 52) and Quanxi (Vol. 8, Ch. 70): Listed as "Deaths" in raw Vol. 6/8 recaps and Card #28 ("Deceased"); clarified on site as neutralized Weapon Hybrids (not permanently killed).',
+  'Scope covers Volumes 1–10 (Ch. 1–88) • Vol. 11 Finale (Ch. 89–97) Coming Soon.',
+  'Reze (Vol. 6, Ch. 52) and Quanxi (Vol. 8, Ch. 70): Weapon Hybrids who return alive in Vol. 10 (Ch. 86–88) under Special Division 5 — clarified as neutralized, not permanently dead.',
   'Skin Devil (Vol. 7 recap): Contains "(including scars and voice/memories?)" — question mark indicates unconfirmed mechanic; verify against official panels.',
   'Curse Devil stab count (Vol. 3 vs Vol. 7–8): Aki’s sword counts 3→2→1→0; Master’s text states "four times" (3 undetected pricks + 4th "Zero!"). Review against official translation wording.',
   'Vol. 7 "49-person/doll massacre": Recap states 49 while scene prose says "dozens of street dolls, and everyone inside." Verify exact count on-page.',
-  'Terminology drift: Vol. 1 uses "Devilman", "Muscle Demon", and "Nyako", while Vols. 2–9 use "Fiend", "Muscle Devil", and "Meowy."',
+  'Terminology drift: Vol. 1 uses "Devilman", "Muscle Demon", and "Nyako", while Vols. 2–10 use "Fiend", "Muscle Devil", and "Meowy."',
   'Nov. 18 year (Vol. 2): Text says "13 years ago, November 18" while Vol. 9 dates Nikaho as Sept. 12, 1997. Do not print "1984" unless verified on-page.',
-  'Fushi (Card #16) status remains unconfirmed after Vol. 3; Princi (Card #12) and Angel (Card #13) post-battle fates remain unshown after Ch. 79.',
-  'Card count vs individuals: 48 character cards cover 53 individuals (#25, #27, #32, #46, and #48 pair two characters each).',
-  'Raw Card #29 (Quanxi) reflects Vol. 7 baseline ("Unconfirmed beyond human"); updated via spoiler-shielded Vol. 8 note (Crossbow/Arrow Hybrid).'
+  'Fushi (Card #16) status remains unconfirmed after Vol. 3; Princi (#12), Angel (#13), and Virtue/Seraphim/Dominion (#54) appear kneeling in Vol. 10 Ch. 83.',
+  'Card count vs individuals: 54 character cards cover 61 individuals (#25, #27, #32, #46, #48 pair two; #54 groups three).',
+  'Vol. 10 adds #49–#52 (Flamethrower, Spear, Whip, Longsword Hybrids), #53 (Hell Devil), and #54 (Virtue, Seraphim & Dominion).'
 ];
