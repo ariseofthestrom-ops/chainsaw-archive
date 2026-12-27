@@ -148,12 +148,13 @@ export function renderLayout({
 }) {
   const canon = absUrl(canonicalPath);
   const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const volCount = VOL_META.length;
   const navTabs = [
     { id: 'home', label: 'Home', path: '/' },
     { id: 'rpg', label: '🎮 Play RPG', path: '/rpg/' },
-    { id: 'volumes', label: 'Volumes 1–9', path: '/volumes/' },
+    { id: 'volumes', label: `Volumes 1–${volCount}`, path: '/volumes/' },
     ...VOL_META.map((v) => ({ id: v.slug, label: `Vol. ${v.num}`, path: `/volumes/${v.slug}/` })),
-    { id: 'characters', label: 'Characters (48)', path: '/characters/' },
+    { id: 'characters', label: 'Characters (54)', path: '/characters/' },
     { id: 'lore', label: 'Lore & Rules', path: '/lore/' },
     { id: 'deaths', label: 'Deaths', path: '/lore/deaths/' },
     { id: 'timeline', label: 'Timeline', path: '/lore/timeline/' },
@@ -197,7 +198,7 @@ export function renderLayout({
   <link rel="stylesheet" href="${esc(u('/assets/styles.css'))}" />
   ${schemaGraph.length ? `<script type="application/ld+json">${safeJsonLd(schemaGraph)}</script>` : ''}
 </head>
-<body data-base="${esc(SITE.basePath)}" data-support-url="${esc(SITE.supportUrl)}" data-is-home="${isHome ? 'true' : 'false'}">
+<body data-base="${esc(SITE.basePath)}" data-support-url="${esc(SITE.supportUrl)}" data-is-home="${isHome ? 'true' : 'false'}" data-vol-count="${volCount}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="top-header" id="top-header">
@@ -217,7 +218,7 @@ export function renderLayout({
       <form class="search-form" action="${esc(u('/search/'))}" method="get" role="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <label for="global-search" class="sr-only">Search Chainsaw Archive</label>
-        <input type="search" id="global-search" class="search-input" name="q" placeholder="Search Vol. 1–9, cast, lore..." autocomplete="off" />
+        <input type="search" id="global-search" class="search-input" name="q" placeholder="Search Vol. 1–${volCount}, cast, lore..." autocomplete="off" />
       </form>
       <div class="translate-box" title="Translate (loads Google Translate only after consent)">
         <div id="google_translate_element"><button type="button" class="translate-enable-btn" id="translate-enable-btn">🌐 Translate</button></div>
@@ -250,16 +251,16 @@ export function renderLayout({
       <p class="drawer-label">Explore</p>
       <a class="drawer-link${activeNav === 'home' ? ' active' : ''}" href="${esc(u('/'))}">Home <small>Overview + FAQ</small></a>
       <a class="drawer-link${activeNav === 'rpg' ? ' active' : ''}" href="${esc(u('/rpg/'))}">🎮 Play Chainsaw RPG <small>BYOK</small></a>
-      <a class="drawer-link${activeNav === 'volumes' ? ' active' : ''}" href="${esc(u('/volumes/'))}">All Volumes <small>Vols. 1–9</small></a>
-      <a class="drawer-link${activeNav === 'characters' ? ' active' : ''}" href="${esc(u('/characters/'))}">48 Characters <small>Encyclopedia</small></a>
+      <a class="drawer-link${activeNav === 'volumes' ? ' active' : ''}" href="${esc(u('/volumes/'))}">All Volumes <small>Vols. 1–${volCount}</small></a>
+      <a class="drawer-link${activeNav === 'characters' ? ' active' : ''}" href="${esc(u('/characters/'))}">54 Characters <small>Encyclopedia</small></a>
       <a class="drawer-link${activeNav === 'lore' ? ' active' : ''}" href="${esc(u('/lore/'))}">Lore &amp; Contracts <small>Hub</small></a>
-      <a class="drawer-link${activeNav === 'deaths' ? ' active' : ''}" href="${esc(u('/lore/deaths/'))}">Death List <small>Vols. 1–9</small></a>
+      <a class="drawer-link${activeNav === 'deaths' ? ' active' : ''}" href="${esc(u('/lore/deaths/'))}">Death List <small>Vols. 1–${volCount}</small></a>
       <a class="drawer-link${activeNav === 'timeline' ? ' active' : ''}" href="${esc(u('/lore/timeline/'))}">Timeline <small>Sept. 12, 1997</small></a>
       <a class="drawer-link${activeNav === 'search' ? ' active' : ''}" href="${esc(u('/search/'))}">Search Archive <small>Multi-word</small></a>
       <a class="drawer-link${activeNav === 'saved' ? ' active' : ''}" href="${esc(u('/saved/'))}">Saved &amp; Progress <small>Local</small></a>
     </div>
     <div class="drawer-section">
-      <p class="drawer-label">Volumes 1–9 (Ch. 1–79)</p>
+      <p class="drawer-label">${esc(SITE.scopeShort)}</p>
       ${VOL_META.map((v) => `<a class="drawer-link${activeNav === v.slug ? ' active' : ''}" href="${esc(u(`/volumes/${v.slug}/`))}">Vol. ${v.num}: ${esc(v.arc)} <small>${esc(v.chapters)}</small></a>`).join('')}
     </div>
     <div class="drawer-section">
