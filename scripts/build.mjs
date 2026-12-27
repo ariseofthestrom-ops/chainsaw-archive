@@ -157,7 +157,7 @@ if (fs.existsSync(verifySrc)) {
 
 // Parse all source files (fail loudly if any required source is missing)
 const volumes = [];
-for (let n = 1; n <= 9; n++) {
+for (let n = 1; n <= 10; n++) {
   const found = readSource(FILE_SOURCES[n]);
   if (!found) {
     console.error(`ERROR: Missing source text file for Volume ${n}. Tried: ${FILE_SOURCES[n].join(', ')}`);
