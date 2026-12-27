@@ -4,6 +4,7 @@
   const BASE = document.body.dataset.base || '/chainsaw-archive';
   const SUPPORT_URL = document.body.dataset.supportUrl || 'https://jami.bio/pddtheum9og';
   const IS_HOME = document.body.dataset.isHome === 'true';
+  const TOTAL_VOLS = Number(document.body.dataset.volCount) || 10;
   const CONSENT_KEY = 'chainsaw_archive_consent_v1';
   const STORE_KEY = 'chainsaw_archive_state_v2';
 
@@ -12,6 +13,10 @@
   }[ch]));
 
   const url = (p) => `${BASE}${p.startsWith('/') ? p : '/' + p}`;
+
+  const safeDecode = (value) => {
+    try { return decodeURIComponent(value); } catch (_) { return String(value || ''); }
+  };
 
   // ---------- 1. Legacy #hash redirects (from old SPA URLs) ----------
   function maybeRedirectLegacyHash() {
@@ -23,18 +28,20 @@
     }
     const [part, sub] = raw.split('/');
     let dest = null;
-    if (/^vol-[1-9]$/.test(part)) {
-      dest = url(`/volumes/${part}/${sub ? '#' + encodeURIComponent(sub) : ''}`);
+    if (/^vol-(?:[1-9]|1[01])$/.test(part)) {
+      dest = url(`/volumes/${part}/${sub ? '#' + encodeURIComponent(safeDecode(sub)) : ''}`);
     } else if (part === 'characters') {
       dest = url('/characters/');
     } else if (part === 'lore') {
       dest = url('/lore/');
+    } else if (part === 'rpg') {
+      dest = url('/rpg/');
     } else if (part === 'saved') {
       dest = url('/saved/');
     } else if (part === 'about' || part === 'privacy' || part === 'terms' || part === 'contact') {
       dest = url(`/${part}/`);
     } else if (part === 'search' && sub) {
-      dest = url(`/search/?q=${encodeURIComponent(decodeURIComponent(sub))}`);
+      dest = url(`/search/?q=${encodeURIComponent(safeDecode(sub))}`);
     }
     if (dest) {
       location.replace(dest);
@@ -359,11 +366,11 @@
   // ---------- 7. Home Progress + Volume Controls ----------
   function refreshHomeProgress() {
     const count = persist.readVols.length;
-    const pct = Math.round((count / 9) * 100);
+    const pct = Math.min(100, Math.round((count / TOTAL_VOLS) * 100));
     const fill = document.getElementById('home-progress-fill');
     const txt = document.getElementById('home-progress-text');
     if (fill) fill.style.width = `${pct}%`;
-    if (txt) txt.textContent = `${count} / 9 Volumes (${pct}%)`;
+    if (txt) txt.textContent = `${count} / ${TOTAL_VOLS} Volumes (${pct}%)`;
     document.querySelectorAll('[data-vol-badge]').forEach((el) => {
       const n = Number(el.dataset.volBadge);
       const parts = [];
@@ -377,7 +384,7 @@
   // Open deep-linked <details> scene on arrival
   function openHashDetails() {
     if (!location.hash || location.hash.length < 2) return;
-    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const el = document.getElementById(safeDecode(location.hash.slice(1)));
     if (el && el.tagName === 'DETAILS') {
       el.open = true;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -568,7 +575,7 @@
       const q = (rawQuery || '').trim();
       const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
       if (!terms.length) {
-        if (summaryEl) summaryEl.textContent = 'Type one or more words to search scenes, quotes, characters, and lore (e.g. aki snowball, makima rats, gun devil).';
+        if (summaryEl) summaryEl.textContent = 'Type one or more words to search scenes, quotes, characters, and lore (e.g. aki snowball, makima rats, power birthday).';
         searchHost.innerHTML = '';
         return;
       }
@@ -655,11 +662,11 @@
   const savedHost = document.getElementById('saved-page-host');
   if (savedHost) {
     const renderSaved = () => {
-      const pct = Math.round((persist.readVols.length / 9) * 100);
+      const pct = Math.min(100, Math.round((persist.readVols.length / TOTAL_VOLS) * 100));
       const readSorted = persist.readVols.slice().sort((a, b) => a - b);
       savedHost.innerHTML = `
         <section class="prose-card">
-          <h2>Reading Progress (${persist.readVols.length} / 9 Volumes)</h2>
+          <h2>Reading Progress (${persist.readVols.length} / ${TOTAL_VOLS} Volumes)</h2>
           <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:${pct}%"></div></div>
           <p>Read volumes: ${readSorted.length ? readSorted.map((n) => `<a href="${esc(url(`/volumes/vol-${n}/`))}"><strong>Vol. ${n}</strong></a>`).join(', ') : 'None yet — tap “Mark Volume Read” inside any volume.'}</p>
         </section>
