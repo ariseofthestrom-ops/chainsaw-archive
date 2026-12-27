@@ -156,8 +156,9 @@ if (fs.existsSync(verifySrc)) {
 }
 
 // Parse all source files (fail loudly if any required source is missing)
+const MAX_VOL = 10;
 const volumes = [];
-for (let n = 1; n <= 10; n++) {
+for (let n = 1; n <= MAX_VOL; n++) {
   const found = readSource(FILE_SOURCES[n]);
   if (!found) {
     console.error(`ERROR: Missing source text file for Volume ${n}. Tried: ${FILE_SOURCES[n].join(', ')}`);
@@ -272,8 +273,7 @@ const VOL_SEO = {
   9: {
     t: 'Gun Devil Arc (Vol. 9, Ch. 71–79): When Aki Dies & Gun Fiend',
     d: 'How long is the Gun Devil arc? 9 chapters (Vol. 9, Ch. 71–79). Sept. 12, 1997 attack, Makima’s 29th death & when Aki becomes Gun Fiend.'
-  }
-  ,
+  },
   10: {
     t: 'Control Devil Arc (Vol. 10, Ch. 80–88): Power, Hero of Hell & 7 Hybrids',
     d: 'Chainsaw Man Vol. 10 (Ch. 80–88): Power’s birthday death, Makima’s Prime Minister contract, Hero of Hell, Kobeni burger date & 7 Hybrids.'
@@ -283,8 +283,8 @@ const VOL_SEO = {
 // ---------- 1. Home Page (/) ----------
 addSitemap('/', '1.0');
 writeFile('index.html', renderLayout({
-  title: 'Chainsaw Archive — Chainsaw Man Part 1 (Vols. 1–9) Recaps, Deaths & RPG',
-  description: checkDesc('/', 'Chainsaw Man Part 1 guide (Vols. 1–9, Ch. 1–79): scene recaps, deaths in order, devil contracts, Gun Devil timeline, free RPG & 48 characters.'),
+  title: 'Chainsaw Archive — Chainsaw Man Part 1 (Vols. 1–10) Recaps, Deaths & RPG',
+  description: checkDesc('/', 'Chainsaw Man Part 1 (Vols. 1–10, Ch. 1–88): recaps, deaths in order, Power, Gun Devil timeline, Hero of Hell, free RPG & 48 characters.'),
   canonicalPath: '/',
   activeNav: 'home',
   isHome: true,
@@ -293,12 +293,12 @@ writeFile('index.html', renderLayout({
       '@type': 'WebSite',
       name: SITE.name,
       url: absUrl('/'),
-      description: 'Independent Chainsaw Man Part 1 (Vols. 1–9, Ch. 1–79) lore database, deaths, timeline, RPG & 48 characters.'
+      description: 'Independent Chainsaw Man Part 1 (Vols. 1–10, Ch. 1–88) lore database, deaths, timeline, RPG & 48 characters.'
     },
     {
       '@type': 'Article',
-      headline: 'Chainsaw Archive: Chainsaw Man Part 1 (Volumes 1–9) Lore & Reference Hub',
-      description: 'Static reference archive covering Chainsaw Man Chapters 1–79 with original commentary, devil contract rules, deaths, timeline, and 48 character cards.',
+      headline: 'Chainsaw Archive: Chainsaw Man Part 1 (Volumes 1–10) Lore & Reference Hub',
+      description: 'Static reference archive covering Chainsaw Man Chapters 1–88 with original commentary, devil contract rules, deaths, timeline, and 48 character cards.',
       author: { '@type': 'Organization', name: 'Chainsaw Archive Editorial' },
       publisher: { '@type': 'Organization', name: SITE.name },
       mainEntityOfPage: absUrl('/'),
@@ -314,7 +314,7 @@ writeFile('index.html', renderLayout({
     }
   ],
   bottomNav: {
-    left: { label: '← Vol. 9', path: '/volumes/vol-9/' },
+    left: { label: `← Vol. ${volumes.length}`, path: `/volumes/vol-${volumes.length}/` },
     mid: { label: 'Volumes', path: '/volumes/' },
     right: { label: 'Vol. 1 →', path: '/volumes/vol-1/' }
   },
@@ -322,9 +322,9 @@ writeFile('index.html', renderLayout({
     <section class="hero-card">
       <span class="hero-kicker">${esc(SITE.scopeNote)}</span>
       <h1 class="page-title">Chainsaw Archive</h1>
-      <p>Scene-by-scene breakdowns, key dialogue quotes, death logs, devil contract rules, exact Gun Devil timeline, original commentary, and a spoiler-shielded 48-character encyclopedia across <strong>Chainsaw Man Part 1 Volumes 1–9 (Ch. 1–79)</strong>.</p>
+      <p>Scene-by-scene breakdowns, key dialogue quotes, death logs, devil contract rules, exact Gun Devil timeline, original commentary, and a spoiler-shielded 48-character encyclopedia across <strong>Chainsaw Man Part 1 Volumes 1–${volumes.length} (Ch. 1–88)</strong>.</p>
       <div class="stat-row">
-        <div class="stat-box"><strong>9 / 11</strong><span>Vols. Covered</span></div>
+        <div class="stat-box"><strong>${volumes.length} / 11</strong><span>Vols. Covered</span></div>
         <div class="stat-box"><strong>${totalScenes}</strong><span>Scenes</span></div>
         <div class="stat-box"><strong>${characters.length}</strong><span>Char Cards</span></div>
       </div>
@@ -332,13 +332,13 @@ writeFile('index.html', renderLayout({
         <a class="support-btn" href="${esc(u('/rpg/'))}" style="padding:10px 15px;font-size:0.86rem;">🎮 Play in Chainsaw World (Free RPG)</a>
       </div>
       <div class="progress-wrap">
-        <div class="progress-meta"><span>Your Reading Progress</span><strong id="home-progress-text">0 / 9 Volumes (0%)</strong></div>
+        <div class="progress-meta"><span>Your Reading Progress</span><strong id="home-progress-text">0 / ${volumes.length} Volumes (0%)</strong></div>
         <div class="progress-track"><div class="progress-fill" id="home-progress-fill"></div></div>
       </div>
     </section>
 
     <div class="quick-hub">
-      <a class="hub-btn" href="${esc(u('/lore/deaths/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/deaths.png'))}" alt="" width="64" height="64" loading="lazy" />Death List<span>Every Death (Ch. 1–79)</span></a>
+      <a class="hub-btn" href="${esc(u('/lore/deaths/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/deaths.png'))}" alt="" width="64" height="64" loading="lazy" />Death List<span>Every Death (Ch. 1–88)</span></a>
       <a class="hub-btn" href="${esc(u('/lore/contracts-and-rules/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/contracts.png'))}" alt="" width="64" height="64" loading="lazy" />Devil Rules<span>Contracts &amp; Costs</span></a>
       <a class="hub-btn" href="${esc(u('/lore/timeline/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/timeline.png'))}" alt="" width="64" height="64" loading="lazy" />Timeline<span>Nov. 18 &amp; Sept. 12</span></a>
       <a class="hub-btn" href="${esc(u('/characters/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/characters.png'))}" alt="" width="64" height="64" loading="lazy" />48 Characters<span>Spoiler-Shielded</span></a>
@@ -346,7 +346,7 @@ writeFile('index.html', renderLayout({
 
     ${renderAdSlot('native')}
 
-    <h2 class="sec-title">Browse Volumes 1–9</h2>
+    <h2 class="sec-title">Browse Volumes 1–${volumes.length}</h2>
     <div class="vol-grid">
       ${volumes.map((v) => `<a class="vol-card" href="${esc(u(`/volumes/${v.slug}/`))}">
         <div class="vol-card-top"><span>Volume ${v.num}<span data-vol-badge="${v.num}"></span></span><span>${esc(v.chapters)}</span></div>
@@ -383,21 +383,21 @@ for (const f of HOME_FAQS) {
 // ---------- 2. Volumes Index (/volumes/) ----------
 addSitemap('/volumes/', '0.9');
 writeFile('volumes/index.html', renderLayout({
-  title: 'All Volumes 1–9 (Ch. 1–79) — Chainsaw Man Recaps | Chainsaw Archive',
-  description: checkDesc('/volumes/', 'Browse Chainsaw Man Volumes 1–9 (Ch. 1–79) recaps, dialogue quotes, canon state logs, and commentary. Volumes 10–11 coming soon.'),
+  title: 'All Volumes 1–10 (Ch. 1–88) — Chainsaw Man Recaps | Chainsaw Archive',
+  description: checkDesc('/volumes/', 'Browse Chainsaw Man Volumes 1–10 (Ch. 1–88) recaps, dialogue quotes, canon state logs, and commentary. Vol. 11 finale coming soon.'),
   canonicalPath: '/volumes/',
   activeNav: 'volumes',
-  schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Volumes 1–9', path: '/volumes/' }])],
+  schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Volumes 1–10', path: '/volumes/' }])],
   bottomNav: {
     left: { label: '← Home', path: '/' },
     mid: { label: 'Lore', path: '/lore/' },
     right: { label: 'Vol. 1 →', path: '/volumes/vol-1/' }
   },
   bodyHtml: `
-    ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Volumes 1–9', path: '/volumes/' }])}
-    <h1 class="page-title">Volumes 1–9 Archive</h1>
+    ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Volumes 1–10', path: '/volumes/' }])}
+    <h1 class="page-title">Volumes 1–10 Archive</h1>
     <p class="page-subtitle">${esc(SITE.scopeNote)}</p>
-    <div class="notice-box"><strong>Scope Note:</strong> Chainsaw Man Part 1 totals 11 volumes (97 chapters). This archive currently covers <strong>Volumes 1–9 (Ch. 1–79)</strong>; Volumes 10–11 are planned next.</div>
+    <div class="notice-box"><strong>Scope Note:</strong> Chainsaw Man Part 1 totals 11 volumes (97 chapters). This archive currently covers <strong>Volumes 1–10 (Ch. 1–88)</strong>; Volume 11 (Ch. 89–97 finale) is next.</div>
     <div class="vol-grid">
       ${volumes.map((v) => `<a class="vol-card" href="${esc(u(`/volumes/${v.slug}/`))}">
         <div class="vol-card-top"><span>Volume ${v.num}</span><span>${esc(v.chapters)}</span></div>
@@ -410,7 +410,7 @@ writeFile('volumes/index.html', renderLayout({
   `
 }));
 
-// ---------- 3. Individual Volume Pages (/volumes/vol-1/ ... /volumes/vol-9/) ----------
+// ---------- 3. Individual Volume Pages (/volumes/vol-1/ ... /volumes/vol-10/) ----------
 for (let i = 0; i < volumes.length; i++) {
   const v = volumes[i];
   const seo = VOL_SEO[v.num] || {
@@ -425,7 +425,7 @@ for (let i = 0; i < volumes.length; i++) {
   const bn = {
     left: v.num === 1 ? { label: '← Home', path: '/' } : { label: `← Vol. ${v.num - 1}`, path: `/volumes/vol-${v.num - 1}/` },
     mid: v.num === 1 ? { label: 'All Volumes', path: '/volumes/' } : { label: 'Home', path: '/' },
-    right: v.num < 10 ? { label: `Vol. ${v.num + 1} →`, path: `/volumes/vol-${v.num + 1}/` } : { label: 'Deaths →', path: '/lore/deaths/' }
+    right: v.num < volumes.length ? { label: `Vol. ${v.num + 1} →`, path: `/volumes/vol-${v.num + 1}/` } : { label: 'Deaths →', path: '/lore/deaths/' }
   };
 
   const relatedLoreLabels = {
@@ -435,7 +435,15 @@ for (let i = 0; i < volumes.length; i++) {
     timeline: 'Timeline'
   };
 
-  const quickAnswerBox = v.num === 9 ? `
+  const quickAnswerBox = v.num === 10 ? `
+    <section class="prose-card" aria-label="Quick Answers">
+      <h2>Volume 10 — Quick Answers</h2>
+      <ul>
+        <li><strong>What happens to Power?</strong> Makima kills Power with <em>“Bang.”</em> outside her front door while Power holds Denji’s 17th birthday cake.</li>
+        <li><strong>Why can’t Kishibe kill Makima?</strong> Her contract with the Prime Minister transfers any attack on her into illnesses and accidents among Japanese citizens.</li>
+        <li><strong>Who returns in Division 5?</strong> All seven Weapon Hybrids: Reze (Bomb), Quanxi (Crossbow), Samurai Sword, Spear, Whip, Longsword, and Flamethrower.</li>
+      </ul>
+    </section>` : (v.num === 9 ? `
     <section class="prose-card" aria-label="Quick Answers">
       <h2>Gun Devil Arc — Quick Answers</h2>
       <ul>
@@ -450,7 +458,7 @@ for (let i = 0; i < volumes.length; i++) {
         <li><strong>Freelance devil pay:</strong> Denji says killing one devil is usually about <strong>¥300,000</strong>; the Tomato Devil paid <strong>¥400,000</strong> before the yakuza took loan payments and fees, leaving only <strong>¥70,000</strong>.</li>
         <li><strong>Compared to tree-cutting:</strong> Denji earned only <strong>¥60,000/month</strong> cutting trees while facing a <strong>¥38,040,000</strong> yakuza debt.</li>
       </ul>
-    </section>` : '');
+    </section>` : ''));
 
   writeFile(`volumes/${v.slug}/index.html`, renderLayout({
     title: seo.t,
@@ -526,7 +534,7 @@ for (let i = 0; i < volumes.length; i++) {
           <h2 class="recap-heading${/Unconfirmed/i.test(sec.heading) ? ' amber' : ''}">${esc(sec.heading)}</h2>
           <ul class="recap-list">${sec.items.map((it) => `<li class="${it.sub ? 'sub-bullet' : ''}">${formatBoldLead(it.text)}</li>`).join('')}</ul>
         </div>`).join('')}
-        ${(v.num === 6 || v.num === 8) ? `<p class="notice-box" style="margin:12px 0 0;"><strong>Hybrid Canon Note:</strong> Weapon Hybrids (${v.num === 6 ? 'Reze' : 'Quanxi'}) are effectively immortal and were neutralized/incapacitated here rather than permanently killed. See the <a href="${esc(u('/lore/deaths/'))}">Part 1 Death List</a>.</p>` : ''}
+        ${(v.num === 6 || v.num === 8 || v.num === 10) ? `<p class="notice-box" style="margin:12px 0 0;"><strong>Hybrid Canon Note:</strong> Weapon Hybrids (${v.num === 6 ? 'Reze' : (v.num === 8 ? 'Quanxi' : 'all 7 Division 5 Hybrids')}) are effectively immortal and regenerate when revived. See the <a href="${esc(u('/lore/deaths/'))}">Part 1 Death List</a>.</p>` : ''}
       </section>
 
       <section class="take-card" aria-label="Original editorial analysis">
@@ -568,7 +576,7 @@ writeFile('characters/index.html', renderLayout({
     ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Characters (48)', path: '/characters/' }])}
     <h1 class="page-title">48 Characters Encyclopedia</h1>
     <p class="page-subtitle">Baseline: Volume 7 • 48 Cards (53 Individuals) • Keyboard Spoiler Shield</p>
-    <div class="notice-box"><strong>Baseline Note:</strong> Profile statuses reflect <strong>Volume 7</strong>. Spoiler-shielded post-Vol. 7 notes are included inside each card for Volumes 8–9. Notice 5 cards pair two characters each (<code>#25</code>, <code>#27</code>, <code>#32</code>, <code>#46</code>, <code>#48</code>).</div>
+    <div class="notice-box"><strong>Baseline Note:</strong> Profile statuses reflect <strong>Volume 7</strong>. Spoiler-shielded post-Vol. 7 notes are included inside each card for Volumes 8–9 (and Vol. 10 updates are inside <a href="${esc(u('/volumes/vol-10/'))}">Volume 10</a>). Notice 5 cards pair two characters each (<code>#25</code>, <code>#27</code>, <code>#32</code>, <code>#46</code>, <code>#48</code>).</div>
 
     <div class="link-chips" aria-label="Character group pages">
       ${CHAR_GROUPS.map((g) => `<a class="chip-tool" href="${esc(u(`/characters/${g.slug}/`))}">${esc(g.shortTitle)} (${g.ids.length})</a>`).join('')}
@@ -649,7 +657,7 @@ for (const c of characters) {
 addSitemap('/lore/', '0.9');
 writeFile('lore/index.html', renderLayout({
   title: 'Lore, Devil Contracts, Deaths & Timeline — Chainsaw Archive',
-  description: checkDesc('/lore/', 'Explore Chainsaw Man Part 1 (Vols. 1–9) devil contracts, world rules, major devils, deaths in order & the Sept. 12, 1997 timeline.'),
+  description: checkDesc('/lore/', 'Explore Chainsaw Man Part 1 (Vols. 1–10) devil contracts, world rules, major devils, deaths in order & the 1997 timeline.'),
   canonicalPath: '/lore/',
   activeNav: 'lore',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore & Rules', path: '/lore/' }])],
@@ -664,24 +672,24 @@ writeFile('lore/index.html', renderLayout({
     <p class="page-subtitle">Structured Reference Guides • ${esc(SITE.scopeShort)}</p>
     <div class="vol-grid">
       <a class="vol-card" href="${esc(u('/lore/contracts-and-rules/'))}">
-        <div class="vol-card-top"><span>Guide 1</span><span>Vols. 1–9</span></div>
+        <div class="vol-card-top"><span>Guide 1</span><span>Vols. 1–10</span></div>
         <h3>Devil Contracts &amp; Rules</h3>
-        <p>Fear-power scaling, binding contract law, reincarnation cycle, hybrids vs. fiends, and every compiled rule across Volumes 1–9.</p>
+        <p>Fear-power scaling, binding contract law, Prime Minister contract, reincarnation cycle, and every compiled rule across Volumes 1–10.</p>
       </a>
       <a class="vol-card" href="${esc(u('/lore/major-devils/'))}">
         <div class="vol-card-top"><span>Guide 2</span><span>High Spoilers</span></div>
         <h3>Major Devils &amp; Hybrids</h3>
-        <p>Makima (Control Devil), Darkness Devil, Gun Devil 20% rules, Doll Devil, Cosmos Fiend, Angel Devil, and weapon hybrids.</p>
+        <p>Makima (Control Devil), Hero of Hell erasure, Darkness Devil, Gun Devil 20% rules, Doll Devil, Cosmos Fiend, and all 7 Hybrids.</p>
       </a>
       <a class="vol-card" href="${esc(u('/lore/deaths/'))}">
-        <div class="vol-card-top"><span>Guide 3</span><span>Vols. 1–9</span></div>
+        <div class="vol-card-top"><span>Guide 3</span><span>Vols. 1–10</span></div>
         <h3>Part 1 Death List</h3>
-        <p>Every confirmed human, devil, fiend, and assassin death (Ch. 1–79), with Weapon Hybrid survival notes for Reze and Quanxi.</p>
+        <p>Every confirmed human, devil, fiend, and assassin death (Ch. 1–88), including Power and Weapon Hybrid notes.</p>
       </a>
       <a class="vol-card" href="${esc(u('/lore/timeline/'))}">
         <div class="vol-card-top"><span>Guide 4</span><span>Exact Dates</span></div>
         <h3>Chronology &amp; Sept. 12, 1997</h3>
-        <p>November 18 global casualties, pre-story flashbacks, Vols. 1–8 order, and the second-by-second 3:18:21–3:18:28 PM Nikaho battle.</p>
+        <p>November 18 global casualties, Vols. 1–8 order, second-by-second Nikaho battle, and Vol. 10 aftermath.</p>
       </a>
     </div>
     ${renderAdSlot('native')}
@@ -691,8 +699,8 @@ writeFile('lore/index.html', renderLayout({
 // /lore/contracts-and-rules/
 addSitemap('/lore/contracts-and-rules/', '0.95');
 writeFile('lore/contracts-and-rules/index.html', renderLayout({
-  title: 'Devil Contracts, Costs & World Rules (Vols. 1–9) — Chainsaw Archive',
-  description: checkDesc('/lore/contracts-and-rules/', 'All Chainsaw Man devil contracts, costs & world rules (Vols. 1–9): Pochita, Fox, Ghost, Curse, Future, Snake, Hell, Octopus & Gun Devil.'),
+  title: 'Devil Contracts, Costs & World Rules (Vols. 1–10) — Chainsaw Archive',
+  description: checkDesc('/lore/contracts-and-rules/', 'All Chainsaw Man devil contracts, costs & rules (Vols. 1–10): Pochita, Fox, Ghost, Curse, Future, Prime Minister, Hell & Gun Devil.'),
   canonicalPath: '/lore/contracts-and-rules/',
   activeNav: 'lore',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Contracts & Rules', path: '/lore/contracts-and-rules/' }])],
@@ -704,29 +712,30 @@ writeFile('lore/contracts-and-rules/index.html', renderLayout({
   bodyHtml: `
     ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Contracts & Rules', path: '/lore/contracts-and-rules/' }])}
     <h1 class="page-title">Devil Contracts &amp; World Rules</h1>
-    <p class="page-subtitle">Costs, Laws &amp; Compiled Volume Rules (Ch. 1–79)</p>
+    <p class="page-subtitle">Costs, Laws &amp; Compiled Volume Rules (Ch. 1–88)</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Contract / Devil</th><th>User(s)</th><th>Price Paid</th><th>Ability</th></tr></thead>
         <tbody>
-          <tr><td><strong>Pochita (Chainsaw)</strong></td><td><a href="${esc(u('/characters/public-safety/#denji-chainsaw-man'))}">Denji</a></td><td>Show Pochita his dreams</td><td>Fuses as heart; head/arm/leg chainsaws + unraveling chains</td></tr>
+          <tr><td><strong>Pochita (Chainsaw)</strong></td><td><a href="${esc(u('/characters/public-safety/#denji-chainsaw-man'))}">Denji</a></td><td>Live a normal life / show dreams</td><td>Fuses as heart; breaking contract unleashes Hero of Hell</td></tr>
+          <tr><td><strong>Prime Minister Contract</strong></td><td><a href="${esc(u('/characters/public-safety/#makima'))}">Makima</a></td><td>Japanese citizens suffer harm</td><td>Transfers attacks on Makima into illnesses/accidents</td></tr>
           <tr><td><strong>Fox Devil (“Kon”)</strong></td><td>Aki, Nomo, Arai, Nakamura</td><td>Arm skin, topknot, body parts</td><td>White fox head swallows foes (blocks hybrids / picky about looks)</td></tr>
           <tr><td><strong>Ghost Devil</strong></td><td><a href="${esc(u('/characters/public-safety/#himeno'))}">Himeno</a></td><td>Right eye (later entire body)</td><td>Invisible arm; full form sees only fear</td></tr>
           <tr><td><strong>Curse Devil</strong></td><td>Aki / Master &amp; Tolka</td><td>Huge lifespan loss / Finger sensation</td><td>Aki: 3 stabs (“3–2–1–0”); Master: 4 nail pricks (“Zero!”)</td></tr>
           <tr><td><strong>Future Devil</strong></td><td><a href="${esc(u('/characters/public-safety/#aki-hayakawa'))}">Aki</a> (2 others paid heavily)</td><td>Lives in Aki’s right eye</td><td>Sees seconds ahead; eager to watch Aki die horribly</td></tr>
           <tr><td><strong>Snake Devil</strong></td><td>Akane Sawatari</td><td>Blackened fingernails, nosebleed</td><td>Manifests tail/full serpent; swallows &amp; regurgitates devils</td></tr>
-          <tr><td><strong>Skin Devil</strong></td><td>Three Immortal Brothers</td><td>Unstated in Vols. 1–9</td><td>Touch corpse face to steal exact appearance</td></tr>
-          <tr><td><strong>Stone Devil</strong></td><td>Kusakabe</td><td>Unstated in Vols. 1–9</td><td>Petrifies targets (requires summoning circle; fickle)</td></tr>
-          <tr><td><strong>Octopus Devil</strong></td><td>Hirofumi Yoshida</td><td>Unstated in Vols. 1–9</td><td>Massive tentacles + blinding black ink</td></tr>
+          <tr><td><strong>Skin Devil</strong></td><td>Three Immortal Brothers</td><td>Unstated in Vols. 1–10</td><td>Touch corpse face to steal exact appearance</td></tr>
+          <tr><td><strong>Stone Devil</strong></td><td>Kusakabe</td><td>Unstated in Vols. 1–10</td><td>Petrifies targets (requires summoning circle; fickle)</td></tr>
+          <tr><td><strong>Octopus Devil</strong></td><td>Hirofumi Yoshida</td><td>Unstated in Vols. 1–10</td><td>Massive tentacles + blinding black ink</td></tr>
           <tr><td><strong>Mold Contract</strong></td><td>Kato &amp; Tanabe (Div. 2)</td><td>Biting own wrist</td><td>Lethal mold in living heart/intestines (fails on severed parts)</td></tr>
-          <tr><td><strong>Hell Devil</strong></td><td>Master/Puppeteer &amp; Makima</td><td>Heart + 3 kids / Tolka’s “all of myself”</td><td>Transports everyone inside a building to/from Hell</td></tr>
+          <tr><td><strong>Hell Devil</strong></td><td>Master / Makima / Kishibe’s team</td><td>Heart + 3 kids / Tolka / slit throats</td><td>Transports targets inside a building to/from Hell</td></tr>
           <tr><td><strong>Claw, Knife &amp; Needle</strong></td><td>Kishibe</td><td>Almost entire body spent</td><td>Dangerous contracts; barely anything left to pay</td></tr>
           <tr><td><strong>Gun Devil</strong></td><td>Yakuza / U.S. President</td><td>¥20,000 / 1 yr per American</td><td>Illegal firearms / 20% Gun Devil vs. Makima</td></tr>
         </tbody>
       </table>
     </div>
     ${renderAdSlot('native')}
-    <h2 class="sec-title">Compiled Volume Rules (Volumes 1–9)</h2>
+    <h2 class="sec-title">Compiled Volume Rules (Volumes 1–${volumes.length})</h2>
     ${loreEntries.map((e, idx) => `<article class="lore-card" id="lore-rule-${idx + 1}">
       <a class="lore-vol-tag" href="${esc(u(`/volumes/vol-${e.volNum}/`))}">Vol. ${e.volNum} • ${esc(e.chapters)}</a>
       <h3>${esc(e.title)}</h3>
@@ -752,8 +761,8 @@ loreEntries.forEach((e, idx) => {
 // /lore/major-devils/
 addSitemap('/lore/major-devils/', '0.9');
 writeFile('lore/major-devils/index.html', renderLayout({
-  title: 'Major Devils & Weapon Hybrids Explained (Vols. 1–9) — Chainsaw Archive',
-  description: checkDesc('/lore/major-devils/', 'Chainsaw Man major devils & hybrids (Vols. 1–9): Makima Control Devil, Darkness Devil, Gun Devil 20% rules, Doll Devil, Cosmo & Angel.'),
+  title: 'Major Devils & Weapon Hybrids Explained (Vols. 1–10) — Chainsaw Archive',
+  description: checkDesc('/lore/major-devils/', 'Chainsaw Man major devils & hybrids (Vols. 1–10): Makima, Hero of Hell erasure, Darkness Devil, Gun Devil 20% & all 7 Weapon Hybrids.'),
   canonicalPath: '/lore/major-devils/',
   activeNav: 'lore',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Major Devils', path: '/lore/major-devils/' }])],
@@ -765,15 +774,15 @@ writeFile('lore/major-devils/index.html', renderLayout({
   bodyHtml: `
     ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Major Devils', path: '/lore/major-devils/' }])}
     <h1 class="page-title">Major Devils &amp; Weapon Hybrids</h1>
-    <p class="page-subtitle">High-Tier Threats Through Chapter 79</p>
-    <div class="notice-box"><strong>⚠️ Major Spoilers:</strong> Covers reveals through Volume 9 (Ch. 79), including Makima’s identity and the Darkness Devil.</div>
-    <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-9/'))}">Control Devil • Vol. 4, 6, 8 &amp; 9</a><h3>Makima</h3><ul><li>Forces anyone she views as lesser to obey absolute orders (<em>“This is an order”</em>, <em>“Down”</em>) and suppresses memories (Angel’s village).</li><li>Remote crushing from a high-altitude Kyoto shrine using blindfolded death-row convicts.</li><li>Borrows hearing of lower life-forms (rats, birds); manifests from speaking rat swarms; steps through Princi’s facial zipper into Hell.</li><li>Survives lethal hits (records her 29th death against Gun Devil) and chains living/dead allies (Princi, Sawatari, Aki, Angel, Tendo, Kurose) to invoke present and antemortem contracts via a living flesh halo.</li></ul></article>
+    <p class="page-subtitle">High-Tier Threats Through Chapter 88</p>
+    <div class="notice-box"><strong>⚠️ Major Spoilers:</strong> Covers reveals through Volume 10 (Ch. 88), including Hero of Hell erasure and Division 5’s seven Weapon Hybrids.</div>
+    <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-10/'))}">True Form • Vol. 10</a><h3>Chainsaw Man (Hero of Hell)</h3><p>Unleashed when Pochita’s contract with Denji (“live a normal life”) breaks. Clad in black jagged armor with four chainsaw arms and an intestinal scarf. Devils he eats have their <strong>names and concepts erased</strong> from past, present, and memory (previously erasing Nazis, WWII, nuclear weapons, AIDS, Mount Hio, SOA, Arnolone Syndrome, humanity’s sixth sense, a mind-breaking star, and four non-death ends of life). Can hurl his heart from space and regenerate his body upon reentry.</p></article>
+    <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-10/'))}">Control Devil • Vol. 4, 6, 8, 9 &amp; 10</a><h3>Makima</h3><ul><li>Forces anyone she views as lesser to obey absolute orders (<em>“This is an order”</em>, <em>“Down”</em>) and suppresses memories.</li><li><strong>Prime Minister Contract:</strong> Transfers attacks on her into illnesses and accidents among Japanese citizens.</li><li>Remote crushing from Kyoto, hearing via rats/birds, rat swarms, Princi’s zipper portal, and chained antemortem contracts (Angel, Spider, Future, Snake, Punishment).</li><li>Commands both 8 kneeling followers (Power, Princi, Angel, Virtue, Seraphim, Galgali [Violence], Dominion, Beam) and Division 5’s 7 Weapon Hybrids.</li></ul></article>
     <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-8/'))}">Primal Fear • Vol. 8</a><h3>Darkness Devil</h3><p>Transcendent Hell devil that has never once experienced death and surpasses the Gun Devil. Severs everyone’s arms instantaneously, slices via invisible attacks and garbled demonic speech, shatters the Stone Devil and Kusakabe, and impales victims with a bell-hung sword. Eating its flesh grants instant regeneration inside darkness—countered by intense bright light and fire.</p></article>
     <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-9/'))}">Geopolitics &amp; Attack • Vol. 2, 5 &amp; 9</a><h3>Gun Devil (20% Manifestation)</h3><ul><li>Already defeated and confined unconsciously long before Part 1; governments secretly manufacture guns while blaming Gun Devil contracts.</li><li>Body split: <strong>20%</strong> USA, <strong>28%</strong> Soviets, <strong>11%</strong> China, <strong>4%</strong> others, <strong>37%</strong> devil-held flesh fragments.</li><li>Sept. 12, 1997 rules: headshots every adult male (~1,000m) and child 0–12 (~1,500m) at 3:18:21 PM; heart-shots living beings born Jan/Feb/Mar/May/Jun/Aug/Sep/Nov/Dec (~1km) at 3:18:24 PM.</li></ul></article>
     ${renderAdSlot('native')}
     <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-8/'))}">Vol. 7 &amp; 8</a><h3>Doll Devil / Santa Claus (Master) &amp; Cosmos Fiend</h3><p><strong>Doll Devil:</strong> Builds “sophisticated dolls” from adoration, worship, pity, and guilt; spreads pain across dolls; turns touched humans into blade-armed dolls (fiends/hybrids immune); converts corpses; heals rapidly in darkness after eating Darkness flesh.<br/><strong>Cosmos Fiend:</strong> Traps targets in an infinite library flooding all universal knowledge until they only think/say <em>“Halloween!”</em> until death.</p></article>
-    <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-5/'))}">Vol. 5, 6 &amp; 9</a><h3>Angel Devil</h3><p>Bare skin contact siphons lifespan (Aki lost ~2 months grabbing his bare wrist). Forges weapons from lifespan: ghost-cutting katana, <em>“Usage: Five years”</em> sword, and <em>“Usage: Ten years!”</em> greatsword. Wings deflect handgun bullets (with pain).</p></article>
-    <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/characters/international-assassins/'))}">Hybrids • Vol. 1–8</a><h3>Weapon Hybrids (Effectively Immortal)</h3><ul><li><strong>Denji (Chainsaw Man):</strong> Chest cord trigger; head/arm/leg chainsaws + unraveling chains.</li><li><strong>Katana Man (Samurai Sword):</strong> Left-hand blade trigger; iaijutsu dash-slash.</li><li><strong>Reze (Bomb Girl):</strong> Choker pin trigger; sparks, missile fuses, severed-head regeneration; neutralized underwater. <em>(Incapacitated in Vol. 6 — not permanently dead.)</em></li><li><strong>Quanxi (Crossbow / Arrow):</strong> Eye-socket arrow trigger; hyper-fast sword &amp; bolt strikes. <em>(Decapitated in Vol. 8 — not permanently dead.)</em></li></ul></article>
+    <article class="lore-card"><a class="lore-vol-tag" href="${esc(u('/volumes/vol-10/'))}">Division 5 • Vol. 1–10</a><h3>The Weapon Hybrids (Category Name Erased)</h3><p>Neither humans, devils, nor fiends—Chainsaw Man erased their category name yet their existence remained. In Vol. 10, Makima deploys all seven against Chainsaw Man:</p><ul><li><strong>Reze (Bomb)</strong>, <strong>Quanxi (Crossbow)</strong>, <strong>Samurai Sword (Katana)</strong>, <strong>Spear</strong>, <strong>Whip</strong>, <strong>Longsword</strong>, and <strong>Flamethrower</strong> (plus Denji’s Chainsaw heart).</li></ul></article>
     ${renderPager({ label: 'Contracts & Rules', path: '/lore/contracts-and-rules/' }, { label: 'Part 1 Death List', path: '/lore/deaths/' })}
   `
 }));
@@ -781,29 +790,30 @@ writeFile('lore/major-devils/index.html', renderLayout({
 // /lore/deaths/ (#1 impression page — targeted titles, desc & Quick Answers)
 addSitemap('/lore/deaths/', '0.95');
 const deathGroups = [
-  { v: 1, title: 'Vol. 1 (Ch. 1–7)', items: ['Denji’s father (prior debt) and mother (heart illness).', 'Tomato Devil, Zombie Devil, Yakuza Boss &amp; gang, Muscle Devil, Mandible Devilman, Namako Devil.', '<em>Note:</em> Power &amp; Meowy swallowed by Bat Devil — rescued alive in Vol. 2.'] },
+  { v: 1, title: 'Vol. 1 (Ch. 1–7)', items: ['Denji’s father (prior debt — later revealed in Vol. 10 to have been killed by young Denji in self-defense) and mother (heart illness).', 'Tomato Devil, Zombie Devil, Yakuza Boss &amp; gang, Muscle Devil, Mandible Devilman, Namako Devil.', '<em>Note:</em> Power &amp; Meowy swallowed by Bat Devil — rescued alive in Vol. 2.'] },
   { v: 2, title: 'Vol. 2 (Ch. 8–16)', items: ['Bat Devil (slain by Chainsaw Man) and Leech Devil (swallowed by Aki’s Fox Devil).', 'Aki’s father, mother &amp; younger brother Taiyo (Nov. 18 Gun Devil attack, 13 years prior).', 'Himeno’s five previous buddies (flashback), fish devil, and civilian hunters inside Morino Hotel.'] },
   { v: 3, title: 'Vol. 3 (Ch. 17–25)', items: ['Eternity Devil (core destroyed after ~3 days nonstop).', '<strong>Himeno</strong> (entire body consumed by Ghost Devil saving Aki).', 'Fushi’s new recruit. <em>(Denji revived via Ghost hand; Makima shot on train but unharmed in Vol. 4.)</em>'] },
   { v: 4, title: 'Vol. 4 (Ch. 26–34)', items: ['<strong>Hirokazu Arai</strong> (shot shielding Kobeni).', 'Nearly all human agents in Special Divisions 1–4.', 'Team C (Shinkansen), Shuzo Mishima, Takashi Inoue, Team E lookout &amp; gunmen (crushed by Makima), elderly assassin.', '~30 Ministry of Justice death-row convicts (Kyoto shrine ritual) &amp; yakuza zombie army.'] },
   { v: 5, title: 'Vol. 5 (Ch. 35–43)', items: ['Sawatari’s Ghost Devil (decapitated by Aki).', '<strong>Akane Sawatari</strong> (head crushed by Snake Devil in custody — suspected involuntary suicide clause).', 'Yakuza zombie horde, half-eaten civilian hunter (mercy-killed by Aki), scarred Typhoon assassin (strangled by Reze).'] },
-  { v: 6, title: 'Vol. 6 (Ch. 44–52)', items: ['Nomo, Div. 2 Vice Captain, Kato, Tanabe, Masaki Ando &amp; Div. 2 hunters.', 'Two festival-road civilian hunters, dying civilian woman (lifespan drained by Angel to revive Denji), Typhoon Devil.', '<strong>Reze (Bomb Girl) — Hybrid note:</strong> Fatally impaled by Angel Devil near Café Crossroads; as a Weapon Hybrid, incapacitated rather than permanently killed in canon.'] },
+  { v: 6, title: 'Vol. 6 (Ch. 44–52)', items: ['Nomo, Div. 2 Vice Captain, Kato, Tanabe, Masaki Ando &amp; Div. 2 hunters.', 'Two festival-road civilian hunters, dying civilian woman (lifespan drained by Angel to revive Denji), Typhoon Devil.', '<strong>Reze (Bomb Girl) — Hybrid note:</strong> Fatally impaled by Angel Devil near Café Crossroads; returns alive in Vol. 10 as part of Division 5.'] },
   { v: 7, title: 'Vol. 7 (Ch. 53–61)', items: ['<strong>Yutaro Kurose, Michiko Tendo &amp; Subaru</strong> (ambushed and shot by Three Immortal Brothers).', 'Eldest Brother (Power’s car crash) &amp; Joey (silently killed by Yoshida).', 'Sato, Nakamura, backup squad, and civilian doll victims during the department store attack.'] },
-  { v: 8, title: 'Vol. 8 (Ch. 62–70)', items: ['Tolka (decapitated by Darkness Devil), Elderly German Doll (“Puppeteer”) &amp; 3 adopted children (Hell Devil sacrifice).', '<strong>Kusakabe &amp; Tamaki</strong>, <strong>Beam (Shark Fiend)</strong>, <strong>Violence Fiend</strong>, <strong>Pingtsi &amp; Long</strong> (all slain in Hell by Darkness Devil).', '<strong>Cosmo &amp; Stitched Fiend</strong> (permanently decapitated by Makima).', '<strong>Quanxi — Hybrid note:</strong> Decapitated by Makima after surrendering; as a Weapon Hybrid, not permanently killed in canon.', '<strong>Santa Claus (Master):</strong> Neutralized — mind permanently broken into chanting “Halloween!” by Cosmo.'] },
-  { v: 9, title: 'Vol. 9 (Ch. 71–79)', items: ['Beam &amp; Violence Fiend explicitly confirmed dead from Hell by Aki.', 'Nikaho coastal civilians &amp; church choir (Sept. 12, 1997, 3:18:21–3:18:24 PM).', 'Makima’s <strong>29th recorded death</strong> at 3:18:26 PM (immediately revives/acts).', '<strong>Aki Hayakawa:</strong> Recorded dead at 3:18:26 PM; possessed as the Gun Fiend, kills residential civilians (incl. young soccer boy), then impaled and killed by Chainsaw Man.'] },
-  { v: 10, title: 'Vol. 10 (Ch. 80–88)', items: ['<strong>Power:</strong> Blasted apart by Makima’s “Bang.” holding Denji’s 17th birthday cake (body/head later appears among Makima’s followers).', 'Hell Devil (sliced apart by true Chainsaw Man), Hell Devil contractors &amp; tactical strike team.', 'Family Burger customer, manager, two supervisors &amp; arcade katana hunter (during Kobeni’s “date”).', '<em>Hybrid &amp; Makima note:</em> Reze, Quanxi, Katana Man, Spear, Whip, Longsword &amp; Flamethrower return as Division 5 (regenerate when revived); Makima revives via her Prime Minister contract.'] }
+  { v: 8, title: 'Vol. 8 (Ch. 62–70)', items: ['Tolka (decapitated by Darkness Devil), Elderly German Doll (“Puppeteer”) &amp; 3 adopted children (Hell Devil sacrifice).', '<strong>Kusakabe &amp; Tamaki</strong>, <strong>Beam (Shark Fiend)</strong>, <strong>Violence Fiend (Galgali)</strong>, <strong>Pingtsi &amp; Long</strong> (all slain in Hell by Darkness Devil).', '<strong>Cosmo &amp; Stitched Fiend</strong> (permanently decapitated by Makima).', '<strong>Quanxi — Hybrid note:</strong> Decapitated by Makima after surrendering; returns alive in Vol. 10 as part of Division 5.', '<strong>Santa Claus (Master):</strong> Neutralized — mind permanently broken into chanting “Halloween!” by Cosmo.'] },
+  { v: 9, title: 'Vol. 9 (Ch. 71–79)', items: ['Beam &amp; Violence Fiend explicitly confirmed dead from Hell by Aki.', 'Nikaho coastal civilians &amp; church choir (Sept. 12, 1997, 3:18:21–3:18:24 PM).', 'Makima’s <strong>29th recorded death</strong> at 3:18:26 PM (immediately revives via Prime Minister contract).', '<strong>Aki Hayakawa:</strong> Recorded dead at 3:18:26 PM; possessed as the Gun Fiend, kills residential civilians (incl. young soccer boy), then impaled and killed by Chainsaw Man.'] },
+  { v: 10, title: 'Vol. 10 (Ch. 80–88)', items: ['<strong>Power:</strong> Fatally blasted apart by Makima’s <em>“Bang.”</em> outside Makima’s front door while holding Denji’s 17th birthday cake (body/head later appears among Makima’s kneeling followers).', 'Suited Hell Devil contractors (slit throats to summon Hell Devil) &amp; Kishibe’s tactical strike team.', 'Hell Devil (sliced apart by true four-armed Chainsaw Man).', 'Family Burger customer, manager, two supervisors &amp; arcade katana hunter (during Kobeni’s chaotic “date”).', '<em>Hybrid &amp; Makima note:</em> Makima and all 7 Division 5 Weapon Hybrids are repeatedly slashed/decapitated/bisected in battle and regenerate.'] }
 ];
 
 const deathFaqs = [
   { q: 'Who dies in Chainsaw Man Season 1 (Vols. 1–5)?', a: 'In the arcs covered through Volume 5 (Ch. 38), major deaths include Himeno (Vol. 3), Hirokazu Arai (Vol. 4), Akane Sawatari (Vol. 5), and nearly all human agents in Special Divisions 1–4.' },
-  { q: 'Are Reze and Quanxi permanently dead after Volumes 6 and 8?', a: 'No. Both are Weapon Hybrids (Bomb and Crossbow), who are effectively immortal and can be revived after fatal wounds or decapitation. Quanxi’s fiends (Pingtsi, Long, Cosmo, and the stitched fiend) died permanently.' },
-  { q: 'What volume does Angel Devil die?', a: 'Angel Devil does not die in Volumes 1–9. He loses both arms in Hell (Vol. 8), falls under Makima’s control contract in Vol. 9, and is chained into the Gun Devil fight—his fate after Ch. 79 is unshown in Vols. 1–9.' },
-  { q: 'How many times did Makima die in Volumes 1–9?', a: 'During the September 12, 1997 Gun Devil attack in Volume 9, the manga explicitly logs Makima’s 29th recorded death at 3:18:26 PM—after which she immediately resumes acting.' },
-  { q: 'Did Kobeni survive Volumes 1–9?', a: 'Yes. Kobeni survived both the Tokyo ambush and Hell (losing both arms there before returning to Tokyo) and formally resigned in Volume 9.' }
+  { q: 'Are Reze and Quanxi permanently dead after Volumes 6 and 8?', a: 'No. Both are Weapon Hybrids (Bomb and Crossbow) and return alive in Volume 10 (Ch. 86–87) as part of Makima’s Special Division 5. Quanxi’s fiends (Pingtsi, Long, Cosmo, and the stitched fiend) died permanently.' },
+  { q: 'When does Power die in Chainsaw Man?', a: 'Power is killed in Volume 10 (Ch. 81) when Denji opens Makima’s front door and Makima blasts Power apart with “Bang.” while Power holds Denji’s 17th birthday cake.' },
+  { q: 'What volume does Angel Devil die?', a: 'Angel Devil loses both arms in Hell (Vol. 8), falls under Makima’s control contract in Vol. 9, and appears among Makima’s kneeling, silent followers in Vol. 10 (Ch. 83) alongside Power, Princi, Galgali, and Beam.' },
+  { q: 'How many times did Makima die in Volumes 1–10?', a: 'During the September 12, 1997 Gun Devil attack in Vol. 9, the manga logs Makima’s 29th recorded death at 3:18:26 PM; in Vol. 10 she is slashed apart repeatedly and survives via her Prime Minister contract.' },
+  { q: 'Did Kobeni survive Volumes 1–10?', a: 'Yes. Kobeni formally resigned from Public Safety in Vol. 9, works at Family Burger in Vol. 10, and survives a terrifying burger and dance-arcade “date” with true Chainsaw Man.' }
 ];
 
 writeFile('lore/deaths/index.html', renderLayout({
-  title: 'Who Dies in Chainsaw Man? Deaths in Order (Vol. 1–9, Ch. 1–79)',
-  description: checkDesc('/lore/deaths/', 'Who dies in Chainsaw Man Part 1? Deaths in order (Vol. 1–9): Himeno, Arai, Aki, Beam, Violence, Cosmo, Long, Quanxi & Reze hybrid notes.'),
+  title: 'Who Dies in Chainsaw Man? Deaths in Order (Vol. 1–10, Ch. 1–88)',
+  description: checkDesc('/lore/deaths/', 'Who dies in Chainsaw Man Part 1? Deaths in order (Vol. 1–10): Himeno, Arai, Aki, Power, Beam, Violence, Cosmo, Quanxi & Reze hybrid notes.'),
   canonicalPath: '/lore/deaths/',
   activeNav: 'deaths',
   schemaGraph: [
@@ -820,9 +830,9 @@ writeFile('lore/deaths/index.html', renderLayout({
   },
   bodyHtml: `
     ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Part 1 Death List', path: '/lore/deaths/' }])}
-    <h1 class="page-title">Who Dies in Chainsaw Man? (Vols. 1–9)</h1>
-    <p class="page-subtitle">Deaths in Order • Ch. 1–79 • Major Spoilers • Hybrid Notes</p>
-    <div class="notice-box"><strong>⚠️ Hybrid Immortality Note:</strong> Weapon Hybrids (Denji, Katana Man, Reze, Quanxi) are effectively immortal and can revive after fatal wounds or decapitation. Entries below distinguish permanent deaths from neutralized hybrids through Ch. 79.</div>
+    <h1 class="page-title">Who Dies in Chainsaw Man? (Vols. 1–10)</h1>
+    <p class="page-subtitle">Deaths in Order • Ch. 1–88 • Major Spoilers • Hybrid Notes</p>
+    <div class="notice-box"><strong>⚠️ Hybrid Immortality Note:</strong> Weapon Hybrids (Denji, Katana Man, Reze, Quanxi, Spear, Whip, Longsword, Flamethrower) regenerate when revived—Reze and Quanxi both return alive in <a href="${esc(u('/volumes/vol-10/'))}">Volume 10</a>!</div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Character</th><th>Volume</th><th>Outcome / Cause</th></tr></thead>
@@ -830,12 +840,13 @@ writeFile('lore/deaths/index.html', renderLayout({
           <tr><td><a href="${esc(u('/characters/public-safety/#himeno'))}">Himeno</a></td><td>Vol. 3 (Ch. 24–25)</td><td>Dead — entire body sacrificed to Ghost Devil</td></tr>
           <tr><td><a href="${esc(u('/characters/public-safety/#hirokazu-arai'))}">Hirokazu Arai</a></td><td>Vol. 4 (Ch. 27)</td><td>Dead — shot shielding Kobeni</td></tr>
           <tr><td><a href="${esc(u('/characters/yakuza-and-devils/#akane-sawatari'))}">Akane Sawatari</a></td><td>Vol. 5 (Ch. 38)</td><td>Dead — head crushed by Snake Devil in custody</td></tr>
-          <tr><td><a href="${esc(u('/characters/international-assassins/#reze-bomb-girl'))}">Reze (Bomb Girl)</a></td><td>Vol. 6 (Ch. 52)</td><td><strong>Neutralized</strong> — impaled by Angel <em>(Hybrid — not permanently dead)</em></td></tr>
+          <tr><td><a href="${esc(u('/characters/international-assassins/#reze-bomb-girl'))}">Reze (Bomb Girl)</a></td><td>Vol. 6 (Ch. 52)</td><td><strong>Neutralized</strong> — impaled by Angel <em>(Hybrid — returns in Vol. 10)</em></td></tr>
           <tr><td>Kurose, Tendo &amp; Subaru</td><td>Vol. 7 (Ch. 56)</td><td>Dead — shot in car ambush by Immortal Brothers</td></tr>
-          <tr><td>Beam &amp; Violence Fiend</td><td>Vol. 8 (Ch. 65)</td><td>Dead — slain in Hell by Darkness Devil</td></tr>
+          <tr><td>Beam &amp; Violence Fiend (Galgali)</td><td>Vol. 8 (Ch. 65)</td><td>Dead — slain in Hell by Darkness Devil</td></tr>
           <tr><td>Pingtsi &amp; Long</td><td>Vol. 8 (Ch. 65)</td><td>Dead — slain in Hell (corpses turned into dolls)</td></tr>
-          <tr><td><a href="${esc(u('/characters/international-assassins/#quanxi'))}">Quanxi</a> (+ Cosmo, Stitched)</td><td>Vol. 8 (Ch. 70)</td><td>Decapitated by Makima <em>(Quanxi = Hybrid; Cosmo &amp; Stitched dead)</em></td></tr>
+          <tr><td><a href="${esc(u('/characters/international-assassins/#quanxi'))}">Quanxi</a> (+ Cosmo, Stitched)</td><td>Vol. 8 (Ch. 70)</td><td>Decapitated by Makima <em>(Quanxi returns Vol. 10; Cosmo &amp; Stitched dead)</em></td></tr>
           <tr><td><a href="${esc(u('/characters/public-safety/#aki-hayakawa'))}">Aki Hayakawa</a></td><td>Vol. 9 (Ch. 76–79)</td><td>Dead at 3:18:26 PM; Gun Fiend corpse slain by Denji</td></tr>
+          <tr><td><a href="${esc(u('/characters/public-safety/#power'))}">Power</a></td><td>Vol. 10 (Ch. 80–88)</td><td>Dead — blasted apart by Makima’s “Bang.” holding Denji’s birthday cake</td></tr>
         </tbody>
       </table>
     </div>
@@ -855,7 +866,7 @@ writeFile('lore/deaths/index.html', renderLayout({
 addSitemap('/lore/timeline/', '0.95');
 writeFile('lore/timeline/index.html', renderLayout({
   title: 'Chainsaw Man Part 1 Timeline (Nov. 18 & Sept. 12, 1997) — Chainsaw Archive',
-  description: checkDesc('/lore/timeline/', 'Chainsaw Man 1997 timeline (Vols. 1–9): Nov. 18 global Gun Devil attack stats & exact Sept. 12, 1997 (3:18:21–3:18:28 PM) Nikaho log.'),
+  description: checkDesc('/lore/timeline/', 'Chainsaw Man 1997 timeline (Vols. 1–10): Nov. 18 Gun Devil stats, Sept. 12, 1997 (3:18 PM) Nikaho attack & Vol. 10 aftermath.'),
   canonicalPath: '/lore/timeline/',
   activeNav: 'timeline',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Timeline', path: '/lore/timeline/' }])],
@@ -867,7 +878,7 @@ writeFile('lore/timeline/index.html', renderLayout({
   bodyHtml: `
     ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Lore', path: '/lore/' }, { name: 'Timeline', path: '/lore/timeline/' }])}
     <h1 class="page-title">Part 1 Chronological Timeline</h1>
-    <p class="page-subtitle">Pre-Story Through September 12, 1997 (Ch. 1–79)</p>
+    <p class="page-subtitle">Pre-Story Through Volume 10 (Ch. 1–88)</p>
     <h2 class="sec-title">1. November 18 (13 Years Prior) — First Gun Devil Attack</h2>
     <p style="font-size:0.89rem;color:#d1d5db;margin:0 0 8px;">At <strong>10:00 a.m. on November 18</strong>, the Gun Devil killed nearly <strong>1.2 million people</strong> in roughly five minutes before vanishing:</p>
     <div class="table-wrap">
@@ -904,15 +915,17 @@ writeFile('lore/timeline/index.html', renderLayout({
         </tbody>
       </table>
     </div>
+    <h2 class="sec-title">4. Control Devil Arc Aftermath (Volume 10)</h2>
+    <article class="tl-item"><span class="tl-date">Volume 10 • Ch. 80–88</span><h3><a href="${esc(u('/volumes/vol-10/'))}">Power’s Death, Hero of Hell &amp; Division 5</a></h3><p>Denji turns 17; Makima kills Power with <em>“Bang.”</em> and reveals Denji killed his father in self-defense, breaking Pochita’s contract. Kishibe’s strike team summons the Hell Devil; true four-armed Chainsaw Man escapes Hell, takes Kobeni to Family Burger &amp; the arcade, battles all 7 Division 5 Weapon Hybrids, and hurls his heart back from outer space.</p></article>
     ${renderPager({ label: 'Part 1 Death List', path: '/lore/deaths/' }, { label: 'Search Archive', path: '/search/' })}
   `
 }));
 
 searchIndex.push(
-  { kind: 'Guide', title: 'Who Dies in Chainsaw Man? Deaths in Order (Vol. 1–9)', meta: 'Static Guide', text: 'Himeno Arai Sawatari Reze Hybrid Quanxi Hybrid Kurose Tendo Subaru Beam Violence Pingtsi Long Cosmo Stitched Tolka Kusakabe Tamaki Aki Hayakawa Gun Fiend Nikaho Season 1 Angel Devil Makima 29th death', href: '/lore/deaths/', spoiler: true, vol: 9 },
-  { kind: 'Guide', title: 'Devil Contracts, Costs & World Rules', meta: 'Static Guide', text: 'Pochita Fox Kon Ghost Curse Future Snake Skin Stone Octopus Mold Hell Claw Knife Needle Gun Devil binding contract reincarnation', href: '/lore/contracts-and-rules/', spoiler: false, vol: 3 },
-  { kind: 'Guide', title: 'Major Devils & Weapon Hybrids Explained', meta: 'Static Guide', text: 'Makima Control Devil Darkness Devil Primal Fear Gun Devil 20 percent Doll Devil Santa Claus Cosmos Halloween Angel Devil Reze Quanxi Katana Man', href: '/lore/major-devils/', spoiler: true, vol: 9 },
-  { kind: 'Guide', title: 'Part 1 Timeline & Sept. 12, 1997 Gun Devil Attack', meta: 'Static Guide', text: 'November 18 1.2 million casualties 548012 USA 316932 China 155302 Soviet 57912 Japan September 12 1997 3:18:21 3:18:24 3:18:26 3:18:28 Nikaho Akita', href: '/lore/timeline/', spoiler: true, vol: 9 }
+  { kind: 'Guide', title: 'Who Dies in Chainsaw Man? Deaths in Order (Vol. 1–10)', meta: 'Static Guide', text: 'Himeno Arai Sawatari Power Bang Reze Hybrid Quanxi Hybrid Kurose Tendo Subaru Beam Violence Galgali Pingtsi Long Cosmo Stitched Tolka Kusakabe Tamaki Aki Hayakawa Gun Fiend Nikaho Season 1 Angel Devil Makima 29th death', href: '/lore/deaths/', spoiler: true, vol: 10 },
+  { kind: 'Guide', title: 'Devil Contracts, Costs & World Rules', meta: 'Static Guide', text: 'Pochita Fox Kon Ghost Curse Future Snake Skin Stone Octopus Mold Hell Claw Knife Needle Gun Devil Prime Minister contract binding reincarnation', href: '/lore/contracts-and-rules/', spoiler: false, vol: 3 },
+  { kind: 'Guide', title: 'Major Devils & Weapon Hybrids Explained', meta: 'Static Guide', text: 'Makima Control Devil Hero of Hell erasure Nazis WWII nuclear weapons Darkness Devil Primal Fear Gun Devil 20 percent Doll Devil Santa Claus Cosmos Halloween Angel Devil Reze Quanxi Katana Man Spear Whip Longsword Flamethrower', href: '/lore/major-devils/', spoiler: true, vol: 10 },
+  { kind: 'Guide', title: 'Part 1 Timeline & Sept. 12, 1997 Gun Devil Attack', meta: 'Static Guide', text: 'November 18 1.2 million casualties 548012 USA 316932 China 155302 Soviet 57912 Japan September 12 1997 3:18:21 3:18:24 3:18:26 3:18:28 Nikaho Akita Volume 10 Denji 17th birthday', href: '/lore/timeline/', spoiler: true, vol: 10 }
 );
 
 // ---------- 5B. Chainsaw World BYOK RPG (/rpg/) ----------
@@ -945,7 +958,7 @@ writeFile('rpg/index.html', renderLayout({
 addSitemap('/search/', '0.6');
 writeFile('search/index.html', renderLayout({
   title: 'Search Archive — Chainsaw Archive',
-  description: checkDesc('/search/', 'Search Chainsaw Man Volumes 1–9 scenes, dialogue quotes, 48 characters, devil contracts, death logs & FAQ answers.'),
+  description: checkDesc('/search/', 'Search Chainsaw Man Volumes 1–10 scenes, dialogue quotes, 48 characters, devil contracts, death logs & FAQ answers.'),
   canonicalPath: '/search/',
   activeNav: 'search',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Search', path: '/search/' }])],
@@ -956,10 +969,10 @@ writeFile('search/index.html', renderLayout({
     <p class="page-subtitle">Multi-Word • Entity-Safe • Spoiler-Shielded</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
       <label for="search-page-input" class="sr-only">Search query</label>
-      <input type="search" id="search-page-input" class="search-input" style="flex:1;min-width:200px;padding-left:12px;" placeholder="Try: aki snowball, makima rats, reze pool..." />
+      <input type="search" id="search-page-input" class="search-input" style="flex:1;min-width:200px;padding-left:12px;" placeholder="Try: aki snowball, power birthday, hero of hell..." />
       <button type="button" class="spoiler-toggle" style="margin-left:0;" data-spoiler-toggle aria-pressed="false">👁️ Hide Spoilers</button>
     </div>
-    <p id="search-summary" style="font-size:0.82rem;color:var(--muted);margin:0 0 12px;">JavaScript is required for live search. Without JS, browse <a href="${esc(u('/volumes/'))}">Volumes 1–9</a>, <a href="${esc(u('/characters/'))}">Characters</a>, or <a href="${esc(u('/lore/'))}">Lore</a>.</p>
+    <p id="search-summary" style="font-size:0.82rem;color:var(--muted);margin:0 0 12px;">JavaScript is required for live search. Without JS, browse <a href="${esc(u('/volumes/'))}">Volumes 1–10</a>, <a href="${esc(u('/characters/'))}">Characters</a>, or <a href="${esc(u('/lore/'))}">Lore</a>.</p>
     <div id="search-results-host"></div>
   `
 }));
@@ -983,9 +996,9 @@ writeFile('saved/index.html', renderLayout({
 const legalPages = [
   {
     slug: 'about', nav: 'about', title: 'About & Editorial Policy',
-    desc: 'Editorial standards, Vols. 1–9 scope (Vols. 10–11 coming soon) & unofficial fan disclaimer for Chainsaw Archive.',
+    desc: 'Editorial standards, Vols. 1–10 scope (Vol. 11 finale coming soon) & unofficial fan disclaimer for Chainsaw Archive.',
     html: `<section class="prose-card"><h2>About ${esc(SITE.name)}</h2>
-      <p><strong>${esc(SITE.name)}</strong> is an independent, mobile-first reference database and editorial commentary guide covering <em>Chainsaw Man Part 1</em>, currently <strong>Volumes 1–9 (Chapters 1–79)</strong>. Volumes 10–11 are planned to finish Part 1.</p>
+      <p><strong>${esc(SITE.name)}</strong> is an independent, mobile-first reference database and editorial commentary guide covering <em>Chainsaw Man Part 1</em>, currently <strong>Volumes 1–10 (Chapters 1–88)</strong>. Volume 11 (Ch. 89–97) is planned to finish Part 1.</p>
       <p>Every volume, scene, quote, character card, contract rule, death log, and timeline page is compiled into static HTML—identical for human visitors and search crawlers, with zero cloaking or hidden SEO text.</p>
       <p><strong>Unofficial Fan-Work Disclaimer:</strong> <em>Chainsaw Man</em> and all associated names, storylines, and trademarks belong solely to Tatsuki Fujimoto, Shueisha, and their official publishers. This site hosts no manga scans or copyrighted artwork.</p>
     </section>`
@@ -999,6 +1012,7 @@ const legalPages = [
       <ul>
         <li><strong>Essential Local Storage Only (Default):</strong> Bookmarks, reading progress, font size, spoiler-shield preference, RPG save state, and your consent choice are stored strictly inside your browser’s <code>localStorage</code>.</li>
         <li><strong>Blocked by Default Until You Consent:</strong> Neither <strong>Adsterra advertising scripts</strong> (<code>bauval.org</code>) nor <strong>Google Translate</strong> (<code>translate.google.com</code>) are loaded when you first open the site or when you choose <strong>Essential Only</strong>.</li>
+        <li><strong>Google Fonts Notice:</strong> Pages may request typography stylesheets from <code>fonts.googleapis.com</code> for Oswald and Inter display fonts (with instant system-font fallbacks).</li>
         <li><strong>When You Choose “Accept All”:</strong> Only after you explicitly tap <em>Accept All</em> does your browser load Adsterra native/banner ads (clearly labeled <em>Advertisement</em>) and the Google Website Translator widget (which may set a functional <code>googtrans</code> cookie).</li>
         <li><strong>Withdraw Consent Anytime:</strong> Tap <strong>Cookie Settings</strong> in the footer on any page and choose <em>Essential Only</em>. Your consent choice updates, <code>googtrans</code> cookies are cleared, and the page reloads so third-party scripts stop running.</li>
         <li><strong>Hosting Logs:</strong> GitHub Pages may process standard technical server logs (such as IP address and browser headers) for security and uptime.</li>
@@ -1016,7 +1030,7 @@ const legalPages = [
         <li><strong>Acceptable Use:</strong> Browse, search, bookmark, translate, roleplay, and share links to ${esc(SITE.name)} for personal, non-commercial use. Automated scraping, abusive traffic, or invalid ad clicks are prohibited.</li>
         <li><strong>Content Accuracy:</strong> Summaries, timelines, and character cards are provided “as is” for discussion and reference; Weapon Hybrid notes clarify canon survival where applicable.</li>
         <li><strong>External Links &amp; Support:</strong> Optional tips on JAMI are voluntary and unlock no gated features. External platforms operate under their own terms.</li>
-        <li><strong>Changes:</strong> We may update these terms as Volumes 10–11 and new features are added.</li>
+        <li><strong>Changes:</strong> We may update these terms as Volume 11 and new features are added.</li>
       </ul>
     </section>`
   },
@@ -1072,7 +1086,7 @@ writeFile('404.html', renderLayout({
       <div class="link-chips" style="justify-content:center;margin-top:12px;">
         <a class="action-pill" href="${esc(u('/'))}">🏠 Home</a>
         <a class="action-pill" href="${esc(u('/rpg/'))}">🎮 Play RPG</a>
-        <a class="action-pill" href="${esc(u('/volumes/'))}">📚 Volumes 1–9</a>
+        <a class="action-pill" href="${esc(u('/volumes/'))}">📚 Volumes 1–${volumes.length}</a>
         <a class="action-pill" href="${esc(u('/characters/'))}">👥 Characters</a>
         <a class="action-pill" href="${esc(u('/lore/deaths/'))}">💀 Death List</a>
         <a class="action-pill" href="${esc(u('/search/'))}">🔍 Search</a>
@@ -1106,7 +1120,7 @@ writeFile('llms.txt', `# ${SITE.name}
 ## Core Pages
 - [Home & FAQ](${absUrl('/')})
 - [Chainsaw World BYOK RPG](${absUrl('/rpg/')})
-- [Volumes 1–9 Index](${absUrl('/volumes/')})
+- [Volumes 1–${volumes.length} Index](${absUrl('/volumes/')})
 ${volumes.map((v) => `- [Volume ${v.num}: ${v.arc} (${v.chapters})](${absUrl(`/volumes/${v.slug}/`)})`).join('\n')}
 
 ## Characters (48 Cards / 53 Individuals)
