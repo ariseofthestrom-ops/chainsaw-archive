@@ -156,7 +156,7 @@ if (fs.existsSync(verifySrc)) {
 }
 
 // Parse all source files (fail loudly if any required source is missing)
-const MAX_VOL = 10;
+const MAX_VOL = VOL_META.length;
 const volumes = [];
 for (let n = 1; n <= MAX_VOL; n++) {
   const found = readSource(FILE_SOURCES[n]);
@@ -203,6 +203,8 @@ for (const vol of volumes) {
 }
 
 const totalScenes = volumes.reduce((a, v) => a + v.scenes.length, 0);
+const charCount = characters.length;
+const indivCount = charCount >= 54 ? 61 : 53;
 const sitemapUrls = [];
 const searchIndex = [];
 const flaggedQuotes = [];
@@ -236,7 +238,7 @@ const extraAdHtml = (idx) => {
   return src ? renderAdSlot('banner', src) : '';
 };
 
-// Targeted SEO titles & descriptions (all <= 142 chars) matched to GSC Queries.csv
+// Targeted SEO titles & descriptions (all <= 145 chars)
 const VOL_SEO = {
   1: {
     t: 'Bat Devil Arc & Intro (Vol. 1, Ch. 1–7) — Chainsaw Archive',
@@ -284,7 +286,7 @@ const VOL_SEO = {
 addSitemap('/', '1.0');
 writeFile('index.html', renderLayout({
   title: 'Chainsaw Archive — Chainsaw Man Part 1 (Vols. 1–10) Recaps, Deaths & RPG',
-  description: checkDesc('/', 'Chainsaw Man Part 1 (Vols. 1–10, Ch. 1–88): recaps, deaths in order, Power, Gun Devil timeline, Hero of Hell, free RPG & 48 characters.'),
+  description: checkDesc('/', `Chainsaw Man Part 1 (Vols. 1–10, Ch. 1–88): recaps, deaths in order, Power, Gun Devil timeline, Hero of Hell, free RPG & ${charCount} characters.`),
   canonicalPath: '/',
   activeNav: 'home',
   isHome: true,
@@ -293,12 +295,12 @@ writeFile('index.html', renderLayout({
       '@type': 'WebSite',
       name: SITE.name,
       url: absUrl('/'),
-      description: 'Independent Chainsaw Man Part 1 (Vols. 1–10, Ch. 1–88) lore database, deaths, timeline, RPG & 48 characters.'
+      description: `Independent Chainsaw Man Part 1 (Vols. 1–10, Ch. 1–88) lore database, deaths, timeline, RPG & ${charCount} characters.`
     },
     {
       '@type': 'Article',
       headline: 'Chainsaw Archive: Chainsaw Man Part 1 (Volumes 1–10) Lore & Reference Hub',
-      description: 'Static reference archive covering Chainsaw Man Chapters 1–88 with original commentary, devil contract rules, deaths, timeline, and 48 character cards.',
+      description: `Static reference archive covering Chainsaw Man Chapters 1–88 with original commentary, devil contract rules, deaths, timeline, and ${charCount} character cards.`,
       author: { '@type': 'Organization', name: 'Chainsaw Archive Editorial' },
       publisher: { '@type': 'Organization', name: SITE.name },
       mainEntityOfPage: absUrl('/'),
@@ -322,11 +324,11 @@ writeFile('index.html', renderLayout({
     <section class="hero-card">
       <span class="hero-kicker">${esc(SITE.scopeNote)}</span>
       <h1 class="page-title">Chainsaw Archive</h1>
-      <p>Scene-by-scene breakdowns, key dialogue quotes, death logs, devil contract rules, exact Gun Devil timeline, original commentary, and a spoiler-shielded 48-character encyclopedia across <strong>Chainsaw Man Part 1 Volumes 1–${volumes.length} (Ch. 1–88)</strong>.</p>
+      <p>Scene-by-scene breakdowns, key dialogue quotes, death logs, devil contract rules, exact Gun Devil timeline, original commentary, and a spoiler-shielded ${charCount}-character encyclopedia across <strong>Chainsaw Man Part 1 Volumes 1–${volumes.length} (Ch. 1–88)</strong>.</p>
       <div class="stat-row">
         <div class="stat-box"><strong>${volumes.length} / 11</strong><span>Vols. Covered</span></div>
         <div class="stat-box"><strong>${totalScenes}</strong><span>Scenes</span></div>
-        <div class="stat-box"><strong>${characters.length}</strong><span>Char Cards</span></div>
+        <div class="stat-box"><strong>${charCount}</strong><span>Char Cards</span></div>
       </div>
       <div style="margin:12px 0 4px;">
         <a class="support-btn" href="${esc(u('/rpg/'))}" style="padding:10px 15px;font-size:0.86rem;">🎮 Play in Chainsaw World (Free RPG)</a>
@@ -341,7 +343,7 @@ writeFile('index.html', renderLayout({
       <a class="hub-btn" href="${esc(u('/lore/deaths/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/deaths.png'))}" alt="" width="64" height="64" loading="lazy" />Death List<span>Every Death (Ch. 1–88)</span></a>
       <a class="hub-btn" href="${esc(u('/lore/contracts-and-rules/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/contracts.png'))}" alt="" width="64" height="64" loading="lazy" />Devil Rules<span>Contracts &amp; Costs</span></a>
       <a class="hub-btn" href="${esc(u('/lore/timeline/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/timeline.png'))}" alt="" width="64" height="64" loading="lazy" />Timeline<span>Nov. 18 &amp; Sept. 12</span></a>
-      <a class="hub-btn" href="${esc(u('/characters/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/characters.png'))}" alt="" width="64" height="64" loading="lazy" />48 Characters<span>Spoiler-Shielded</span></a>
+      <a class="hub-btn" href="${esc(u('/characters/'))}"><img class="hub-icon" src="${esc(u('/assets/icons/characters.png'))}" alt="" width="64" height="64" loading="lazy" />${charCount} Characters<span>Spoiler-Shielded</span></a>
     </div>
 
     ${renderAdSlot('native')}
@@ -376,7 +378,7 @@ for (const f of HOME_FAQS) {
     text: f.a,
     href: '/#faq-heading',
     spoiler: f.spoiler,
-    vol: f.spoiler ? 9 : 1
+    vol: f.spoiler ? 10 : 1
   });
 }
 
@@ -562,21 +564,21 @@ for (let i = 0; i < volumes.length; i++) {
 // ---------- 4. Characters Directory + 4 Grouped Faction Pages ----------
 addSitemap('/characters/', '0.9');
 writeFile('characters/index.html', renderLayout({
-  title: '48 Characters Encyclopedia (Spoiler Shield) — Chainsaw Archive',
-  description: checkDesc('/characters/', '48 Chainsaw Man character cards (53 individuals) with powers, statuses & spoiler shields across Public Safety, Assassins, Yakuza & Devils.'),
+  title: `${charCount} Characters Encyclopedia (Spoiler Shield) — Chainsaw Archive`,
+  description: checkDesc('/characters/', `${charCount} Chainsaw Man character cards (${indivCount} individuals) with powers, statuses & spoiler shields across Division 4, Hybrids, Assassins & Devils.`),
   canonicalPath: '/characters/',
   activeNav: 'characters',
-  schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Characters (48)', path: '/characters/' }])],
+  schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: `Characters (${charCount})`, path: '/characters/' }])],
   bottomNav: {
     left: { label: '← Volumes', path: '/volumes/' },
     mid: { label: 'Home', path: '/' },
     right: { label: 'Lore →', path: '/lore/' }
   },
   bodyHtml: `
-    ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Characters (48)', path: '/characters/' }])}
-    <h1 class="page-title">48 Characters Encyclopedia</h1>
-    <p class="page-subtitle">Baseline: Volume 7 • 48 Cards (53 Individuals) • Keyboard Spoiler Shield</p>
-    <div class="notice-box"><strong>Baseline Note:</strong> Profile statuses reflect <strong>Volume 7</strong>. Spoiler-shielded post-Vol. 7 notes are included inside each card for Volumes 8–9 (and Vol. 10 updates are inside <a href="${esc(u('/volumes/vol-10/'))}">Volume 10</a>). Notice 5 cards pair two characters each (<code>#25</code>, <code>#27</code>, <code>#32</code>, <code>#46</code>, <code>#48</code>).</div>
+    ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: `Characters (${charCount})`, path: '/characters/' }])}
+    <h1 class="page-title">${charCount} Characters Encyclopedia</h1>
+    <p class="page-subtitle">Updated Through Volume 10 • ${charCount} Cards (${indivCount} Individuals) • Spoiler Shield</p>
+    <div class="notice-box"><strong>Canon Note:</strong> Spoiler-shielded updates cover through <strong>Volume 10 (Ch. 88)</strong>. Five cards pair two characters each (<code>#25</code>, <code>#27</code>, <code>#32</code>, <code>#46</code>, <code>#48</code>) and <code>#54</code> groups three (Virtue, Seraphim &amp; Dominion).</div>
 
     <div class="link-chips" aria-label="Character group pages">
       ${CHAR_GROUPS.map((g) => `<a class="chip-tool" href="${esc(u(`/characters/${g.slug}/`))}">${esc(g.shortTitle)} (${g.ids.length})</a>`).join('')}
@@ -586,7 +588,7 @@ writeFile('characters/index.html', renderLayout({
     <input type="search" id="char-filter-input" class="search-input" style="padding-left:12px;margin-bottom:10px;" placeholder="Filter by name, devil, power, role..." />
 
     <div class="filter-bar">
-      <button type="button" class="filter-chip active" data-cfilter="all">All (${characters.length})</button>
+      <button type="button" class="filter-chip active" data-cfilter="all">All (${charCount})</button>
       <button type="button" class="filter-chip" data-cfilter="alive">Alive</button>
       <button type="button" class="filter-chip" data-cfilter="dead">Deceased</button>
       <button type="button" class="filter-chip" data-cfilter="other">Captured / Unconfirmed</button>
@@ -594,7 +596,7 @@ writeFile('characters/index.html', renderLayout({
       <button type="button" class="spoiler-toggle" data-spoiler-toggle aria-pressed="false">👁️ Hide Spoilers</button>
     </div>
 
-    <p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px;">Showing <strong id="char-count-num" style="color:#fff;">${characters.length}</strong> of ${characters.length} cards.</p>
+    <p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px;">Showing <strong id="char-count-num" style="color:#fff;">${charCount}</strong> of ${charCount} cards.</p>
 
     <div class="char-grid" id="char-grid-host">
       ${characters.map(renderCharacterCard).join('')}
@@ -608,13 +610,13 @@ for (let i = 0; i < CHAR_GROUPS.length; i++) {
   const grp = CHAR_GROUPS[i];
   const groupChars = characters.filter((c) => grp.ids.includes(c.num));
   const grpPath = `/characters/${grp.slug}/`;
-  const prev = i > 0 ? { label: CHAR_GROUPS[i - 1].shortTitle, path: `/characters/${CHAR_GROUPS[i - 1].slug}/` } : { label: 'All 48 Characters', path: '/characters/' };
+  const prev = i > 0 ? { label: CHAR_GROUPS[i - 1].shortTitle, path: `/characters/${CHAR_GROUPS[i - 1].slug}/` } : { label: `All ${charCount} Characters`, path: '/characters/' };
   const next = i < CHAR_GROUPS.length - 1 ? { label: CHAR_GROUPS[i + 1].shortTitle, path: `/characters/${CHAR_GROUPS[i + 1].slug}/` } : { label: 'Lore & Rules', path: '/lore/' };
   addSitemap(grpPath, '0.85');
 
   writeFile(`characters/${grp.slug}/index.html`, renderLayout({
     title: `${grp.title} — Chainsaw Man Characters | Chainsaw Archive`,
-    description: checkDesc(grpPath, `Browse ${groupChars.length} Chainsaw Man profiles in ${grp.shortTitle}: roles, combat powers & spoiler-shielded statuses (Vol. 7 baseline).`),
+    description: checkDesc(grpPath, `Browse ${groupChars.length} Chainsaw Man profiles in ${grp.shortTitle}: roles, combat powers & spoiler-shielded statuses through Vol. 10.`),
     canonicalPath: grpPath,
     activeNav: 'characters',
     schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Characters', path: '/characters/' }, { name: grp.shortTitle, path: grpPath }])],
@@ -626,9 +628,9 @@ for (let i = 0; i < CHAR_GROUPS.length; i++) {
     bodyHtml: `
       ${renderBreadcrumbs([{ name: 'Home', path: '/' }, { name: 'Characters', path: '/characters/' }, { name: grp.shortTitle, path: grpPath }])}
       <h1 class="page-title">${esc(grp.title)}</h1>
-      <p class="page-subtitle">${groupChars.length} Character Cards • Baseline: Volume 7</p>
+      <p class="page-subtitle">${groupChars.length} Character Cards • Updated Through Vol. 10</p>
       <div class="vol-actions">
-        <a class="action-pill" href="${esc(u('/characters/'))}">← All 48 Cards</a>
+        <a class="action-pill" href="${esc(u('/characters/'))}">← All ${charCount} Cards</a>
         <button type="button" class="spoiler-toggle" style="margin-left:0;" data-spoiler-toggle aria-pressed="false">👁️ Hide Spoilers</button>
       </div>
       <p style="font-size:0.9rem;color:#d1d5db;margin:0 0 14px;">${esc(grp.intro)}</p>
@@ -645,11 +647,11 @@ for (const c of characters) {
   searchIndex.push({
     kind: 'Character',
     title: `#${c.num} ${c.name}`,
-    meta: `${c.groupTitle} • Baseline Vol. 7`,
+    meta: `${c.groupTitle} • Vol. 10 Updated`,
     text: `${Object.values(c.fields).join(' ')} ${CHAR_UPDATES[c.num] || ''}`,
     href: `/characters/${c.groupSlug}/#${c.slug}`,
     spoiler: true,
-    vol: c.num <= 9 ? 1 : (c.num <= 16 ? 4 : (c.num <= 28 ? 5 : (c.num <= 38 ? 7 : 1)))
+    vol: c.num >= 49 ? 10 : (c.num <= 9 ? 1 : (c.num <= 16 ? 4 : (c.num <= 28 ? 5 : (c.num <= 38 ? 7 : 1))))
   });
 }
 
@@ -787,7 +789,7 @@ writeFile('lore/major-devils/index.html', renderLayout({
   `
 }));
 
-// /lore/deaths/ (#1 impression page — targeted titles, desc & Quick Answers)
+// /lore/deaths/
 addSitemap('/lore/deaths/', '0.95');
 const deathGroups = [
   { v: 1, title: 'Vol. 1 (Ch. 1–7)', items: ['Denji’s father (prior debt — later revealed in Vol. 10 to have been killed by young Denji in self-defense) and mother (heart illness).', 'Tomato Devil, Zombie Devil, Yakuza Boss &amp; gang, Muscle Devil, Mandible Devilman, Namako Devil.', '<em>Note:</em> Power &amp; Meowy swallowed by Bat Devil — rescued alive in Vol. 2.'] },
@@ -958,7 +960,7 @@ writeFile('rpg/index.html', renderLayout({
 addSitemap('/search/', '0.6');
 writeFile('search/index.html', renderLayout({
   title: 'Search Archive — Chainsaw Archive',
-  description: checkDesc('/search/', 'Search Chainsaw Man Volumes 1–10 scenes, dialogue quotes, 48 characters, devil contracts, death logs & FAQ answers.'),
+  description: checkDesc('/search/', `Search Chainsaw Man Volumes 1–10 scenes, dialogue quotes, ${charCount} characters, devil contracts, death logs & FAQ answers.`),
   canonicalPath: '/search/',
   activeNav: 'search',
   schemaGraph: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Search', path: '/search/' }])],
@@ -1123,7 +1125,7 @@ writeFile('llms.txt', `# ${SITE.name}
 - [Volumes 1–${volumes.length} Index](${absUrl('/volumes/')})
 ${volumes.map((v) => `- [Volume ${v.num}: ${v.arc} (${v.chapters})](${absUrl(`/volumes/${v.slug}/`)})`).join('\n')}
 
-## Characters (48 Cards / 53 Individuals)
+## Characters (${charCount} Cards / ${indivCount} Individuals)
 - [All Characters](${absUrl('/characters/')})
 ${CHAR_GROUPS.map((g) => `- [${g.title}](${absUrl(`/characters/${g.slug}/`)})`).join('\n')}
 
@@ -1137,7 +1139,7 @@ ${CHAR_GROUPS.map((g) => `- [${g.title}](${absUrl(`/characters/${g.slug}/`)})`).
 
 // ---------- 10. Console Audit Report (for Owner Review) ----------
 console.log('=== CHAINSAW ARCHIVE BUILD COMPLETE ===');
-console.log(`Volumes parsed: ${volumes.length} | Total scenes: ${totalScenes} | Character cards: ${characters.length}`);
+console.log(`Volumes parsed: ${volumes.length} | Total scenes: ${totalScenes} | Character cards: ${charCount}`);
 console.log(`Sitemap URLs: ${sitemapUrls.length} | Search records: ${searchIndex.length}`);
 console.log(`Meta descriptions > 160 chars: ${longDescriptions.length}`);
 if (longDescriptions.length) longDescriptions.forEach((d) => console.log(`  ! ${d}`));
