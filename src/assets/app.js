@@ -5,6 +5,7 @@
   const SUPPORT_URL = document.body.dataset.supportUrl || 'https://jami.bio/pddtheum9og';
   const IS_HOME = document.body.dataset.isHome === 'true';
   const TOTAL_VOLS = Number(document.body.dataset.volCount) || 10;
+  const CHAR_COUNT = Number(document.body.dataset.charCount) || 54;
   const CONSENT_KEY = 'chainsaw_archive_consent_v1';
   const STORE_KEY = 'chainsaw_archive_state_v2';
 
@@ -18,7 +19,7 @@
     try { return decodeURIComponent(value); } catch (_) { return String(value || ''); }
   };
 
-  // ---------- 1. Legacy #hash redirects (from old SPA URLs) ----------
+  // ---------- 1. Legacy #hash redirects ----------
   function maybeRedirectLegacyHash() {
     if (!IS_HOME || !location.hash || location.hash === '#') return false;
     const raw = location.hash.slice(1).trim();
@@ -51,7 +52,7 @@
   }
   if (maybeRedirectLegacyHash()) return;
 
-  // ---------- 2. LocalStorage State ----------
+  // ---------- 2. LocalStorage State (Spoiler Shield defaults ON for new visitors) ----------
   function loadStore() {
     try {
       const p = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
@@ -61,10 +62,10 @@
         savedScenes: Array.isArray(p.savedScenes) ? p.savedScenes : [],
         savedQuotes: Array.isArray(p.savedQuotes) ? p.savedQuotes : [],
         fontScale: typeof p.fontScale === 'number' ? p.fontScale : 1,
-        hideSpoilers: Boolean(p.hideSpoilers)
+        hideSpoilers: typeof p.hideSpoilers === 'boolean' ? p.hideSpoilers : true
       };
     } catch (_) {
-      return { readVols: [], savedVols: [], savedScenes: [], savedQuotes: [], fontScale: 1, hideSpoilers: false };
+      return { readVols: [], savedVols: [], savedScenes: [], savedQuotes: [], fontScale: 1, hideSpoilers: true };
     }
   }
   const persist = loadStore();
@@ -210,11 +211,8 @@
       setConsent('essential');
       clearTranslateCookies();
       closeCookieBar();
-      if (wasAll) {
-        location.reload();
-      } else {
-        showToast('Essential storage only saved. Ads & Translate blocked.');
-      }
+      if (wasAll) location.reload();
+      else showToast('Essential storage only saved. Ads & Translate blocked.');
     });
   }
   document.querySelectorAll('[data-cookie-reopen]').forEach((btn) => {
@@ -226,16 +224,15 @@
   const translateGateBtn = document.getElementById('translate-enable-btn');
   if (translateGateBtn) {
     translateGateBtn.addEventListener('click', () => {
-      if (getConsent() === 'all') {
-        loadTranslateAfterConsent();
-      } else {
+      if (getConsent() === 'all') loadTranslateAfterConsent();
+      else {
         openCookieBar();
         showToast('Tap "Accept All" to load Google Translate.');
       }
     });
   }
 
-  // ---------- 5. Keyboard-Accessible Spoiler Shield (Cards, FAQ & Search) ----------
+  // ---------- 5. Keyboard-Accessible Spoiler Shield ----------
   function setWrapMasked(wrap, masked) {
     const content = wrap.querySelector('.spoiler-content');
     const btn = wrap.querySelector('.spoiler-btn');
@@ -259,7 +256,9 @@
       const btn = wrap.querySelector('.spoiler-btn');
       if (btn && btn.dataset.bound !== '1') {
         btn.dataset.bound = '1';
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           wrap.dataset.revealed = 'true';
           setWrapMasked(wrap, false);
           const content = wrap.querySelector('.spoiler-content');
@@ -381,7 +380,6 @@
   }
   refreshHomeProgress();
 
-  // Open deep-linked <details> scene on arrival
   function openHashDetails() {
     if (!location.hash || location.hash.length < 2) return;
     const el = document.getElementById(safeDecode(location.hash.slice(1)));
@@ -391,7 +389,6 @@
     }
   }
   openHashDetails();
-  // Single popstate listener only (never popstate + hashchange together)
   window.addEventListener('popstate', openHashDetails);
 
   document.querySelectorAll('[data-expand-all]').forEach((b) => {
@@ -418,7 +415,6 @@
     });
   }
 
-  // Volume read/bookmark/share buttons
   document.querySelectorAll('[data-mark-read]').forEach((btn) => {
     const num = Number(btn.dataset.markRead);
     const sync = () => {
@@ -499,7 +495,7 @@
     });
   });
 
-  // ---------- 8. Character Directory Filter (in-place, no input wipe) ----------
+  // ---------- 8. Character Directory Filter ----------
   const charInput = document.getElementById('char-filter-input');
   const charGrid = document.getElementById('char-grid-host');
   if (charGrid) {
@@ -596,7 +592,7 @@
       matches.forEach((m) => { (groups[m.kind] || groups.Guide).push(m); });
       const labels = {
         Scene: 'Scenes & Quotes',
-        Character: 'Characters (48)',
+        Character: `Characters (${CHAR_COUNT})`,
         Lore: 'Devil Contracts & Rules',
         FAQ: 'FAQ Answers',
         Guide: 'Guides & Pages'
@@ -611,7 +607,7 @@
           const titleHtml = highlightSafe(it.title, terms);
           const inner = it.spoiler
             ? `<div class="spoiler-wrap" data-spoiler-result="1">
-                 <button type="button" class="spoiler-btn" aria-expanded="false">🔒 Spoiler — Click or press Enter to reveal</button>
+                 <button type="button" class="spoiler-btn" aria-expanded="false">🔒 Spoiler — Tap or Enter to reveal</button>
                  <div class="spoiler-content"><div class="search-hit-snippet">${snip}</div></div>
                </div>`
             : `<div class="search-hit-snippet">${snip}</div>`;
