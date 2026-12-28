@@ -709,3 +709,4 @@ body { background: radial-gradient(rgba(225,29,72,.17) 1.2px, transparent 1.6px)
 .vol-card p { color: #d1d5db; }
 .vol-card-top { color: #fb7185; }
 .vol-card:active { transform: translate(6px,6px); box-shadow: none; }
+[hidden] { display: none !important; }
