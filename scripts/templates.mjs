@@ -1,4 +1,4 @@
-import { SITE, ADS, VOL_META, CHAR_GROUPS, CHAR_UPDATES } from '../src/config.js';
+import { SITE, ADS, VOL_META, CHAR_GROUPS } from '../src/config.js';
 
 export const esc = (s) => String(s || '').replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -52,11 +52,24 @@ export function renderPager(prev, next) {
   </nav>`;
 }
 
-export function renderSpoilerWrap(innerHtml, label = '🔒 Spoiler — Click or press Enter to reveal') {
+export function renderSpoilerWrap(innerHtml, label = '🔒 Spoiler — Tap or Enter to reveal') {
   return `<div class="spoiler-wrap">
     <button type="button" class="spoiler-btn" aria-expanded="false">${esc(label)}</button>
     <div class="spoiler-content">${innerHtml}</div>
   </div>`;
+}
+
+export function renderVolumeCard(v) {
+  const descHtml = `<p style="margin:0;">${esc(v.shortDesc)}</p>`;
+  const body = v.spoiler
+    ? renderSpoilerWrap(descHtml, `🔒 Vol. ${v.num} spoiler — tap to reveal`)
+    : descHtml;
+  return `<article class="vol-card">
+    <div class="vol-card-top"><span>Volume ${v.num}<span data-vol-badge="${v.num}"></span></span><span>${esc(v.chapters)}</span></div>
+    <h3><a href="${esc(u(`/volumes/${v.slug}/`))}" style="color:#fff;">${esc(v.arc)}</a></h3>
+    ${body}
+    <div class="vol-card-meta"><span>${v.scenes.length} Scenes</span><a href="${esc(u(`/volumes/${v.slug}/`))}" style="color:var(--crimson);font-weight:700;">Read →</a></div>
+  </article>`;
 }
 
 export function renderFaqDetails(faqs) {
@@ -113,18 +126,15 @@ export function renderSceneDetails(volNum, sc, isFirst) {
 
 export function renderCharacterCard(c) {
   const bCls = c.statusCat === 'alive' ? 'status-alive' : (c.statusCat === 'dead' ? 'status-dead' : 'status-other');
-  const bTxt = c.statusCat === 'alive' ? 'Alive' : (c.statusCat === 'dead' ? 'Deceased' : (c.statusRaw.split(' ')[0] || 'Other'));
-  const updateNote = CHAR_UPDATES[c.num] || '';
   const statusBlock = `
     <div class="char-row"><strong>${esc(c.statusKey)}:</strong> ${esc(c.statusRaw)}</div>
     ${c.fields['Hidden Hook'] ? `<div class="char-row" style="margin-top:4px;"><strong>Hidden Hook:</strong> ${esc(c.fields['Hidden Hook'])}</div>` : ''}
-    ${updateNote ? `<div class="char-update"><strong>Later arc update:</strong> ${esc(updateNote)}</div>` : ''}
   `;
   return `<article class="char-card" id="${esc(c.slug)}" data-status="${esc(c.statusCat)}" data-group="${esc(c.groupSlug)}">
     <span id="char-${c.num}" class="sr-only">Character #${c.num}</span>
     <div class="char-head">
       <h3 class="char-name"><span class="char-num">#${c.num}</span>${esc(c.name)}</h3>
-      ${renderSpoilerWrap(`<span class="status-pill ${bCls}">${esc(bTxt)}</span>`, 'Tap')}
+      ${renderSpoilerWrap(`<span class="status-pill ${bCls}">${esc(c.badge)}</span>`, 'Tap')}
     </div>
     <div class="char-meta">${esc(c.fields['Role / Species'] || '')}${c.fields['Height'] ? ` • ${esc(c.fields['Height'])}` : ''} • <a href="${esc(u(`/characters/${c.groupSlug}/`))}">${esc(c.groupTitle)}</a></div>
     ${c.fields['Vibe'] ? `<div class="char-row"><strong>Vibe:</strong> ${esc(c.fields['Vibe'])}</div>` : ''}
@@ -149,12 +159,13 @@ export function renderLayout({
   const canon = absUrl(canonicalPath);
   const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   const volCount = VOL_META.length;
+  const charCount = SITE.charCards;
   const navTabs = [
     { id: 'home', label: 'Home', path: '/' },
     { id: 'rpg', label: '🎮 Play RPG', path: '/rpg/' },
     { id: 'volumes', label: `Volumes 1–${volCount}`, path: '/volumes/' },
     ...VOL_META.map((v) => ({ id: v.slug, label: `Vol. ${v.num}`, path: `/volumes/${v.slug}/` })),
-    { id: 'characters', label: 'Characters (54)', path: '/characters/' },
+    { id: 'characters', label: `Characters (${charCount})`, path: '/characters/' },
     { id: 'lore', label: 'Lore & Rules', path: '/lore/' },
     { id: 'deaths', label: 'Deaths', path: '/lore/deaths/' },
     { id: 'timeline', label: 'Timeline', path: '/lore/timeline/' },
@@ -198,7 +209,7 @@ export function renderLayout({
   <link rel="stylesheet" href="${esc(u('/assets/styles.css'))}" />
   ${schemaGraph.length ? `<script type="application/ld+json">${safeJsonLd(schemaGraph)}</script>` : ''}
 </head>
-<body data-base="${esc(SITE.basePath)}" data-support-url="${esc(SITE.supportUrl)}" data-is-home="${isHome ? 'true' : 'false'}" data-vol-count="${volCount}">
+<body data-base="${esc(SITE.basePath)}" data-support-url="${esc(SITE.supportUrl)}" data-is-home="${isHome ? 'true' : 'false'}" data-vol-count="${volCount}" data-char-count="${charCount}">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="top-header" id="top-header">
@@ -252,7 +263,7 @@ export function renderLayout({
       <a class="drawer-link${activeNav === 'home' ? ' active' : ''}" href="${esc(u('/'))}">Home <small>Overview + FAQ</small></a>
       <a class="drawer-link${activeNav === 'rpg' ? ' active' : ''}" href="${esc(u('/rpg/'))}">🎮 Play Chainsaw RPG <small>BYOK</small></a>
       <a class="drawer-link${activeNav === 'volumes' ? ' active' : ''}" href="${esc(u('/volumes/'))}">All Volumes <small>Vols. 1–${volCount}</small></a>
-      <a class="drawer-link${activeNav === 'characters' ? ' active' : ''}" href="${esc(u('/characters/'))}">54 Characters <small>Encyclopedia</small></a>
+      <a class="drawer-link${activeNav === 'characters' ? ' active' : ''}" href="${esc(u('/characters/'))}">${charCount} Characters <small>Encyclopedia</small></a>
       <a class="drawer-link${activeNav === 'lore' ? ' active' : ''}" href="${esc(u('/lore/'))}">Lore &amp; Contracts <small>Hub</small></a>
       <a class="drawer-link${activeNav === 'deaths' ? ' active' : ''}" href="${esc(u('/lore/deaths/'))}">Death List <small>Vols. 1–${volCount}</small></a>
       <a class="drawer-link${activeNav === 'timeline' ? ' active' : ''}" href="${esc(u('/lore/timeline/'))}">Timeline <small>Sept. 12, 1997</small></a>
