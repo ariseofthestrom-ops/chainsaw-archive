@@ -495,42 +495,105 @@
     });
   });
 
-  // ---------- 8. Character Directory Filter ----------
+  // ---------- 8. Character Directory Filter (Bulletproof: inline !important + live counts) ----------
   const charInput = document.getElementById('char-filter-input');
   const charGrid = document.getElementById('char-grid-host');
   if (charGrid) {
-    let activeFilter = 'all';
+    const allCards = Array.from(charGrid.querySelectorAll('.char-card'));
     const countNum = document.getElementById('char-count-num');
+    const statusLine = countNum ? countNum.parentElement : null;
+    const filterLabels = {
+      all: 'All',
+      alive: 'Alive',
+      dead: 'Deceased',
+      other: 'Neutralized / Unconfirmed'
+    };
+    let activeFilter = 'all';
+
+    const countMatching = (filterKey) => allCards.filter((card) => {
+      const status = (card.dataset.status || '').toLowerCase();
+      const group = (card.dataset.group || '').toLowerCase();
+      if (filterKey === 'all') return true;
+      if (filterKey === 'alive' || filterKey === 'dead' || filterKey === 'other') return status === filterKey;
+      return group === filterKey;
+    }).length;
+
+    const filterBtns = Array.from(document.querySelectorAll('[data-cfilter]'));
+    filterBtns.forEach((btn) => {
+      const fk = (btn.dataset.cfilter || 'all').toLowerCase();
+      const baseLabel = btn.dataset.baseLabel || btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+      btn.dataset.baseLabel = baseLabel;
+      btn.textContent = `${baseLabel} (${countMatching(fk)})`;
+      if (fk !== 'all' && !filterLabels[fk]) filterLabels[fk] = baseLabel;
+    });
+
+    let emptyNote = document.getElementById('char-empty-note');
+    if (!emptyNote) {
+      emptyNote = document.createElement('p');
+      emptyNote.id = 'char-empty-note';
+      emptyNote.style.cssText = 'color:#9ca3af;font-size:0.9rem;padding:16px 4px;';
+      emptyNote.textContent = 'No characters match that filter.';
+      emptyNote.hidden = true;
+      emptyNote.style.setProperty('display', 'none', 'important');
+      charGrid.after(emptyNote);
+    }
+
     const applyCharFilter = () => {
       const q = (charInput ? charInput.value : '').trim().toLowerCase();
       const terms = q ? q.split(/\s+/).filter(Boolean) : [];
       let shown = 0;
-      charGrid.querySelectorAll('.char-card').forEach((card) => {
-        const status = card.dataset.status || '';
-        const group = card.dataset.group || '';
+
+      allCards.forEach((card) => {
+        const status = (card.dataset.status || '').toLowerCase();
+        const group = (card.dataset.group || '').toLowerCase();
         const text = (card.textContent || '').toLowerCase();
         let ok = true;
+
         if (activeFilter === 'alive' || activeFilter === 'dead' || activeFilter === 'other') {
           ok = status === activeFilter;
         } else if (activeFilter !== 'all') {
           ok = group === activeFilter;
         }
         if (ok && terms.length) ok = terms.every((t) => text.includes(t));
+
         card.hidden = !ok;
-        if (ok) shown++;
+        card.setAttribute('aria-hidden', ok ? 'false' : 'true');
+        if (ok) {
+          card.style.removeProperty('display');
+          shown++;
+        } else {
+          card.style.setProperty('display', 'none', 'important');
+        }
       });
-      if (countNum) countNum.textContent = String(shown);
-      document.querySelectorAll('[data-cfilter]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.cfilter === activeFilter);
+
+      emptyNote.hidden = shown > 0;
+      if (shown > 0) emptyNote.style.setProperty('display', 'none', 'important');
+      else emptyNote.style.removeProperty('display');
+
+      if (statusLine) {
+        const label = filterLabels[activeFilter] || activeFilter;
+        statusLine.innerHTML = `Showing <strong id="char-count-num" style="color:#fff;">${shown}</strong> of ${allCards.length} cards — Filter: <strong>${esc(label)}</strong>${q ? ` • Search: “${esc(q)}”` : ''}.`;
+      } else if (countNum) {
+        countNum.textContent = String(shown);
+      }
+
+      filterBtns.forEach((b) => {
+        const isAct = (b.dataset.cfilter || 'all').toLowerCase() === activeFilter;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
     };
+
     if (charInput) charInput.addEventListener('input', applyCharFilter);
-    document.querySelectorAll('[data-cfilter]').forEach((b) => {
-      b.addEventListener('click', () => {
-        activeFilter = b.dataset.cfilter;
+    filterBtns.forEach((b) => {
+      b.addEventListener('click', (e) => {
+        e.preventDefault();
+        activeFilter = (b.dataset.cfilter || 'all').toLowerCase();
         applyCharFilter();
       });
     });
+
+    applyCharFilter();
   }
 
   // ---------- 9. Entity-Safe Multi-Word Search (/search/) ----------
