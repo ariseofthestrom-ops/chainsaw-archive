@@ -879,15 +879,16 @@ const legalPages = [
   },
   {
     slug: 'privacy', nav: 'privacy', title: 'Privacy Policy & Cookies',
-    desc: 'Privacy policy: localStorage only by default, strict opt-in consent for Adsterra & Google Translate, plus BYOK RPG key privacy.',
+    desc: 'Privacy policy: localStorage only by default, Consent Mode v2 for GTM, opt-in consent for Adsterra & Google Translate, plus BYOK RPG key privacy.',
     html: `<section class="prose-card"><h2>Privacy Policy &amp; Cookie Disclosures</h2>
       <p><em>Last updated: ${esc(SITE.lastUpdated)}</em></p>
       <p>${esc(SITE.name)} requires no user registration and collects no personal account data on its own servers.</p>
       <ul>
         <li><strong>Essential Local Storage Only (Default):</strong> Bookmarks, reading progress, font size, spoiler-shield preference, RPG save state, and your consent choice are stored strictly inside your browser’s <code>localStorage</code>.</li>
+        <li><strong>Google Tag Manager &amp; Consent Mode v2:</strong> Loads container <code>GTM-WCRRK7VC</code> with analytics and ad storage <strong>denied by default</strong>; full tracking activates only after you tap <em>Accept All</em>.</li>
         <li><strong>Blocked by Default Until You Consent:</strong> Neither <strong>Adsterra advertising scripts</strong> (<code>bauval.org</code>) nor <strong>Google Translate</strong> (<code>translate.google.com</code>) load until you tap <em>Accept All</em>.</li>
         <li><strong>Google Fonts Notice:</strong> Pages may request typography stylesheets from <code>fonts.googleapis.com</code> for Oswald and Inter display fonts (with instant system-font fallbacks).</li>
-        <li><strong>Withdraw Consent Anytime:</strong> Tap <strong>Cookie Settings</strong> in the footer and choose <em>Essential Only</em> to clear <code>googtrans</code> cookies and reload without third-party scripts.</li>
+        <li><strong>Withdraw Consent Anytime:</strong> Tap <strong>Cookie Settings</strong> in the footer and choose <em>Essential Only</em> to clear <code>googtrans</code> cookies and reload with Consent Mode reset to <code>denied</code>.</li>
         <li><strong>Hosting Logs:</strong> GitHub Pages may process standard technical server logs for security and uptime.</li>
         <li><strong>Optional BYOK RPG:</strong> Any API key stays strictly inside your browser and goes directly to Google Gemini or OpenRouter—never to ${esc(SITE.name)}.</li>
         <li><strong>External Links:</strong> Voluntary tip links open <code>jami.bio</code> under its own privacy policy. Contact <a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a>.</li>
