@@ -112,7 +112,7 @@
     cb();
   }
 
-  // ---------- 4. Strict Consent Gate (Ads + Google Translate) ----------
+  // ---------- 4. Strict Consent Gate (Ads + Google Translate + GTM Consent Mode v2) ----------
   let thirdPartyLoaded = false;
   function getConsent() {
     try { return localStorage.getItem(CONSENT_KEY) || ''; } catch (_) { return ''; }
@@ -180,6 +180,14 @@
   function loadThirdPartyServices() {
     if (thirdPartyLoaded) return;
     thirdPartyLoaded = true;
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+    }
     loadAdsAfterConsent();
     loadTranslateAfterConsent();
   }
@@ -202,7 +210,7 @@
       setConsent('all');
       closeCookieBar();
       loadThirdPartyServices();
-      showToast('Ads & Translate enabled.');
+      showToast('Analytics, Ads & Translate enabled.');
     });
   }
   if (essentialBtn) {
@@ -212,7 +220,7 @@
       clearTranslateCookies();
       closeCookieBar();
       if (wasAll) location.reload();
-      else showToast('Essential storage only saved. Ads & Translate blocked.');
+      else showToast('Essential storage only saved. Full tracking blocked.');
     });
   }
   document.querySelectorAll('[data-cookie-reopen]').forEach((btn) => {
