@@ -1,5 +1,7 @@
 import { SITE, ADS, VOL_META, CHAR_GROUPS } from '../src/config.js';
 
+const ASSET_V = '20261229';
+
 export const esc = (s) => String(s || '').replace(/[&<>"']/g, (ch) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[ch]));
@@ -206,10 +208,26 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="${esc(u('/assets/styles.css'))}" />
+  <link rel="stylesheet" href="${esc(u('/assets/styles.css'))}?v=${ASSET_V}" />
   ${schemaGraph.length ? `<script type="application/ld+json">${safeJsonLd(schemaGraph)}</script>` : ''}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WCRRK7VC');
+  </script>
 </head>
 <body data-base="${esc(SITE.basePath)}" data-support-url="${esc(SITE.supportUrl)}" data-is-home="${isHome ? 'true' : 'false'}" data-vol-count="${volCount}" data-char-count="${charCount}">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCRRK7VC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="top-header" id="top-header">
@@ -341,8 +359,8 @@ export function renderLayout({
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Done!</div>
-  <script src="${esc(u('/assets/app.js'))}" defer></script>
-  ${extraScript ? `<script src="${esc(extraScript)}" defer></script>` : ''}
+  <script src="${esc(u('/assets/app.js'))}?v=${ASSET_V}" defer></script>
+  ${extraScript ? `<script src="${esc(extraScript)}?v=${ASSET_V}" defer></script>` : ''}
 </body>
 </html>`;
 }
